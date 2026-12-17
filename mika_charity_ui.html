@@ -1,10 +1,21 @@
 <!DOCTYPE html>
 <html lang="de"><body style="background:#0d1117;color:#e6edf3;font-family:monospace;margin:20px;">
 <h2 style="color:#3fb950;">MIKA GLOBAL TRANSPARENZ-LEDGER (BAHN + FLUGHÄFEN / AIRLINES)</h2>
-<p style="color:#8b949e;">100% Zweckbindung (λ = 1.00) · DB-Bahnhöfe & IATA-Flughäfen · Live-Gegenantwort · DSGVO-Schutz</p>
+<p style="color:#8b949e;">100% Zweckbindung (λ = 1.00) · Live-Hash-Prüfung · ESC = System-Selfcheck · DSGVO-Schutz</p>
 
-<canvas id="board" width="1160" height="420" style="border:1px solid #30363d;background:#161b22;display:block;margin-bottom:15px;"></canvas>
-<div id="travel_links" style="background:#161b22;border:1px solid #30363d;padding:10px;width:1138px;margin-bottom:15px;font-size:13px;"></div>
+<div id="sc_banner" style="background:#161b22;border:1px solid #30363d;padding:8px 12px;width:1134px;margin-bottom:12px;color:#3fb950;">
+  System-Status: Bereit (Drücke <b>ESC</b> für Live-Selfcheck aller MIKA- & Eco-Module)
+</div>
+
+<canvas id="board" width="1160" height="400" style="border:1px solid #30363d;background:#161b22;display:block;margin-bottom:12px;"></canvas>
+<div id="travel_links" style="background:#161b22;border:1px solid #30363d;padding:10px;width:1138px;margin-bottom:12px;font-size:13px;"></div>
+
+<div style="background:#161b22;border:1px solid #30363d;padding:12px;width:1134px;margin-bottom:12px;">
+  <strong style="color:#d2a8ff;">Spender-Beleg & Hash-Prüfung:</strong>
+  <input id="verify_q" placeholder="Ticket-ID (z.B. XMAS-001) oder Hash eingeben..." style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:360px;">
+  <button onclick="verifyHash()" style="background:#1f6feb;color:#fff;border:none;padding:7px 14px;cursor:pointer;font-weight:bold;">Beleg verifizieren</button>
+  <span id="verify_res" style="margin-left:15px;color:#3fb950;"></span>
+</div>
 
 <div style="background:#161b22;border:1px solid #30363d;padding:15px;width:1128px;">
   <h3 style="margin-top:0;color:#58a6ff;">Neue Heimreise (Bahn oder Flughafen IATA-Code) freigeben</h3>
@@ -25,17 +36,21 @@
 
 <script>
 const ctx = document.getElementById('board').getContext('2d');
+let cachedEntries = [];
+
 async function refresh() {
   const r = await fetch('/ledger');
   const d = await r.json();
+  cachedEntries = d.entries;
+
   ctx.fillStyle = '#161b22';
-  ctx.fillRect(0, 0, 1160, 420);
+  ctx.fillRect(0, 0, 1160, 400);
 
   ctx.fillStyle = '#3fb950';
   ctx.font = 'bold 16px monospace';
-  ctx.fillText(`GESAMMELT: ${d.total_eur.toFixed(2)} €  |  HEIMREISEN: ${d.count}  |  FLUGHÄFEN GELADEN: ${d.airports_loaded}  |  SCHUTZ: AKTIV`, 20, 32);
+  ctx.fillText(`GESAMMELT: ${d.total_eur.toFixed(2)} €  |  HEIMREISEN: ${d.count}  |  FLUGHÄFEN: ${d.airports_loaded}  |  ECO-SCHUTZ: AKTIV`, 20, 30);
 
-  let y = 70;
+  let y = 66;
   let linksHtml = '<strong style="color:#58a6ff;">Direkte Bahn- & Flug-Prüflinks:</strong> ';
   d.entries.slice().reverse().forEach(e => {
     ctx.fillStyle = e.status.includes('VERIFIZIERT') ? (e.mode === 'FLUG' ? '#d2a8ff' : '#58a6ff') : '#f85149';
@@ -44,11 +59,25 @@ async function refresh() {
     ctx.fillStyle = '#c9d1d9';
     ctx.font = '13px monospace';
     ctx.fillText(`   Live-Antwort: "${e.thanks}"`, 20, y + 18);
-    y += 50;
+    y += 48;
     linksHtml += `<a href="${e.travel_url}" target="_blank" style="color:#3fb950;margin-right:15px;">[${e.id} (${e.mode}): ${e.route}]</a>`;
   });
   document.getElementById('travel_links').innerHTML = linksHtml;
 }
+
+function verifyHash() {
+  const q = document.getElementById('verify_q').value.trim().toUpperCase();
+  const out = document.getElementById('verify_res');
+  const hit = cachedEntries.find(e => e.id.toUpperCase() === q || e.hash.toUpperCase() === q);
+  if (hit) {
+    out.style.color = '#3fb950';
+    out.textContent = `VERIFIZIERT: ${hit.amount.toFixed(2)} € -> ${hit.route} (${hit.product}) | ${hit.status}`;
+  } else {
+    out.style.color = '#f85149';
+    out.textContent = 'Kein Eintrag zu dieser ID/Hash gefunden.';
+  }
+}
+
 async function sendEntry() {
   await fetch('/add', {
     method: 'POST',
@@ -66,15 +95,20 @@ async function sendEntry() {
   });
   refresh();
 }
-setInterval(refresh, 3000);
-refresh();
 
 document.addEventListener('keydown', async (e) => {
   if (e.key === 'Escape') {
+    const banner = document.getElementById('sc_banner');
+    banner.style.color = '#d29922';
+    banner.textContent = 'MIKA Selfcheck läuft...';
     const r = await fetch('/selfcheck');
     const sc = await r.json();
-    alert(sc.header + '\n\n' + sc.lines.join('\n'));
+    banner.style.color = sc.ok ? '#3fb950' : '#f85149';
+    banner.textContent = `${sc.header} -> ${sc.lines.join(' | ')}`;
     refresh();
   }
 });
+
+setInterval(refresh, 3000);
+refresh();
 </script></body></html>
