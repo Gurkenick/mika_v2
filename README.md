@@ -10,7 +10,7 @@
 
 ## 🚀 Schnellstart (Lokal testen)
 ```bash
-git clone https://github.com
+git clone https://github.com/Gurkenick/mika_v2.git
 cd mika_v2
 python3 mika_charity_ledger.py
 # Danach im Browser öffnen: http://localhost:8766
