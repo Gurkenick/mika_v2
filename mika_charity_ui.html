@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de"><body style="background:#0d1117;color:#e6edf3;font-family:monospace;margin:20px;">
+<h2 style="color:#3fb950;">MIKA GLOBAL TRANSPARENZ-LEDGER (BAHN + FLUGHÄFEN / AIRLINES)</h2>
+<p style="color:#8b949e;">100% Zweckbindung (λ = 1.00) · DB-Bahnhöfe & IATA-Flughäfen · Live-Gegenantwort · DSGVO-Schutz</p>
+
+<canvas id="board" width="1160" height="420" style="border:1px solid #30363d;background:#161b22;display:block;margin-bottom:15px;"></canvas>
+<div id="travel_links" style="background:#161b22;border:1px solid #30363d;padding:10px;width:1138px;margin-bottom:15px;font-size:13px;"></div>
+
+<div style="background:#161b22;border:1px solid #30363d;padding:15px;width:1128px;">
+  <h3 style="margin-top:0;color:#58a6ff;">Neue Heimreise (Bahn oder Flughafen IATA-Code) freigeben</h3>
+  <input id="donor" placeholder="Spender" value="Spender #03 (Weltweit)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:175px;">
+  <input id="amount" type="number" step="0.5" value="115.00" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:75px;">
+  <input id="price" type="number" step="0.5" value="115.00" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:75px;">
+  <input id="rec" placeholder="Empfänger" value="Mateo (Student)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:140px;">
+  <input id="start" placeholder="Bahnhof oder IATA" value="MUC" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:155px;">
+  <input id="dest" placeholder="Ziel oder IATA" value="WAW" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:155px;">
+  <select id="prod" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;">
+    <option>Airline Fluggutschein (Global)</option>
+    <option>DB Geschenkgutschein</option>
+    <option>DB ICE Sparpreis</option>
+  </select><br><br>
+  <input id="thanks" placeholder="Live-Dankesantwort" value="Abflug ab München nach Warschau! Tausend Dank für dieses Weihnachtsgeschenk!" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:880px;">
+  <button onclick="sendEntry()" style="background:#238636;color:#fff;border:none;padding:7px 16px;cursor:pointer;font-weight:bold;">Ticket / Flug prüfen & buchen</button>
+</div>
+
+<script>
+const ctx = document.getElementById('board').getContext('2d');
+async function refresh() {
+  const r = await fetch('/ledger');
+  const d = await r.json();
+  ctx.fillStyle = '#161b22';
+  ctx.fillRect(0, 0, 1160, 420);
+
+  ctx.fillStyle = '#3fb950';
+  ctx.font = 'bold 16px monospace';
+  ctx.fillText(`GESAMMELT: ${d.total_eur.toFixed(2)} €  |  HEIMREISEN: ${d.count}  |  FLUGHÄFEN GELADEN: ${d.airports_loaded}  |  SCHUTZ: AKTIV`, 20, 32);
+
+  let y = 70;
+  let linksHtml = '<strong style="color:#58a6ff;">Direkte Bahn- & Flug-Prüflinks:</strong> ';
+  d.entries.slice().reverse().forEach(e => {
+    ctx.fillStyle = e.status.includes('VERIFIZIERT') ? (e.mode === 'FLUG' ? '#d2a8ff' : '#58a6ff') : '#f85149';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillText(`[${e.id} | ${e.mode}] ${e.amount.toFixed(2)} € -> ${e.route} (${e.recipient}) | ${e.status} | #${e.hash}`, 20, y);
+    ctx.fillStyle = '#c9d1d9';
+    ctx.font = '13px monospace';
+    ctx.fillText(`   Live-Antwort: "${e.thanks}"`, 20, y + 18);
+    y += 50;
+    linksHtml += `<a href="${e.travel_url}" target="_blank" style="color:#3fb950;margin-right:15px;">[${e.id} (${e.mode}): ${e.route}]</a>`;
+  });
+  document.getElementById('travel_links').innerHTML = linksHtml;
+}
+async function sendEntry() {
+  await fetch('/add', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      donor: document.getElementById('donor').value,
+      amount: document.getElementById('amount').value,
+      ticket_price: document.getElementById('price').value,
+      recipient: document.getElementById('rec').value,
+      start: document.getElementById('start').value,
+      dest: document.getElementById('dest').value,
+      product: document.getElementById('prod').value,
+      thanks: document.getElementById('thanks').value
+    })
+  });
+  refresh();
+}
+setInterval(refresh, 3000);
+refresh();
+</script></body></html>
