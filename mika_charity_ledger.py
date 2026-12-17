@@ -116,7 +116,7 @@ class MikaCharityLedger:
         }
         entry["hash"] = compute_entry_hash(entry, prev_hash)
         self.entries.append(entry)
-        comms_hub.ingest(mode, recipient_alias, clean_thanks)
+        comms_hub.publish(mode, recipient_alias, clean_thanks, explicit_topic='mika/reisende')
         self.save()
         return entry
 
@@ -203,11 +203,13 @@ class CharityHandler(BaseHTTPRequestHandler):
             self.send_header("Content-Disposition", "attachment; filename=MIKA_Treuhand_Pruefbericht.csv")
             self.end_headers()
             self.wfile.write(csv_bytes)
-        elif self.path == "/comms":
+        elif self.path.startswith("/comms"):
+            qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            topic = qs.get("topic", ["ALL"])[0]
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
-            self.wfile.write(json.dumps(comms_hub.summarize_all()).encode("utf-8"))
+            self.wfile.write(json.dumps(comms_hub.query_board(topic)).encode("utf-8"))
         elif self.path == "/selfcheck":
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
