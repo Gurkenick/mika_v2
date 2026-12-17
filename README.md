@@ -1,6 +1,20 @@
-# MIKA v2 – Lambda Telemetry, Recycling & Aero-Hover Engine
+# 🎄 Zuhause zu Weihnachten × MIKA v2 (Global Transparency & Mobility Ledger)
 
-- **Lambda-Konsistenz (λ = Ist / Soll):** Echtzeit-Plausibilitätsprüfung für Sensoren, Hardware und Flugphysik.
-- **Zlib-Cookie-Recycling:** Speichert gelernte Zustände komprimiert und unterdrückt redundanten Datenmüll.
-- **Zero-Lag Canvas UI:** Hardware-schonendes Echtzeit-Dashboard ohne DOM-Overhead.
-- **Aero-Hover & RTH-Physik:** Lüfter-Hysterese-Steuerung und Drohnen-Reichweiten-/Wetter-Berechnung.
+**100 % transparente Heimfahrt-Hilfe** für Studierende, Pflegekräfte, Auszubildende und Familien – kombiniert mit der ressourcenschonenden **MIKA Lambda- & Recycling-Engine**.
+
+## ✨ Kernprinzipien
+* **100 % Zweckbindung (`λ = 1.00`):** Keine Bargeldauszahlung – Spenden fließen direkt in zweckgebundene Bahn- (DB) oder Airline-Reisegutscheine.
+* **Live-Wirkungs-Nachweis:** Jede Heimfahrt erhält einen kryptografischen SHA-256-Prüfbeleg und eine direkte Dankes-Rückmeldung vom Reisenden.
+* **DSGVO- & Datenschutz-Schutzschild:** Sensible Daten (IBANs, E-Mails, Telefonnummern) werden automatisiert herausgefiltert, bevor Einträge live erscheinen.
+* **Zero-Lag & Eco-Architektur:** Schlanke Python-Engine mit `zlib`-Kompression, Delta-Filterung und `<canvas>`-Visualisierung ohne Browser-Ballast.
+
+## 🚀 Schnellstart (Lokal testen)
+```bash
+git clone https://github.com
+cd mika_v2
+python3 mika_charity_ledger.py
+# Danach im Browser öffnen: http://localhost:8766
+```
+
+## 📄 Konzept für Banken & Stiftungen
+Das vollständige Treuhand- und Partnerschaftskonzept liegt direkt im Repository unter [`KONZEPT_HEIMFAHRT_WEIHNACHTEN.md`](KONZEPT_HEIMFAHRT_WEIHNACHTEN.md).
