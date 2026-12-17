@@ -28,7 +28,7 @@ class MikaClosedLoopGovernor:
             return "PROTECT_GUARD", 80, 120, l_total, parts
         elif l_total > 1.15 or l_max > 1.25:
             return "ACTIVE_FLOW", 48, 120, l_total, parts
-        elif l_total >= 0.65:
+        elif l_total >= 0.45:
             return "ECO_HOVER", 32, 60, l_total, parts
         else:
             return "DEEP_SLEEP", 28, 60, l_total, parts
@@ -36,9 +36,14 @@ class MikaClosedLoopGovernor:
     def _set_display_hz(self, hz):
         if hz == self.current_hz:
             return
-        mode = f"DPY-3: 2560x1440_{hz} @2560x1440 +0+0 {{ViewPortIn=2560x1440, ViewPortOut=2560x1440+0+0, ForceFullCompositionPipeline=On}}"
+        if hz == 60:
+            mode = "DPY-3: 2560x1440_60 @2560x1440 +0+0 {ViewPortIn=2560x1440, ViewPortOut=2560x1440+0+0}"
+            pm = "0"
+        else:
+            mode = "DPY-3: 2560x1440_120 @2560x1440 +0+0 {ViewPortIn=2560x1440, ViewPortOut=2560x1440+0+0, ForceFullCompositionPipeline=On}"
+            pm = "1"
         subprocess.run(
-            ["nvidia-settings", "--assign", f"CurrentMetaMode={mode}"],
+            ["nvidia-settings", "-a", f"[gpu:0]/GPUPowerMizerMode={pm}", "--assign", f"CurrentMetaMode={mode}"],
             env=self.env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=1.5
         )
         self.current_hz = hz
@@ -71,4 +76,4 @@ class MikaClosedLoopGovernor:
         self.last_switch = now
         vec_str = f"W:{parts['W']}|T:{parts['T']}|C:{parts['C']}|S:{parts['S']}"
         extra = f" | Stop:{','.join(stopped)}" if stopped else ""
-        return f"[MULTI-λ -> {target_state}] Λ={l_total:.2f} ({vec_str}) -> {target_hz}Hz | Lüfter:{fan_pct}%{extra}"
+        return f"[MULTI-λ -> {target_state}] Λ={l_total:.2f} ({vec_str}) -> {target_hz}Hz/P{8 if target_hz==60 else 0} | Lüfter:{fan_pct}%{extra}"
