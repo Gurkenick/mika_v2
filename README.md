@@ -1,3 +1,5 @@
+👉 **[LIVE-DEMO ÖFFNEN](https://gurkenick.github.io/mika_v2/)** · [Treuhand-Konzept](KONZEPT_HEIMFAHRT_WEIHNACHTEN.md)
+
 # 🎄 Zuhause zu Weihnachten × MIKA v2 (Global Transparency & Mobility Ledger)
 
 **100 % transparente Heimfahrt-Hilfe** für Studierende, Pflegekräfte, Auszubildende und Familien – kombiniert mit der ressourcenschonenden **MIKA Lambda- & Recycling-Engine**.
