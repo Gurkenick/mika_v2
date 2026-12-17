@@ -142,7 +142,31 @@ class CharityHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(entry).encode("utf-8"))
 
     def do_GET(self):
-        if self.path == "/export.csv":
+        if self.path.startswith("/receipt/"):
+            tid = self.path.split("/")[-1].strip().upper()
+            hit = next((e for e in ledger.entries if e["id"].upper() == tid), None)
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.end_headers()
+            if hit:
+                r_html = f"""<!DOCTYPE html><html lang="de"><body style="background:#0d1117;color:#e6edf3;font-family:monospace;padding:30px;">
+                <div style="border:2px solid #3fb950;padding:25px;max-width:650px;background:#161b22;">
+                <h2 style="color:#3fb950;margin-top:0;">MIKA TREUHAND- & WIRKUNGSBELEG</h2>
+                <p><b>Beleg-ID:</b> {hit['id']} &nbsp;|&nbsp; <b>Prüf-Hash:</b> #{hit['hash']}</p>
+                <p><b>Zeitstempel:</b> {hit['time']}</p>
+                <p><b>Spender:</b> {hit['donor']}</p>
+                <p><b>Betrag / Ticketwert:</b> {hit['amount']:.2f} € / {hit['ticket_price']:.2f} € &rarr; <span style="color:#3fb950;">{hit['status']}</span></p>
+                <p><b>Mobilitäts-Produkt:</b> {hit['product']} ({hit['mode']})</p>
+                <p><b>Finanzierte Heimreise:</b> {hit['route']} ({hit['recipient']})</p>
+                <hr style="border-color:#30363d;">
+                <p><b>Geprüfte Live-Antwort des Reisenden:</b><br><i>"{hit['thanks']}"</i></p>
+                <button onclick="window.print()" style="background:#238636;color:#fff;border:none;padding:8px 16px;cursor:pointer;margin-top:10px;">Beleg drucken / als PDF speichern</button>
+                <a href="/" style="color:#58a6ff;margin-left:15px;">&larr; Zurück zum Board</a>
+                </div></body></html>"""
+                self.wfile.write(r_html.encode("utf-8"))
+            else:
+                self.wfile.write(b"Beleg nicht gefunden.")
+        elif self.path == "/export.csv":
             buf = io.StringIO()
             writer = csv.writer(buf, delimiter=";")
             writer.writerow(["Ticket-ID", "Zeitstempel", "Modus", "Spender", "Spende_EUR", "Ticketpreis_EUR", "Lambda", "Pruefstatus", "Empfaenger", "Strecke", "Produkt", "SHA256_Hash"])

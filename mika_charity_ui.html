@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><body style="background:#0d1117;color:#e6edf3;font-family:monospace;margin:20px;">
-<h2 style="color:#3fb950;">MIKA GLOBAL TRANSPARENZ-LEDGER (BAHN + FLUGHÄFEN / AIRLINES)</h2>
+<h2 style="color:#3fb950;">MIKA GLOBAL TRANSPARENZ-LEDGER <a href="http://localhost:8765" target="_blank" style="font-size:13px;background:#21262d;color:#58a6ff;padding:4px 10px;text-decoration:none;border:1px solid #30363d;margin-left:15px;">&rarr; System &amp; P8-Eco-Monitor (8765)</a></h2>
 <p style="color:#8b949e;">100% Zweckbindung (λ = 1.00) · Live-Hash-Prüfung · ESC = System-Selfcheck · DSGVO-Schutz</p>
 
 <div id="sc_banner" style="background:#161b22;border:1px solid #30363d;padding:8px 12px;width:1134px;margin-bottom:12px;color:#3fb950;">
@@ -71,7 +71,7 @@ function verifyHash() {
   const hit = cachedEntries.find(e => e.id.toUpperCase() === q || e.hash.toUpperCase() === q);
   if (hit) {
     out.style.color = '#3fb950';
-    out.textContent = `VERIFIZIERT: ${hit.amount.toFixed(2)} € -> ${hit.route} (${hit.product}) | ${hit.status}`;
+    out.innerHTML = `VERIFIZIERT: ${hit.amount.toFixed(2)} € &rarr; ${hit.route} | <a href="/receipt/${hit.id}" target="_blank" style="color:#58a6ff;font-weight:bold;">[Einzelbeleg / PDF öffnen]</a>`;
   } else {
     out.style.color = '#f85149';
     out.textContent = 'Kein Eintrag zu dieser ID/Hash gefunden.';
