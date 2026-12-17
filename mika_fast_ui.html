@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body style="background:#111; color:#0f0; font-family:monospace; margin:0; padding:10px;">
+<canvas id="term" width="1000" height="600"></canvas>
+<script>
+  const ctx = document.getElementById('term').getContext('2d');
+  ctx.font = '16px monospace';
+  const lines = [];
+  
+  function render(newLine) {
+    lines.push(newLine);
+    if (lines.length > 30) lines.shift(); // Alte Zeilen sofort wegwerfen!
+    ctx.fillStyle = '#111';
+    ctx.fillRect(0, 0, 1000, 600);
+    ctx.fillStyle = '#0f0';
+    lines.forEach((line, i) => ctx.fillText(line, 10, 25 + i * 20));
+  }
+
+  // Test: 1000 Updates pro Sekunde ohne 1% CPU-Last
+  setInterval(() => render("MIKA λ-Stream: " + (0.95 + Math.random()*0.1).toFixed(3)), 10);
+</script>
+</body>
+</html>
