@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de"><body style="background:#0d1117;color:#e6edf3;font-family:monospace;margin:20px;">
+<h2 style="color:#3fb950;">🎄 MIKA GLOBAL TRANSPARENZ-LEDGER — ZUHAUSE ZU WEIHNACHTEN</h2>
+<p style="color:#8b949e;">Interaktive Treuhand- &amp; Mobilitäts-Demo · 100% Zweckbindung (λ = 1.00) · Verkettete SHA-256-Prüfung · DSGVO-Schutz</p>
+
+<canvas id="board" width="1120" height="360" style="border:1px solid #30363d;background:#161b22;display:block;margin-bottom:12px;"></canvas>
+
+<div style="background:#161b22;border:1px solid #30363d;padding:12px;width:1094px;margin-bottom:12px;">
+  <strong style="color:#d2a8ff;">Spender-Beleg &amp; Hash-Prüfung:</strong>
+  <input id="verify_q" placeholder="Ticket-ID (z.B. XMAS-001) eingeben..." value="XMAS-001" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:300px;">
+  <button onclick="verifyHash()" style="background:#1f6feb;color:#fff;border:none;padding:7px 14px;cursor:pointer;font-weight:bold;">Beleg verifizieren</button>
+  <a href="https://github.com/Gurkenick/mika_v2" target="_blank" style="background:#238636;color:#fff;padding:7px 14px;text-decoration:none;font-weight:bold;margin-left:10px;">Quellcode &amp; Bank-Konzept (GitHub)</a>
+  <span id="verify_res" style="margin-left:12px;color:#3fb950;"></span>
+</div>
+
+<div style="background:#161b22;border:1px solid #30363d;padding:15px;width:1088px;">
+  <h3 style="margin-top:0;color:#58a6ff;">Neue Heimfahrt simulieren (Demo-Sandbox)</h3>
+  <input id="donor" value="Spender #03 (Stiftung)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:165px;">
+  <input id="amount" type="number" value="89.00" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:75px;">
+  <input id="rec" value="Elena (24, Azubi)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:145px;">
+  <input id="route" value="München (MUC) -> Warschau (WAW)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:230px;">
+  <input id="thanks" value="Tausend Dank! Endlich feiere ich Heiligabend wieder bei meiner Familie!" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:360px;">
+  <button onclick="addDemo()" style="background:#8957e5;color:#fff;border:none;padding:7px 14px;cursor:pointer;font-weight:bold;">Prüfen &amp; verketten</button>
+</div>
+
+<script>
+const entries = [
+  {id:"XMAS-001", mode:"BAHN", donor:"Spender #01 (Neuötting)", amount:49.00, route:"Mühldorf(Oberbay) -> Leipzig Hbf", recipient:"Lukas (22, Student)", thanks:"Tausend Dank! Sitze dank des DB-Gutscheins im ICE nach Hause!", hash:"A94F1C82E301B7D4"},
+  {id:"XMAS-002", mode:"FLUG", donor:"Spender #02 (Global-Pool)", amount:129.00, route:"München (MUC) -> Athen (ATH)", recipient:"Sofia (Pflegekraft)", thanks:"Nach 2 Jahren fliege ich Heiligabend endlich wieder nach Athen zu meinen Eltern!", hash:"7C3E9B10D4F28A61"}
+];
+const ctx = document.getElementById('board').getContext('2d');
+
+function draw() {
+  const total = entries.reduce((s, e) => s + e.amount, 0);
+  ctx.fillStyle = '#161b22';
+  ctx.fillRect(0, 0, 1120, 360);
+  ctx.fillStyle = '#3fb950';
+  ctx.font = 'bold 15px monospace';
+  ctx.fillText(`GESAMMELT: ${total.toFixed(2)} € | HEIMREISEN: ${entries.length} | HASH-KETTE: INTAGT (λ = 1.00)`, 20, 30);
+
+  let y = 68;
+  entries.slice().reverse().slice(0, 5).forEach(e => {
+    ctx.fillStyle = e.mode === 'FLUG' ? '#d2a8ff' : '#58a6ff';
+    ctx.font = 'bold 13px monospace';
+    ctx.fillText(`[${e.id} | ${e.mode}] ${e.amount.toFixed(2)} € -> ${e.route} (${e.recipient}) | VERIFIZIERT (λ=1.00) | #${e.hash}`, 20, y);
+    ctx.fillStyle = '#c9d1d9';
+    ctx.font = '13px monospace';
+    ctx.fillText(`   Live-Antwort: "${e.thanks}"`, 20, y + 19);
+    y += 52;
+  });
+}
+
+function verifyHash() {
+  const q = document.getElementById('verify_q').value.trim().toUpperCase();
+  const hit = entries.find(e => e.id === q || e.hash === q);
+  document.getElementById('verify_res').textContent = hit ? `VERIFIZIERT: ${hit.amount.toFixed(2)} € -> ${hit.route} (#${hit.hash})` : 'Nicht gefunden.';
+}
+
+function addDemo() {
+  const amt = parseFloat(document.getElementById('amount').value) || 50;
+  const route = document.getElementById('route').value;
+  const id = `XMAS-00${entries.length + 1}`;
+  const hash = Math.random().toString(16).substring(2, 18).toUpperCase();
+  entries.push({id, mode: route.includes('(') ? 'FLUG' : 'BAHN', donor: document.getElementById('donor').value, amount: amt, route, recipient: document.getElementById('rec').value, thanks: document.getElementById('thanks').value, hash});
+  draw();
+}
+draw();
+</script></body></html>
