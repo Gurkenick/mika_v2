@@ -1,37 +1,40 @@
 <!DOCTYPE html>
 <html lang="de"><body style="background:#0d1117;color:#e6edf3;font-family:monospace;margin:20px;">
 <h2 style="color:#3fb950;">MIKA GLOBAL TRANSPARENZ-LEDGER <a href="http://localhost:8765" target="_blank" style="font-size:13px;background:#21262d;color:#58a6ff;padding:4px 10px;text-decoration:none;border:1px solid #30363d;margin-left:15px;">&rarr; System &amp; P8-Eco-Monitor (8765)</a></h2>
-<p style="color:#8b949e;">100% Zweckbindung (λ = 1.00) · Live-Hash-Prüfung · ESC = System-Selfcheck · DSGVO-Schutz</p>
+<p style="color:#8b949e;">Verkettete SHA-256-Hash-Kette · 100% Zweckbindung (λ = 1.00) · ESC = Selfcheck · Treuhand-PIN geschützt</p>
 
 <div id="sc_banner" style="background:#161b22;border:1px solid #30363d;padding:8px 12px;width:1134px;margin-bottom:12px;color:#3fb950;">
-  System-Status: Bereit (Drücke <b>ESC</b> für Live-Selfcheck aller MIKA- & Eco-Module)
+  System-Status: Bereit (Drücke <b>ESC</b> für Live-Selfcheck aller MIKA- &amp; Eco-Module)
 </div>
 
 <canvas id="board" width="1160" height="400" style="border:1px solid #30363d;background:#161b22;display:block;margin-bottom:12px;"></canvas>
 <div id="travel_links" style="background:#161b22;border:1px solid #30363d;padding:10px;width:1138px;margin-bottom:12px;font-size:13px;"></div>
 
 <div style="background:#161b22;border:1px solid #30363d;padding:12px;width:1134px;margin-bottom:12px;">
-  <strong style="color:#d2a8ff;">Spender-Beleg & Hash-Prüfung:</strong>
-  <input id="verify_q" placeholder="Ticket-ID (z.B. XMAS-001) oder Hash eingeben..." style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:360px;">
+  <strong style="color:#d2a8ff;">Spender-Beleg &amp; Hash-Prüfung:</strong>
+  <input id="verify_q" placeholder="Ticket-ID (z.B. XMAS-001) oder Hash eingeben..." style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:340px;">
   <button onclick="verifyHash()" style="background:#1f6feb;color:#fff;border:none;padding:7px 14px;cursor:pointer;font-weight:bold;">Beleg verifizieren</button>
-  <a href="/export.csv" style="background:#8957e5;color:#fff;padding:7px 14px;text-decoration:none;font-weight:bold;margin-left:15px;">Bank- & Prüfer-Export (.CSV)</a><span id="verify_res" style="margin-left:15px;color:#3fb950;"></span>
+  <a href="/export.csv" style="background:#8957e5;color:#fff;padding:7px 14px;text-decoration:none;font-weight:bold;margin-left:10px;">Bank- &amp; Prüfer-Export (.CSV)</a>
+  <span id="verify_res" style="margin-left:12px;color:#3fb950;"></span>
 </div>
 
 <div style="background:#161b22;border:1px solid #30363d;padding:15px;width:1128px;">
-  <h3 style="margin-top:0;color:#58a6ff;">Neue Heimreise (Bahn oder Flughafen IATA-Code) freigeben</h3>
-  <input id="donor" placeholder="Spender" value="Spender #03 (Weltweit)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:175px;">
-  <input id="amount" type="number" step="0.5" value="115.00" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:75px;">
-  <input id="price" type="number" step="0.5" value="115.00" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:75px;">
-  <input id="rec" placeholder="Empfänger" value="Mateo (Student)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:140px;">
-  <input id="start" placeholder="Bahnhof oder IATA" value="MUC" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:155px;">
-  <input id="dest" placeholder="Ziel oder IATA" value="WAW" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:155px;">
+  <h3 style="margin-top:0;color:#58a6ff;">Neue Heimreise freigeben (Treuhand-Autorisierung erforderlich)</h3>
+  <input id="donor" placeholder="Spender" value="Spender #03 (Weltweit)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:165px;">
+  <input id="amount" type="number" step="0.5" value="115.00" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:70px;">
+  <input id="price" type="number" step="0.5" value="115.00" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:70px;">
+  <input id="rec" placeholder="Empfänger" value="Mateo (Student)" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:135px;">
+  <input id="start" placeholder="Start / IATA" value="MUC" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:135px;">
+  <input id="dest" placeholder="Ziel / IATA" value="WAW" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:135px;">
   <select id="prod" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;">
     <option>Airline Fluggutschein (Global)</option>
     <option>DB Geschenkgutschein</option>
     <option>DB ICE Sparpreis</option>
   </select><br><br>
-  <input id="thanks" placeholder="Live-Dankesantwort" value="Abflug ab München nach Warschau! Tausend Dank für dieses Weihnachtsgeschenk!" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:880px;">
-  <button onclick="sendEntry()" style="background:#238636;color:#fff;border:none;padding:7px 16px;cursor:pointer;font-weight:bold;">Ticket / Flug prüfen & buchen</button>
+  <input id="thanks" placeholder="Live-Dankesantwort" value="Abflug ab München nach Warschau! Tausend Dank für dieses Weihnachtsgeschenk!" style="background:#0d1117;color:#fff;border:1px solid #30363d;padding:6px;width:740px;">
+  <input id="pin" type="password" placeholder="Admin-PIN" value="2026" style="background:#0d1117;color:#3fb950;border:1px solid #30363d;padding:6px;width:95px;">
+  <button onclick="sendEntry()" style="background:#238636;color:#fff;border:none;padding:7px 16px;cursor:pointer;font-weight:bold;">Freigeben &amp; verketten</button>
+  <span id="add_msg" style="margin-left:10px;color:#f85149;"></span>
 </div>
 
 <script>
@@ -46,12 +49,12 @@ async function refresh() {
   ctx.fillStyle = '#161b22';
   ctx.fillRect(0, 0, 1160, 400);
 
-  ctx.fillStyle = '#3fb950';
-  ctx.font = 'bold 16px monospace';
-  ctx.fillText(`GESAMMELT: ${d.total_eur.toFixed(2)} €  |  HEIMREISEN: ${d.count}  |  FLUGHÄFEN: ${d.airports_loaded}  |  ECO-SCHUTZ: AKTIV`, 20, 30);
+  ctx.fillStyle = d.chain_ok ? '#3fb950' : '#f85149';
+  ctx.font = 'bold 15px monospace';
+  ctx.fillText(`GESAMMELT: ${d.total_eur.toFixed(2)} € | HEIMREISEN: ${d.count} | HASH-KETTE: ${d.chain_msg}`, 20, 30);
 
   let y = 66;
-  let linksHtml = '<strong style="color:#58a6ff;">Direkte Bahn- & Flug-Prüflinks:</strong> ';
+  let linksHtml = '<strong style="color:#58a6ff;">Direkte Bahn- &amp; Flug-Prüflinks:</strong> ';
   d.entries.slice().reverse().forEach(e => {
     ctx.fillStyle = e.status.includes('VERIFIZIERT') ? (e.mode === 'FLUG' ? '#d2a8ff' : '#58a6ff') : '#f85149';
     ctx.font = 'bold 13px monospace';
@@ -71,15 +74,16 @@ function verifyHash() {
   const hit = cachedEntries.find(e => e.id.toUpperCase() === q || e.hash.toUpperCase() === q);
   if (hit) {
     out.style.color = '#3fb950';
-    out.innerHTML = `VERIFIZIERT: ${hit.amount.toFixed(2)} € &rarr; ${hit.route} | <a href="/receipt/${hit.id}" target="_blank" style="color:#58a6ff;font-weight:bold;">[Einzelbeleg / PDF öffnen]</a>`;
+    out.innerHTML = `VERIFIZIERT: ${hit.amount.toFixed(2)} € &rarr; ${hit.route} | <a href="/receipt/${hit.id}" target="_blank" style="color:#58a6ff;font-weight:bold;">[Einzelbeleg / PDF]</a>`;
   } else {
     out.style.color = '#f85149';
-    out.textContent = 'Kein Eintrag zu dieser ID/Hash gefunden.';
+    out.textContent = 'Kein Eintrag gefunden.';
   }
 }
 
 async function sendEntry() {
-  await fetch('/add', {
+  const msg = document.getElementById('add_msg');
+  const res = await fetch('/add', {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({
@@ -90,10 +94,19 @@ async function sendEntry() {
       start: document.getElementById('start').value,
       dest: document.getElementById('dest').value,
       product: document.getElementById('prod').value,
-      thanks: document.getElementById('thanks').value
+      thanks: document.getElementById('thanks').value,
+      pin: document.getElementById('pin').value
     })
   });
-  refresh();
+  const data = await res.json();
+  if (!res.ok) {
+    msg.style.color = '#f85149';
+    msg.textContent = data.error;
+  } else {
+    msg.style.color = '#3fb950';
+    msg.textContent = `Verkettet als ${data.id} (#${data.hash})`;
+    refresh();
+  }
 }
 
 document.addEventListener('keydown', async (e) => {

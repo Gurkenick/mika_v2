@@ -1,6 +1,6 @@
 import csv
-import io
 import hashlib
+import io
 import json
 import os
 import re
@@ -13,6 +13,7 @@ from mika_selfcheck import run_full_selfcheck
 LEDGER_FILE = os.path.expanduser("~/mika_v2/mika_charity_ledger.bin")
 AIRPORTS_CSV = os.path.expanduser("~/mika_v2/airports.csv")
 HTML_FILE = os.path.expanduser("~/mika_v2/mika_charity_ui.html")
+ADMIN_PIN = os.environ.get("MIKA_ADMIN_PIN", "2026")
 
 def load_airports():
     mapping = {
@@ -49,6 +50,10 @@ def build_travel_link(mode, start_pt, dest_pt):
         return "https://google.com" + urllib.parse.quote(f"Flug {s_clean} nach {d_clean}")
     return "https://bahn.de" + urllib.parse.quote(s_clean) + "&zo=" + urllib.parse.quote(d_clean)
 
+def compute_entry_hash(entry, prev_hash):
+    raw = f"{prev_hash}|{entry['id']}|{entry['time']}|{entry['donor']}|{entry['amount']:.2f}|{entry['ticket_price']:.2f}|{entry['route']}|{entry['product']}|{entry['thanks']}"
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16].upper()
+
 class MikaCharityLedger:
     def __init__(self):
         self.entries = self._load()
@@ -67,6 +72,17 @@ class MikaCharityLedger:
         with open(LEDGER_FILE, "wb") as f:
             f.write(packed)
 
+    def verify_chain(self):
+        prev = "GENESIS_00000000"
+        for e in self.entries:
+            if e.get("prev_hash") != prev:
+                return False, f"Bruch bei {e.get('id')}"
+            expected = compute_entry_hash(e, prev)
+            if e.get("hash") != expected:
+                return False, f"Manipulation bei {e.get('id')}"
+            prev = e["hash"]
+        return True, f"KETTE INTAGT ({len(self.entries)} Glieder)"
+
     def create_ticket_grant(self, donor_alias, amount_eur, ticket_price_eur, recipient_alias, start_pt, dest_pt, product, thanks_msg):
         lam = round(ticket_price_eur / max(0.01, amount_eur), 2)
         status = "VERIFIZIERT (λ=1.00)" if 0.98 <= lam <= 1.02 else f"ABWEICHUNG (λ={lam})"
@@ -79,13 +95,10 @@ class MikaCharityLedger:
         d_label = AIRPORTS.get(dest_pt.strip().upper(), dest_pt.strip()) if mode == "FLUG" else dest_pt.strip()
         route = f"{s_label} -> {d_label}"
 
-        ts = time.strftime("%Y-%m-%d %H:%M:%S")
-        raw_proof = f"{ts}|{donor_alias}|{amount_eur}|{ticket_price_eur}|{route}|{product}|{clean_thanks}"
-        proof_hash = hashlib.sha256(raw_proof.encode("utf-8")).hexdigest()[:12].upper()
-
+        prev_hash = self.entries[-1]["hash"] if self.entries else "GENESIS_00000000"
         entry = {
             "id": f"XMAS-{len(self.entries)+1:03d}",
-            "time": ts,
+            "time": time.strftime("%Y-%m-%d %H:%M:%S"),
             "mode": mode,
             "donor": sanitize_privacy(donor_alias),
             "amount": round(amount_eur, 2),
@@ -97,15 +110,16 @@ class MikaCharityLedger:
             "product": sanitize_privacy(product),
             "travel_url": build_travel_link(mode, start_pt, dest_pt),
             "thanks": clean_thanks,
-            "hash": proof_hash
+            "prev_hash": prev_hash
         }
+        entry["hash"] = compute_entry_hash(entry, prev_hash)
         self.entries.append(entry)
         self.save()
         return entry
 
 ledger = MikaCharityLedger()
 
-if not ledger.entries or "mode" not in ledger.entries[-1]:
+if not ledger.entries or "prev_hash" not in ledger.entries[-1]:
     ledger.entries = []
     ledger.create_ticket_grant(
         "Spender #01 (Neuötting)", 49.00, 49.00,
@@ -126,6 +140,13 @@ class CharityHandler(BaseHTTPRequestHandler):
         if self.path == "/add":
             length = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(length).decode("utf-8"))
+            if str(body.get("pin", "")).strip() != ADMIN_PIN:
+                self.send_response(403)
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": "Ungültige Treuhand-PIN! Buchung abgelehnt."}).encode("utf-8"))
+                return
+
             entry = ledger.create_ticket_grant(
                 body.get("donor", "Anonym"),
                 float(body.get("amount", 0)),
@@ -145,22 +166,23 @@ class CharityHandler(BaseHTTPRequestHandler):
         if self.path.startswith("/receipt/"):
             tid = self.path.split("/")[-1].strip().upper()
             hit = next((e for e in ledger.entries if e["id"].upper() == tid), None)
+            chain_ok, chain_msg = ledger.verify_chain()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.end_headers()
             if hit:
                 r_html = f"""<!DOCTYPE html><html lang="de"><body style="background:#0d1117;color:#e6edf3;font-family:monospace;padding:30px;">
-                <div style="border:2px solid #3fb950;padding:25px;max-width:650px;background:#161b22;">
+                <div style="border:2px solid #3fb950;padding:25px;max-width:680px;background:#161b22;">
                 <h2 style="color:#3fb950;margin-top:0;">MIKA TREUHAND- & WIRKUNGSBELEG</h2>
-                <p><b>Beleg-ID:</b> {hit['id']} &nbsp;|&nbsp; <b>Prüf-Hash:</b> #{hit['hash']}</p>
-                <p><b>Zeitstempel:</b> {hit['time']}</p>
-                <p><b>Spender:</b> {hit['donor']}</p>
+                <p><b>Beleg-ID:</b> {hit['id']} &nbsp;|&nbsp; <b>Ketten-Status:</b> <span style="color:#3fb950;">{chain_msg}</span></p>
+                <p><b>Vorheriger Hash:</b> #{hit['prev_hash']}<br><b>Aktueller Hash:</b> #{hit['hash']}</p>
+                <p><b>Zeitstempel:</b> {hit['time']} &nbsp;|&nbsp; <b>Spender:</b> {hit['donor']}</p>
                 <p><b>Betrag / Ticketwert:</b> {hit['amount']:.2f} € / {hit['ticket_price']:.2f} € &rarr; <span style="color:#3fb950;">{hit['status']}</span></p>
                 <p><b>Mobilitäts-Produkt:</b> {hit['product']} ({hit['mode']})</p>
                 <p><b>Finanzierte Heimreise:</b> {hit['route']} ({hit['recipient']})</p>
                 <hr style="border-color:#30363d;">
                 <p><b>Geprüfte Live-Antwort des Reisenden:</b><br><i>"{hit['thanks']}"</i></p>
-                <button onclick="window.print()" style="background:#238636;color:#fff;border:none;padding:8px 16px;cursor:pointer;margin-top:10px;">Beleg drucken / als PDF speichern</button>
+                <button onclick="window.print()" style="background:#238636;color:#fff;border:none;padding:8px 16px;cursor:pointer;margin-top:10px;">Beleg drucken / PDF</button>
                 <a href="/" style="color:#58a6ff;margin-left:15px;">&larr; Zurück zum Board</a>
                 </div></body></html>"""
                 self.wfile.write(r_html.encode("utf-8"))
@@ -169,9 +191,9 @@ class CharityHandler(BaseHTTPRequestHandler):
         elif self.path == "/export.csv":
             buf = io.StringIO()
             writer = csv.writer(buf, delimiter=";")
-            writer.writerow(["Ticket-ID", "Zeitstempel", "Modus", "Spender", "Spende_EUR", "Ticketpreis_EUR", "Lambda", "Pruefstatus", "Empfaenger", "Strecke", "Produkt", "SHA256_Hash"])
+            writer.writerow(["Ticket-ID", "Zeitstempel", "Modus", "Spender", "Spende_EUR", "Ticketpreis_EUR", "Lambda", "Pruefstatus", "Empfaenger", "Strecke", "Produkt", "Prev_Hash", "SHA256_Hash"])
             for e in ledger.entries:
-                writer.writerow([e["id"], e["time"], e["mode"], e["donor"], f"{e['amount']:.2f}", f"{e['ticket_price']:.2f}", e["lambda"], e["status"], e["recipient"], e["route"], e["product"], e["hash"]])
+                writer.writerow([e["id"], e["time"], e["mode"], e["donor"], f"{e['amount']:.2f}", f"{e['ticket_price']:.2f}", e["lambda"], e["status"], e["recipient"], e["route"], e["product"], e["prev_hash"], e["hash"]])
             csv_bytes = buf.getvalue().encode("utf-8-sig")
             self.send_response(200)
             self.send_header("Content-Type", "text/csv; charset=utf-8")
@@ -185,6 +207,7 @@ class CharityHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(run_full_selfcheck()).encode("utf-8"))
         elif self.path == "/ledger":
             total_eur = sum(e["amount"] for e in ledger.entries)
+            chain_ok, chain_msg = ledger.verify_chain()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -192,6 +215,8 @@ class CharityHandler(BaseHTTPRequestHandler):
                 "total_eur": round(total_eur, 2),
                 "count": len(ledger.entries),
                 "airports_loaded": len(AIRPORTS),
+                "chain_ok": chain_ok,
+                "chain_msg": chain_msg,
                 "entries": ledger.entries[-8:]
             }).encode("utf-8"))
         else:
