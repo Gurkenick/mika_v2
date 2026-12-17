@@ -68,4 +68,13 @@ async function sendEntry() {
 }
 setInterval(refresh, 3000);
 refresh();
+
+document.addEventListener('keydown', async (e) => {
+  if (e.key === 'Escape') {
+    const r = await fetch('/selfcheck');
+    const sc = await r.json();
+    alert(sc.header + '\n\n' + sc.lines.join('\n'));
+    refresh();
+  }
+});
 </script></body></html>

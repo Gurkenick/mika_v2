@@ -7,6 +7,7 @@ import time
 import urllib.parse
 import zlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from mika_selfcheck import run_full_selfcheck
 
 LEDGER_FILE = os.path.expanduser("~/mika_v2/mika_charity_ledger.bin")
 AIRPORTS_CSV = os.path.expanduser("~/mika_v2/airports.csv")
@@ -140,7 +141,12 @@ class CharityHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(entry).encode("utf-8"))
 
     def do_GET(self):
-        if self.path == "/ledger":
+        if self.path == "/selfcheck":
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(json.dumps(run_full_selfcheck()).encode("utf-8"))
+        elif self.path == "/ledger":
             total_eur = sum(e["amount"] for e in ledger.entries)
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
