@@ -1,4 +1,5 @@
 import csv
+import io
 import hashlib
 import json
 import os
@@ -141,7 +142,19 @@ class CharityHandler(BaseHTTPRequestHandler):
             self.wfile.write(json.dumps(entry).encode("utf-8"))
 
     def do_GET(self):
-        if self.path == "/selfcheck":
+        if self.path == "/export.csv":
+            buf = io.StringIO()
+            writer = csv.writer(buf, delimiter=";")
+            writer.writerow(["Ticket-ID", "Zeitstempel", "Modus", "Spender", "Spende_EUR", "Ticketpreis_EUR", "Lambda", "Pruefstatus", "Empfaenger", "Strecke", "Produkt", "SHA256_Hash"])
+            for e in ledger.entries:
+                writer.writerow([e["id"], e["time"], e["mode"], e["donor"], f"{e['amount']:.2f}", f"{e['ticket_price']:.2f}", e["lambda"], e["status"], e["recipient"], e["route"], e["product"], e["hash"]])
+            csv_bytes = buf.getvalue().encode("utf-8-sig")
+            self.send_response(200)
+            self.send_header("Content-Type", "text/csv; charset=utf-8")
+            self.send_header("Content-Disposition", "attachment; filename=MIKA_Treuhand_Pruefbericht.csv")
+            self.end_headers()
+            self.wfile.write(csv_bytes)
+        elif self.path == "/selfcheck":
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
