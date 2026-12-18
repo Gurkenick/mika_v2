@@ -6,33 +6,34 @@ def adb(cmd):
 
 def get_batt():
     raw = adb(["shell", "dumpsys", "battery"])
-    vals = dict((k.strip(), v.strip()) for line in raw.splitlines() if ":" in line for k, v in [line.split(":", 1)])
-    return int(vals.get("level", 0).strip()), int(vals.get("voltage", 0).strip()), int(vals.get("temperature", 0).strip()) / 10.0
+    vals = dict((k.strip(), v.strip()) for l in raw.splitlines() if ":" in l for k, v in [l.split(":", 1)])
+    return int(vals.get("level", 0)), int(vals.get("voltage", 0)), int(vals.get("temperature", 0)) / 10.0
 
-def run_wave_charge(target_pct=85, waves=3, on_sec=20, off_sec=8):
-    print(f"\n=== MIKA WELLENLADUNG (PULSE-CHARGING) -> ZIEL {target_pct}% ===")
+def monitor_2pct_steps(target_pct=84, step_pct=2):
+    lvl, mv, temp = get_batt()
+    last_reported = lvl
+    print(f"=== MIKA 2%-DELTA-LADEWÄCHTER AKTIV (Start: {lvl}% | {mv} mV | {temp}°C -> Ziel: {target_pct}%) ===")
+
     try:
-        for w in range(1, waves + 1):
+        while True:
             lvl, mv, temp = get_batt()
-            if lvl >= target_pct or temp > 38.0:
-                print(f"Ziel/Schutz erreicht ({lvl}% | {temp}°C) -> Wellenladung beendet.")
+            if temp > 39.0:
+                print(f"[TEMP-SCHUTZ] {temp}°C erreicht -> Bitte Ladekabel kurz abziehen!")
+                subprocess.run(["notify-send", "MIKA Akku-Schutz", f"Temperatur {temp}°C – Bitte abstecken!"], stderr=subprocess.DEVNULL)
                 break
 
-            # Ladewelle aktiv
-            adb(["shell", "dumpsys", "battery", "reset"])
-            print(f"[WELLE {w}/{waves} -> LADEN ({on_sec}s)] Stand: {lvl}% | {mv} mV | {temp}°C")
-            time.sleep(on_sec)
+            if lvl >= target_pct:
+                print(f"[ZIEL ERREICHT] {lvl}% ({mv} mV | {temp}°C) -> Optimaler Eco-Ladestand!")
+                subprocess.run(["notify-send", "MIKA Eco-Charge Fertig", f"Akku bei {lvl}% ({mv} mV) – Kann abgesteckt werden!"], stderr=subprocess.DEVNULL)
+                break
 
-            # Ruhewelle (Ionen-Entspannung)
-            adb(["shell", "dumpsys", "battery", "unplug"])
-            lvl2, mv2, temp2 = get_batt()
-            print(f"[WELLE {w}/{waves} -> PAUSE ({off_sec}s)] Ruhespannung: {mv2} mV | {temp2}°C")
-            time.sleep(off_sec)
-    finally:
-        # Immer sauber auf normalen Ladezustand zurücksetzen
-        adb(["shell", "dumpsys", "battery", "reset"])
-        lvl, mv, temp = get_batt()
-        print(f"\nWellen-Zyklus abgeschlossen -> Aktuell: {lvl}% | {mv} mV | {temp}°C")
+            if (lvl - last_reported) >= step_pct:
+                print(f"[+2% SCHRITT] Stand: {lvl}% | Spannung: {mv} mV | Temp: {temp}°C")
+                last_reported = lvl
+
+            time.sleep(20)  # Ruhiger 20-Sekunden-Takt (kein CPU-Wecken)
+    except KeyboardInterrupt:
+        print("\nLadewächter beendet.")
 
 if __name__ == "__main__":
-    run_wave_charge(target_pct=85, waves=3, on_sec=15, off_sec=5)
+    monitor_2pct_steps(target_pct=84, step_pct=2)
