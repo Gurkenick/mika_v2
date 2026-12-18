@@ -6,7 +6,7 @@ def adb(cmd):
 
 def get_batt():
     raw = adb(["shell", "dumpsys", "battery"])
-    vals = dict(line.split(":", 1) for line in raw.splitlines() if ":" in line)
+    vals = dict((k.strip(), v.strip()) for line in raw.splitlines() if ":" in line for k, v in [line.split(":", 1)])
     return int(vals.get("level", 0).strip()), int(vals.get("voltage", 0).strip()), int(vals.get("temperature", 0).strip()) / 10.0
 
 def run_wave_charge(target_pct=85, waves=3, on_sec=20, off_sec=8):

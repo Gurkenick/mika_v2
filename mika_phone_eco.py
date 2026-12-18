@@ -16,7 +16,7 @@ def optimize_and_check_phone():
 
     # 1. Echte Zell-Telemetrie auslesen
     batt_raw = adb(["shell", "dumpsys", "battery"])
-    vals = dict(line.split(":", 1) for line in batt_raw.splitlines() if ":" in line)
+    vals = dict((k.strip(), v.strip()) for line in batt_raw.splitlines() if ":" in line for k, v in [line.split(":", 1)])
     level = int(vals.get("level", 0).strip())
     volt_mv = int(vals.get("voltage", 0).strip())
     temp_c = int(vals.get("temperature", 0).strip()) / 10.0
