@@ -29,7 +29,7 @@ def analyze_pole_balance(target_year=2026):
 
 if __name__ == "__main__":
     print("=== MIKA RÜCKRECHNUNG: ERDACHSE (GRUNDWASSER) VS. MAGNETPOL (ERDKERN) ===\n")
-    for yr in:
+    for yr in (1920, 1950, 1970, 1990, 2010, 2026):
         r = analyze_pole_balance(yr)
         status = "VORINDUSTRIELLES GLEICHGEWICHT" if yr <= 1970 else f"MENSCH-DRIFT AKTIV (λ={r['lam']})"
         print(f"Jahr {r['year']} | Grundwasser-Achsversatz: {r['gw_cm']:6.1f} cm | Natur-Drift: {r['nat_cm']:6.1f} cm | Magnetpol-Drift: {r['mag_km']:6.1f} km | {status}")

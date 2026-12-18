@@ -26,6 +26,6 @@ def analyze_aral_sea(target_year=2026):
 
 if __name__ == "__main__":
     print("=== MIKA ARALSEE-ANALYSE: MASSENVERLUST, KRUSTENHEBUNG & ERDACHSE ===\n")
-    for yr in:
+    for yr in (1920, 1950, 1970, 1990, 2010, 2026):
         r = analyze_aral_sea(yr)
         print(f"Jahr {r['year']} | Wasserverlust: {r['loss_gt']:6.1f} Gt | Krustenhebung: +{r['uplift_cm']:4.1f} cm | Hebel (45°N): {r['leverage']} | Pol-Anteil: {r['pole_cm']:4.2f} cm")
