@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 import zlib
 
@@ -87,7 +88,15 @@ class MikaWebArchiver:
 
 if __name__ == "__main__":
     arch = MikaWebArchiver()
-    if len(sys.argv) >= 3 and sys.argv[1] == "add":
+    if len(sys.argv) >= 3 and sys.argv[1] == "wiki":
+        topic = "_".join(sys.argv[2:])
+        url = "https://de." + "wikipedia.org/wiki/" + urllib.parse.quote(topic)
+        print(arch.index_url(url))
+        hits, ms = arch.search(sys.argv[2])
+        print(f"=== OFFLINE-SUCHE ({len(hits)} Treffer in {ms:.2f} ms) ===")
+        for title, u, snip in hits:
+            print(f"\n* {title}\n  ...{snip}...")
+    elif len(sys.argv) >= 3 and sys.argv[1] == "add":
         print(arch.index_url(sys.argv[2]))
     elif len(sys.argv) >= 3 and sys.argv[1] == "search":
         hits, ms = arch.search(" ".join(sys.argv[2:]))
