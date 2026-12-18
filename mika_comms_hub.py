@@ -43,6 +43,7 @@ class MikaBlackboardPubSub:
         t = text.lower()
         if any(w in s or w in t for w in ["stiftung", "bank", "treuhand", "partner", "konto", "sparkasse"]):
             return "mika/stiftung", "HIGH (λ=1.50)"
+        elif any(w in s or w in t for w in ["system", "watt", "selfcheck", "eco", "gpu", "p8"]): return "mika/system", "SYS (λ=0.90)"
         elif any(w in s or w in t for w in ["bahn", "flug", "reisende", "danke", "zug", "ice", "heiligabend"]):
             return "mika/reisende", "LIVE (λ=1.00)"
         elif any(w in s or w in t for w in ["system", "watt", "selfcheck", "eco", "gpu", "p8"]):

@@ -10,6 +10,8 @@ from mika_persistent import MikaPersistentEngine
 from mika_neural import MikaNeuralPredictor, check_device_latency, get_net_mbps
 from mika_audio_check import analyze_pioneer_fan_500hz
 from mika_fan_hover import MikaRotorFanController
+from mika_closed_loop import MikaClosedLoopGovernor
+gov_loop = MikaClosedLoopGovernor(watt_limit=42.0)
 fan_ctrl = MikaRotorFanController()
 
 mika = MikaPersistentEngine()
@@ -89,6 +91,9 @@ def sensor_loop():
             ("PIONEER_FAN_500HZ", fan_500hz, 110.3),
             ("PIONEER_NET_MS", lat_pioneer, 5.0)
         ]
+        gov_event = gov_loop.regulate(gpu_watt)
+        if gov_event:
+            log_event(gov_event)
         fan_event = fan_ctrl.update(temp)
         if fan_event:
             log_event(fan_event)
@@ -184,6 +189,6 @@ poll();
             self.wfile.write(html.encode())
 
 if __name__ == "__main__":
-    threading.Thread(target=eco_fan_worker, daemon=True).start()
+    # eco_fan_worker deaktiviert (kein Audio-Switch)
     threading.Thread(target=sensor_loop, daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0", 8765), FastHandler).serve_forever()

@@ -12,7 +12,7 @@ def run_full_selfcheck():
 
     # 1. Core Telemetry Daemon prüfen (Port 8765)
     try:
-        d = json.loads(urllib.request.urlopen("http://127.0.0", timeout=0.8).read())
+        d = json.loads(urllib.request.urlopen("http://localhost:8765/data", timeout=0.8).read())
         results.append(f"CORE-DAEMON : OK (Takt #{d['heartbeat']} | {d['total_watt']}W | {d['cookies']} Cookies)")
     except Exception:
         all_ok = False
@@ -21,7 +21,7 @@ def run_full_selfcheck():
 
     # 2. Charity Transparency Ledger prüfen (Port 8766)
     try:
-        c = json.loads(urllib.request.urlopen("http://127.0.0", timeout=0.8).read())
+        c = json.loads(urllib.request.urlopen("http://localhost:8765/data", timeout=0.8).read())
         results.append(f"CHARITY-WEB : OK ({c['count']} Heimfahrten | {c['total_eur']:.2f}€ | λ=1.00)")
     except Exception:
         all_ok = False
