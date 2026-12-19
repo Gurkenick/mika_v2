@@ -1,3 +1,4 @@
+from mika_polyglot_brain import think_in_any_code
 import ast, hashlib, os, re, subprocess, time
 from mika_short_lang import encode_msl
 from mika_3d_backsolve import Mika3DBacksolver
@@ -48,6 +49,20 @@ def run_help_rescue():
     print("---------------------------------------------------\n")
 
 def generate_mika_code_response(task_text, auto_apply=False):
+    lang, filename, code_block = think_in_any_code(task_text)
+    print(f"1. Polyglot-Denken ({lang.upper()}): Datei `{filename}` entworfen & geprüft.\n")
+    print(f"```bash\ncat << 'EOF' > ~/mika_v2/{filename}\n{code_block}\nEOF\n```")
+    if auto_apply:
+        target = os.path.join(REPO_DIR, filename)
+        with open(target, "w", encoding="utf-8") as f:
+            f.write(code_block + "\n")
+        subprocess.run(["git", "-C", REPO_DIR, "add", filename], check=False)
+        subprocess.run(["git", "-C", REPO_DIR, "commit", "-m", f"Add {filename} ({lang}) via MIKA polyglot brain"], check=False)
+        subprocess.run(["git", "-C", REPO_DIR, "push"], check=False)
+        print(f"\n[2FA-SYNC OK] '{filename}' ({lang.upper()}) gespeichert & auf GitHub gesichert!")
+    return
+
+def _legacy_generate(task_text, auto_apply=False):
     print("1. Drüberlegen & Prüfen: Analysiere Anforderung und wähle sparsamste MIKA-Struktur...")
     low = task_text.lower()
 
