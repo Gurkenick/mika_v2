@@ -103,7 +103,7 @@ def prepare_centered_foreground(frames, ref_images, ss):
 
     cx, cy = find_mask_center(main_fr)
     # Zentriere die Maske exakt auf die Mitte (0.5, 0.46) & skaliere sauber mit Lanczos hoch
-    fg = ImageOps.fit(main_fr, (ss, ss), Image.Resampling.LANCZOS, centering=(cx, cy))
+    fg = ImageOps.fit(main_fr, (ss, ss), Image.Resampling.LANCZOS, centering=(cx, cy - 0.04))
 
     # Überbelichtungs-Korrektur: Nutze die Referenzbilder für sattere, nicht-ausgebrannte Porzellan-Details
     fg = ImageEnhance.Brightness(fg).enhance(0.90)
@@ -121,14 +121,15 @@ def prepare_centered_foreground(frames, ref_images, ss):
         except Exception:
             pass
 
-    # Freistell-Maske: Maske exakt im Zentrum + Oberkörper (Gurkenick-Shirt) darunter
+    # 1. Gurkenick-T-Shirt einmal sauber ausschneiden und im privaten Archiv abheften
+    shirt_crop = fg.crop((int(ss*0.18), int(ss*0.56), int(ss*0.82), int(ss*0.98)))
+    shirt_crop.save(os.path.join(PRIV_DIR, "archiv_gurkenick_shirt.png"), "PNG")
+
+    # 2. Freistell-Maske: Nur die Porzellan-Maske exakt im Zentrum (50%, 50%), T-Shirt beiseitegelegt
     hsv = fg.convert("RGB").convert("HSV")
     px_hsv = hsv.load()
     alpha_mask = Image.new("L", (ss, ss), 0)
-    ad = ImageDraw.Draw(alpha_mask)
-    # Zentrale Maske (exakt Mitte) + Schultern/Shirt
-    ad.ellipse([int(ss*0.32), int(ss*0.24), int(ss*0.68), int(ss*0.64)], fill=255)
-    ad.ellipse([int(ss*0.20), int(ss*0.54), int(ss*0.80), int(ss*0.98)], fill=255)
+    ImageDraw.Draw(alpha_mask).ellipse([int(ss*0.31), int(ss*0.26), int(ss*0.69), int(ss*0.74)], fill=255)
 
     m_px = alpha_mask.load()
     for y in range(ss):
@@ -136,8 +137,8 @@ def prepare_centered_foreground(frames, ref_images, ss):
             if m_px[x, y] == 0:
                 continue
             _, sat, val = px_hsv[x, y]
-            in_core = (ss*0.37 <= x <= ss*0.63) and (ss*0.28 <= y <= ss*0.88)
-            if not in_core and val > 100 and sat < 45:
+            in_mask_core = (ss*0.36 <= x <= ss*0.64) and (ss*0.30 <= y <= ss*0.70)
+            if not in_mask_core and val > 100 and sat < 45:
                 m_px[x, y] = 0
 
     soft_alpha = alpha_mask.filter(ImageFilter.GaussianBlur(max(6, ss // 55)))
