@@ -12,7 +12,7 @@ REPO_DIR = os.path.expanduser("~/mika_v2")
 UI_FILE = os.path.join(REPO_DIR, "mika_fast_ui.html")
 
 CHAT_KEYWORDS = ("wie geht", "alles klar", "hallo", "heho", "servus", "guten abend", "guten tag", "danke", "wer bist du", "stimmtest", "stimme", "sprich", "sag mal")
-SYS_KEYWORDS = ("hilf", "statisch", "status", "eco", "spiel", "wörterbuch", "alter", "notruf", "gewalt")
+SYS_KEYWORDS = ("dont panic", "don't panic", "keine panik", "hilf", "statisch", "status", "eco", "spiel", "wörterbuch", "alter", "notruf", "gewalt")
 
 def mika_sovereign_response(user_q):
     low = user_q.lower().strip()
