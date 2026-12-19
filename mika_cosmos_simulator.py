@@ -73,6 +73,8 @@ def simulate_planet_nine_hypothesis():
         f"  • Mittlere Distanz : ~{a_au:.0f} AE (ca. {light_hours} Lichtstunden von der Sonne)\n"
         f"  • Kepler-Umlaufzeit: ~{period_years:,.0f} Erdjahre pro Sonnenumrundung\n"
         f"  • Such-Himmelsfeld : {search_sky} (Aktuell über Mitteleuropa: {alt}° Höhe, {comp})\n"
+        "  • Aussehen (Modell): Tiefdunkler, bläulich-grauer Sub-Neptun (~2–4× Erddurchmesser, ca. -225 °C)\n"
+        "  • Innerer Aufbau   : Gesteins-Eisen-Kern + Wasser-/Methaneis-Mantel + dichte H2/He-Atmosphäre\n"
         "  • MIKAs Einordnung : Kein Grund zur Panik (Regel 1) — kein Kollisionskurs, sondern ruhige Außenbahn."
     )
 
