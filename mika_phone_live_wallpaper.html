@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>MIKA Live-Wallpaper Kugel</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;background:#000;overflow:hidden;font-family:sans-serif}
+  canvas{display:block;touch-action:none}
+  #hud{position:fixed;bottom:28px;width:100%;text-align:center;color:rgba(255,255,255,0.45);font-size:12px;letter-spacing:1px;pointer-events:none;transition:opacity 0.6s}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud">MIKA LIVE-WALLPAPER</div>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d'),hud=document.getElementById('hud');
+let w,h,soc=80,charging=false,fullDone=false,t=0,sleepDim=false;
+const ripples=[];
+
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight;}
+window.onresize=resize;resize();
+
+// Direkte Android-Akku-Auslesung ohne PC-Verbindung (HTML5 Battery API)
+async function initNativeBattery(){
+  if('getBattery' in navigator){
+    try{
+      const b=await navigator.getBattery();
+      const update=()=>{
+        soc=Math.round(b.level*100);
+        charging=b.charging;
+        fullDone=(soc>=100)||(soc>=85&&charging);
+        hud.textContent=`${soc}% ${fullDone?'• VOLL (WARM-PULS)':(charging?'• WELLEN-LADUNG':'• SCHWEBE-MODUS')}`;
+      };
+      update();
+      b.addEventListener('levelchange',update);
+      b.addEventListener('chargingchange',update);
+    }catch(e){}
+  }
+}
+initNativeBattery();
+
+// Doppeltipp schaltet zwischen dezentem Schlaf-Modus und normaler Leuchtkraft um
+let lastTap=0;
+c.addEventListener('pointerdown', e => {
+  const now=Date.now();
+  if(now-lastTap<320){
+    sleepDim=!sleepDim;
+    hud.style.opacity=sleepDim?'0.14':'0.55';
+  }
+  lastTap=now;
+  ripples.push({x:e.clientX,y:e.clientY,r:10,maxR:Math.min(w,h)*0.45,speed:1.1,mix:soc/100,warm:fullDone,alpha:0.75});
+});
+
+function mixRedBlue(factor, alpha){
+  const f=Math.max(0,Math.min(1,factor));
+  return `rgba(${Math.round(255*(1-f)+41*f)},${Math.round(59*(1-f)+151*f)},${Math.round(48*(1-f)+255*f)},${alpha})`;
+}
+function warmGlow(p, alpha){
+  return `rgba(255,${Math.round(135+p*55)},${Math.round(35+p*40)},${alpha})`;
+}
+
+let lastDrop=0;
+function draw(now){
+  t += (sleepDim ? 0.018 : 0.034) * (charging ? 1.25 : 0.85);
+  ctx.fillStyle='rgba(0,0,0,0.24)';
+  ctx.fillRect(0,0,w,h);
+
+  const dimFactor = sleepDim ? 0.22 : 1.0;
+  const cx=w/2, cy=h*0.48;
+  const maxR=Math.min(w,h)*0.42;
+  const minR=Math.min(w,h)*0.11;
+  const s=Math.sin(t);
+  const pulse01=(s+1)*0.5;
+
+  const effSoc=fullDone?100:Math.min(100,soc);
+  const baseR=minR+(maxR*0.58-minR)*(effSoc/100);
+  const orbR=baseR + s*(sleepDim?3.2:6.0) + Math.sin(t*2.1)*1.8;
+  const fillFrac=effSoc/100;
+  const colorMix=fillFrac*0.75+pulse01*0.25;
+  const getColor=(a,sh=0)=>fullDone?warmGlow(Math.min(1,Math.max(0,pulse01+sh)),a*dimFactor):mixRedBlue(Math.min(1,Math.max(0,colorMix+sh)),a*dimFactor);
+
+  // 80%-Eco-Horizont
+  const r80=minR+(maxR*0.58-minR)*0.80;
+  ctx.beginPath();ctx.arc(cx,cy,r80,0,Math.PI*2);
+  ctx.strokeStyle=fullDone?warmGlow(pulse01,0.26*dimFactor):`rgba(41,151,255,${0.24*dimFactor})`;
+  ctx.setLineDash([4,6]);ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);
+
+  // Konzentrische Steinwurf-Wasserwellen
+  if(now-lastDrop > (sleepDim?2600:1450)){
+    ripples.push({x:cx,y:cy,r:orbR,maxR:maxR,speed:sleepDim?0.65:1.25,mix:colorMix,warm:fullDone,alpha:0.75});
+    lastDrop=now;
+  }
+  for(let i=ripples.length-1;i>=0;i--){
+    const p=ripples[i];p.r+=p.speed;
+    const prog=(p.r-orbR)/Math.max(1,p.maxR-orbR);
+    if(prog>=1){ripples.splice(i,1);continue;}
+    const a=p.alpha*Math.sin(Math.max(0,prog)*Math.PI)*0.65*dimFactor;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.strokeStyle=p.warm?warmGlow(pulse01,a):mixRedBlue(p.mix,a);
+    ctx.lineWidth=2.0*(1-prog*0.4);ctx.stroke();
+  }
+
+  // Kugel mit steigender Wasserfüllung
+  ctx.save();
+  ctx.beginPath();ctx.arc(cx,cy,orbR,0,Math.PI*2);ctx.clip();
+  ctx.fillStyle=`rgba(10,16,28,${0.86*dimFactor})`;
+  ctx.fillRect(cx-orbR,cy-orbR,orbR*2,orbR*2);
+
+  const waterTop=(cy+orbR)-(fillFrac*orbR*2);
+  const waveAmp=(fullDone||soc>=100)?0:(sleepDim?2.5:5.5);
+  ctx.beginPath();ctx.moveTo(cx-orbR,cy+orbR);
+  for(let x=-orbR;x<=orbR;x+=3){
+    ctx.lineTo(cx+x,waterTop+Math.sin((x/orbR)*3.0+t*1.8)*waveAmp);
+  }
+  ctx.lineTo(cx+orbR,cy+orbR);ctx.closePath();
+  ctx.fillStyle=getColor(0.95,0.12);ctx.fill();
+  ctx.restore();
+
+  ctx.beginPath();ctx.arc(cx,cy,orbR,0,Math.PI*2);
+  ctx.strokeStyle=getColor(0.85,0.1);ctx.lineWidth=2.0;ctx.stroke();
+
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+</script></body></html>
