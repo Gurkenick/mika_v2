@@ -118,22 +118,32 @@ def select_best_single_mask(images, video_frames, ss):
     return clean_mask
 
 def build_milkyway_sky_from_video(frames, ss):
+    # Nimmt AUSSCHLIESSLICH die reine Milchstraße (Sterne & Nebel) aus den äußeren Himmels-Zonen des Videos,
+    # entfernt Zimmerwand sowie Personen-Silhouette im Video-Hintergrund komplett und füllt die Mitte nahtlos mit Sternen.
     sky = Image.new("RGB", (ss, ss), (0, 0, 0))
-    for fr in frames[:8]:
+    c = ss // 2
+    for idx, fr in enumerate(frames[:10]):
         sq = ImageOps.fit(fr.convert("RGB"), (ss, ss), Image.Resampling.LANCZOS)
         hsv = sq.convert("HSV")
         px_rgb = sq.load()
         px_hsv = hsv.load()
-        for y in range(0, ss, 2):
-            for x in range(0, ss, 2):
+        for y in range(ss):
+            dy = (y - c) / (ss * 0.48)
+            for x in range(ss):
+                dx = (x - c) / (ss * 0.48)
+                r2 = dx * dx + dy * dy
                 _, sat, val = px_hsv[x, y]
-                if val > 95 and sat < 48:
+                # 1. Personen-/Masken-Zentrum aus dem Video-Hintergrund ausstanzen (r2 < 0.36)
+                # 2. Helle Zimmerwand ohne Farbe (val > 88 & sat < 52) oder zu dunkles Rauschen (val < 18) entfernen
+                if r2 < 0.36 or (val > 88 and sat < 52) or val < 18:
                     px_rgb[x, y] = (0, 0, 0)
-                    if x + 1 < ss: px_rgb[x + 1, y] = (0, 0, 0)
-                    if y + 1 < ss: px_rgb[x, y + 1] = (0, 0, 0)
-        sky = ImageChops.lighter(sky, sq)
-    sky = ImageEnhance.Contrast(sky).enhance(1.38)
-    sky = ImageEnhance.Color(sky).enhance(1.32)
+        # Drehe jeden Frame leicht versetzt, damit die reine Milchstraße den gesamten Kreis nahtlos füllt
+        sq_rot = sq.rotate(idx * 36, resample=Image.Resampling.BICUBIC)
+        sky = ImageChops.lighter(sky, sq_rot)
+
+    sky = ImageEnhance.Contrast(sky).enhance(1.45)
+    sky = ImageEnhance.Color(sky).enhance(1.35)
+    sky = sky.filter(ImageFilter.UnsharpMask(radius=1.5, percent=130, threshold=2))
     return sky.convert("RGBA")
 
 def launch_rotating_cosmos_avatar(size=420):
