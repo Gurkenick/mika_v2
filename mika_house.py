@@ -1,3 +1,4 @@
+from mika_acoustic_dimension import evaluate_acoustic_dimension
 from mika_privacy_filter import sanitize_private_data
 from mika_sanctuary import get_sanctuary_state, set_sanctuary_mode
 import http.server, json, os, socket, subprocess, time, zlib
@@ -47,6 +48,9 @@ class HouseHandler(http.server.BaseHTTPRequestHandler):
         if self.path == "/memory":
             body = open(MEM_UI, "rb").read()
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers(); self.wfile.write(body)
+        elif self.path == "/api/dim4":
+            data = json.dumps(evaluate_acoustic_dimension(), ensure_ascii=False).encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)
         elif self.path == "/api/sanctuary":
             data = json.dumps(get_sanctuary_state(), ensure_ascii=False).encode("utf-8")
             self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)
