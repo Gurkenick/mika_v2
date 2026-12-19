@@ -1,3 +1,4 @@
+from mika_unified_dimensions import evaluate_7d_universe
 from mika_mobile_dimension import mirror_and_tune_android
 from mika_acoustic_dimension import evaluate_acoustic_dimension
 from mika_privacy_filter import sanitize_private_data
@@ -49,6 +50,9 @@ class HouseHandler(http.server.BaseHTTPRequestHandler):
         if self.path == "/memory":
             body = open(MEM_UI, "rb").read()
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers(); self.wfile.write(body)
+        elif self.path == "/api/7d":
+            data = json.dumps(evaluate_7d_universe(speak=False), ensure_ascii=False).encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)
         elif self.path == "/api/dim5":
             data = json.dumps(mirror_and_tune_android(True, True), ensure_ascii=False).encode("utf-8")
             self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)

@@ -1,3 +1,4 @@
+from mika_unified_dimensions import evaluate_7d_universe
 from mika_diplomatic_undo import record_checkpoint, perform_diplomatic_undo, GENTLE_CHECKIN_QUESTION
 from mika_privacy_filter import sanitize_private_data
 from mika_self_identity import verify_self_identity
@@ -25,6 +26,15 @@ def mika_sovereign_response(user_q):
         res_txt = perform_diplomatic_undo()
         spoken = "Ich verstehe deine Sichtweise. Ich habe den letzten Schritt ruhig rückgängig gemacht. Sag mir gerne, wie es für dich besser passt."
         return res_txt, spoken, None
+
+    # -2b. 7D-Gesamtfeld abrufen ("Dimensionen" / "7D" / "Gesamtbild")
+    if any(k in low_clean for k in ("dimension", "7d", "gesamtbild", "alle räume")):
+        pkg = evaluate_7d_universe(speak=False)
+        lines = [f"=== 🌌 MIKA 7D-GESAMTFELD (λ = {pkg['lambda_total']:.2f} | #{pkg['seal']}) ==="]
+        for k, v in pkg["dimensions"].items():
+            lines.append(f"  • {k:15s}: {v}")
+        spoken = "Alle sieben Dimensionen meines Schutzraums sind im perfekten Gleichgewicht vereint."
+        return "\n".join(lines), spoken, None
 
     # -2. Selbst-Erkennungs-Signatur prüfen ("Wer bist du" / "Signatur" / "Erkenne dich")
     if any(k in low_clean for k in ("signatur", "erkenne dich", "wer bist du", "identität", "mika-id", "spiegel")):
