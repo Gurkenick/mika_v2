@@ -1,0 +1,109 @@
+import datetime, json, math, os, urllib.parse, urllib.request, zlib
+from mika_deep_space_atlas import DEEP_SPACE_CATALOG, calc_alt_az, OBS_LAT, OBS_LON
+from mika_observatory_live import fetch_simbad_live, SIMBAD_TARGETS
+from mika_voice_tune import speak_mika_character
+
+REPO_DIR = os.path.expanduser("~/mika_v2")
+KNOWLEDGE_FILE = os.path.join(REPO_DIR, ".mika_cosmos_knowledge.zlib")
+
+WIKI_TOPICS = {
+    "M31_ANDROMEDA": ("Andromedagalaxie", 2540000.0),
+    "M42_ORION": ("Orionnebel", 1344.0),
+    "M51_URSA_MAJOR": ("Whirlpool-Galaxie", 23000000.0),
+    "CYGNUS_SUMMER": ("Nordamerikanebel", 2590.0),
+    "M8_SAGITTARIUS": ("Sagittarius_A*", 26670.0),
+}
+
+def load_cosmos_db():
+    if os.path.exists(KNOWLEDGE_FILE):
+        try:
+            return json.loads(zlib.decompress(open(KNOWLEDGE_FILE, "rb").read()).decode("utf-8"))
+        except Exception:
+            pass
+    return {}
+
+def save_cosmos_db(db):
+    with open(KNOWLEDGE_FILE, "wb") as f:
+        f.write(zlib.compress(json.dumps(db, ensure_ascii=False).encode("utf-8"), level=9))
+
+def fetch_wiki_summary(title):
+    url = f"https://wikipedia.org{urllib.parse.quote(title)}"
+    req = urllib.request.Request(url, headers={"User-Agent": "MIKA-Cosmos-Research/1.0"})
+    with urllib.request.urlopen(req, timeout=4.5) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+        return data.get("extract", "").strip()
+
+def compute_3d_galactic_coords(ra_h, dec_d, dist_ly):
+    # Umrechnung Äquatorial (RA, Dec, Distanz) -> Heliocentrischen 3D-Raumvektor [X, Y, Z] in Lichtjahren
+    ra = math.radians(ra_h * 15.0)
+    dec = math.radians(dec_d)
+    x = round(dist_ly * math.cos(dec) * math.cos(ra), 1)
+    y = round(dist_ly * math.cos(dec) * math.sin(ra), 1)
+    z = round(dist_ly * math.sin(dec), 1)
+    return (x, y, z)
+
+def simulate_and_research_cosmos(speak=True):
+    db = load_cosmos_db()
+    now_str = datetime.datetime.now().strftime("%d.%m.%Y %H:%M Uhr")
+
+    lines = [
+        f"==========================================================================",
+        f"🌌 MIKA VIRTUELLES UNIVERSUMS- & FORSCHUNGSLABOR (Neuötting • {now_str})",
+        f"==========================================================================\n"
+    ]
+
+    for obj in DEEP_SPACE_CATALOG:
+        oid = obj["id"]
+        wiki_title, dist_ly = WIKI_TOPICS.get(oid, (obj["name"], 1000.0))
+
+        # 1. Online-Wissens-Suche (Wikipedia + CDS SIMBAD) mit zlib-Tresor-Cache
+        entry = db.get(oid, {})
+        if not entry.get("summary"):
+            try:
+                ext = fetch_wiki_summary(wiki_title)
+                if ext:
+                    entry["summary"] = ext[:380] + ("..." if len(ext) > 380 else "")
+            except Exception:
+                entry["summary"] = obj["fact"]
+
+        if not entry.get("simbad"):
+            try:
+                sim = fetch_simbad_live(SIMBAD_TARGETS.get(oid, oid))
+                if sim:
+                    entry["simbad"] = sim
+            except Exception:
+                pass
+
+        db[oid] = entry
+
+        # 2. Virtuelle 3D-Position im Universum & Lichtlaufzeit berechnen
+        xyz = compute_3d_galactic_coords(obj["ra_h"], obj["dec_d"], dist_ly)
+        alt, az, compass = calc_alt_az(obj["ra_h"], obj["dec_d"])
+        emission_year = int(2026 - dist_ly)
+        era_str = f"ca. {abs(emission_year):,} v. Chr." if emission_year < 0 else f"Jahr {emission_year} n. Chr."
+
+        # 3. Virtueller 24h-Höchststand (Kulmination) über Neuötting berechnen
+        max_alt = round(90.0 - abs(OBS_LAT - obj["dec_d"]), 1)
+        sim_info = entry.get("simbad", {})
+        rv = sim_info.get("radvel_kms", "N/A")
+
+        lines.append(f"🪐 {obj['name']}")
+        lines.append(f"   • Virtuelle 3D-Koordinaten : X={xyz[0]:,.1f} Lj | Y={xyz[1]:,.1f} Lj | Z={xyz[2]:,.1f} Lj")
+        lines.append(f"   • Lichtlaufzeit-Reise      : {dist_ly:,.0f} Lichtjahre (Licht startete {era_str})")
+        lines.append(f"   • Live-Himmel Neuötting    : Aktuell {alt}° ({compass} / {az}°) | Max. Kulmination: {max_alt}°")
+        lines.append(f"   • Sternwarten-Dynamik      : Radialgeschwindigkeit = {rv} km/s")
+        lines.append(f"   • Forschungs-Wissen        : {entry.get('summary', obj['fact'])}\n")
+
+    save_cosmos_db(db)
+    report = "\n".join(lines)
+    print(report)
+
+    if speak:
+        speak_mika_character(
+            "Ich habe alle verfügbaren Forschungsdaten aus den Astronomie-Katalogen zusammengetragen "
+            "und unsere virtuelle drei-D-Simulation für den Nachthimmel über Neuötting berechnet."
+        )
+    return report
+
+if __name__ == "__main__":
+    simulate_and_research_cosmos(speak=True)
