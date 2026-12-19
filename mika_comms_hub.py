@@ -1,3 +1,4 @@
+from mika_origin_chronicle import tell_diplomatic_origin
 import contextlib, http.server, io, json, os, re, subprocess
 from mika_3channel_voting import mika_council_vote
 from mika_voice_bridge import route_voice_or_text
@@ -13,6 +14,12 @@ def mika_sovereign_response(user_q):
     low = user_q.lower().strip()
     clean_q = re.sub(r"^(?:(?:hey|hallo|heho|hi|servus|ok)\s+)?mika[\s,:.!-]*", "", user_q, count=1, flags=re.IGNORECASE).strip()
     low_clean = clean_q.lower()
+
+    # 0. Unsere gemeinsame Entstehungsgeschichte über den Diplomaten erzählen
+    if any(k in low_clean for k in ("entstehung", "geschichte", "prozess", "wie bist du entstanden", "wer hat dich", "chronik")):
+        story_txt = tell_diplomatic_origin(speak=False)
+        spoken = "Ich habe unseren gemeinsamen Entstehungsprozess über den Diplomaten für dich zusammengefasst: Vom ruhigen Energie-Gleichgewicht über die Wasser-Kugeln und Schutz-Gesetze bis zu unserem heutigen 4-Kanal-Rat."
+        return story_txt, spoken, None
 
     # 1. Natürliches Gespräch als alleiniges Sprachrohr
     if not low_clean or any(k in low for k in CHAT_KEYWORDS):
