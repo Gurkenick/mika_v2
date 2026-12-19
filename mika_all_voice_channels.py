@@ -22,7 +22,7 @@ def check_all_voice_channels():
     for name, active in channels.items():
         print(f"  {name:35s} : {'✅ VERBUNDEN' if active else '💤 BEREIT'}")
     reply, spoken, _ = mika_sovereign_response("Hallo MIKA, sind alle Sprachkanäle bereit?")
-    print(f"\n[MIKA SPRACHROHR] {reply}")
+    print(f"\n💍🎭 [MIKA-V-SIEGEL] {reply}")
     speak_system_voice("Alle Sprachkanäle sind unter meiner Leitung verbunden und bereit.")
 
 if __name__ == "__main__":

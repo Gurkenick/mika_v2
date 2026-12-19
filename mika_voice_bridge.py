@@ -183,7 +183,7 @@ def route_voice_or_text(raw_input, confirm_pin=""):
     elif any(k in low for k in ("spiel", "game", "leistung")):
         subprocess.run(["bash", os.path.join(REPO_DIR, "mika_game_mode.sh"), "on"])
     elif not low or any(k in low for k in ("alles klar", "wie geht", "guten abend", "guten tag", "hallo", "servus", "na")):
-        print("  [MIKA] Alles klar und im grünen Bereich (λ = 1.00)! Schreib mir einfach, welchen Code ich dir entwerfen und prüfen soll.")
+        print("  💍🎭 [MIKA-V-SIEGEL] Alles klar und im grünen Bereich (λ = 1.00)! Schreib mir einfach, welchen Code ich dir entwerfen und prüfen soll.")
     else:
         # Schriftliche Code-Erstellung: ohne PIN als geprüfter Code-Block im Chat, mit PIN direkt gespeichert & gepusht!
         needs_q, clarified_or_q = check_for_precise_clarification(cmd)

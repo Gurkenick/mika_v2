@@ -70,7 +70,7 @@ async function submitForm(e){
   addMsg('DU', q);
   const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});
   const d=await r.json();
-  addMsg('MIKA', d.reply, d.code_obj);
+  addMsg('💍🎭 MIKA-V-SIEGEL', d.reply, d.code_obj);
   speak(d.spoken);
 }
 function sendQuick(t){document.getElementById('inp').value=t;submitForm(new Event('submit'));}
@@ -84,5 +84,5 @@ function toggleVoice(){
     try{rec.start();}catch(e){}
   }else if(rec){try{rec.stop();}catch(e){}}
 }
-addMsg('MIKA', 'MIKA-Rat bereit (3 Kanäle aktiv). Stelle deine Aufgabe!');
+addMsg('💍🎭 MIKA-V-SIEGEL', 'MIKA-Rat bereit (3 Kanäle aktiv). Stelle deine Aufgabe!');
 </script></body></html>
