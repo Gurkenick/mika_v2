@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKA Siegelring-Atelier</title>
+<link rel="icon" type="image/svg+xml" href="/v_mask.svg">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#030509;color:#e2e8f0;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:24px}
+  .box{max-width:720px;width:100%;background:#0a0f1c;border:1px solid #1e293b;border-radius:16px;padding:22px}
+  h1{margin:0 0 6px;font-size:20px;color:#fbbf24}
+  .sub{font-size:13px;color:#94a3b8;margin-bottom:18px}
+  .stage{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center;background:#020408;border:1px solid #1e293b;border-radius:12px;padding:20px;margin-bottom:18px}
+  .controls{flex:1;min-width:250px;display:flex;flex-direction:column;gap:12px}
+  label{font-size:12.5px;color:#cbd5e1;display:flex;justify-content:space-between}
+  input[type=range]{width:100%}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  button{background:#162033;color:#93c5fd;border:1px solid #26354f;border-radius:10px;padding:9px 14px;cursor:pointer;font-size:13px;font-weight:600}
+  button.save{background:#15803d;color:#fff;border-color:#22c55e}
+</style></head><body>
+<div class="box">
+  <h1>💍 MIKA Siegelring-Atelier • Kanal E (Kreis-Schluss)</h1>
+  <div class="sub">Feile an deinem Siegelring: Jede Änderung aktualisiert sofort das Wappen im gesamten MIKA-Haus und schließt den Regelkreis.</div>
+  <div class="stage">
+    <div id="preview"></div>
+    <div class="controls">
+      <label><span>Ring-Stärke</span><span id="vRingW">3.5</span></label>
+      <input id="ringW" type="range" min="1.5" max="7" step="0.5" value="3.5" oninput="draw()">
+      <label><span>V-Symbol-Stärke</span><span id="vLineW">5</span></label>
+      <input id="lineW" type="range" min="2" max="9" step="0.5" value="5" oninput="draw()">
+      <label><span>Ring-Farbklang</span></label>
+      <div class="row">
+        <button onclick="setTheme('#dc2626','#fbbf24')">🔴 Karmesin &amp; Gold</button>
+        <button onclick="setTheme('#38bdf8','#fbbf24')">💠 Schutzraum-Cyan</button>
+        <button onclick="setTheme('#e2e8f0','#38bdf8')">⚪ Platin &amp; Eis</button>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="save" onclick="saveSeal()">💾 Siegelring speichern &amp; Kreis schließen</button>
+        <button onclick="location.href='http://127.0.0.1:8772'">🏠 Zum MIKA-Haus</button>
+      </div>
+      <div id="msg" style="font-size:12.5px;color:#4ade80"></div>
+    </div>
+  </div>
+</div>
+<script>
+let c1='#dc2626', c2='#fbbf24';
+function setTheme(a,b){c1=a;c2=b;draw();}
+function buildSvg(){
+  const rw=document.getElementById('ringW').value;
+  const vw=document.getElementById('lineW').value;
+  document.getElementById('vRingW').textContent=rw;
+  document.getElementById('vLineW').textContent=vw;
+  return `<svg xmlns="http://w3.org" viewBox="0 0 140 140" width="170" height="170">
+  <defs>
+    <radialGradient id="vBg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#111827"/><stop offset="100%" stop-color="#020408"/></radialGradient>
+    <linearGradient id="vRing" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${c1}"/><stop offset="50%" stop-color="#f8fafc"/><stop offset="100%" stop-color="${c2}"/></linearGradient>
+  </defs>
+  <circle cx="70" cy="70" r="64" fill="url(#vBg)" stroke="url(#vRing)" stroke-width="${rw}"/>
+  <circle cx="70" cy="70" r="58" fill="none" stroke="${c2}" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.65"/>
+  <path d="M38 38 Q70 24 102 38 L96 82 Q70 118 44 82 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M45 50 Q55 43 64 51" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M76 51 Q85 43 95 50" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M47 57 Q55 52 63 57 Q55 61 47 57 Z" fill="#0f172a"/>
+  <path d="M77 57 Q85 52 93 57 Q85 61 77 57 Z" fill="#0f172a"/>
+  <ellipse cx="47" cy="69" rx="6" ry="3.5" fill="#f87171" opacity="0.45"/>
+  <ellipse cx="93" cy="69" rx="6" ry="3.5" fill="#f87171" opacity="0.45"/>
+  <path d="M46 77 Q58 72 70 78 Q82 72 94 77 Q84 82 70 79 Q56 82 46 77 Z" fill="#0f172a"/>
+  <path d="M52 84 Q70 94 88 84" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M66 89 L70 107 L74 89 Z" fill="#0f172a"/>
+  <path d="M24 26 L70 122 L116 26" fill="none" stroke="${c1}" stroke-width="${vw}" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+</svg>`;
+}
+function draw(){document.getElementById('preview').innerHTML=buildSvg();}
+async function saveSeal(){
+  const svg=buildSvg();
+  const r=await fetch('/save_seal',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({svg})});
+  const d=await r.json();
+  document.getElementById('msg').textContent='✅ Siegelring gespeichert & Kreis geschlossen ('+d.seal+')!';
+}
+draw();
+</script></body></html>
