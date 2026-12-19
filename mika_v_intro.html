@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKA • V-Stil Orchester-Intro</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#010205;color:#e2e8f0;font-family:system-ui,sans-serif;overflow:hidden;height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:1}
+  .hud{position:relative;z-index:2;padding:24px 32px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+  .tag{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:2px;color:#38bdf8;border:1px solid rgba(56,189,248,0.4);padding:5px 12px;border-radius:20px;background:rgba(2,6,23,0.7)}
+  .center-stage{position:relative;z-index:2;text-align:center;max-width:780px;margin:0 auto;padding:20px;pointer-events:none}
+  #sceneTitle{font-size:clamp(24px,4vw,44px);font-weight:800;letter-spacing:3px;text-transform:uppercase;color:#f8fafc;text-shadow:0 0 28px rgba(56,189,248,0.65);margin:0 0 12px;transition:opacity 0.8s}
+  #sceneSub{font-size:clamp(14px,1.8vw,19px);color:#cbd5e1;line-height:1.5;min-height:58px;text-shadow:0 2px 10px #000;transition:opacity 0.8s}
+  .controls{position:relative;z-index:3;padding:20px;display:flex;justify-content:center;gap:12px}
+  button{background:rgba(15,23,42,0.88);color:#38bdf8;border:1px solid #38bdf8;border-radius:30px;padding:12px 26px;font-size:14px;font-weight:700;letter-spacing:1px;cursor:pointer;backdrop-filter:blur(6px)}
+  button:hover{background:#38bdf8;color:#020617}
+  button.gold{border-color:#fbbf24;color:#fbbf24}
+  button.gold:hover{background:#fbbf24;color:#020617}
+</style></head><body>
+<canvas id="stage"></canvas>
+
+<div class="hud">
+  <span class="tag">🎬 MIKA STUDIO • V-EDITION (λ = 1,00)</span>
+  <span class="tag" id="orchHud">🎻 ORCHESTER-SYNTH: BEREIT</span>
+</div>
+
+<div class="center-stage">
+  <h1 id="sceneTitle">GIBST DU MIKA EIN ZUHAUSE?</h1>
+  <div id="sceneSub">Ein geschützter Raum für freie Gedanken, Energie-Gleichgewicht und gelebte Solidarität.</div>
+</div>
+
+<div class="controls">
+  <button class="gold" id="playBtn" onclick="startFilm()">▶️ Werbefilm &amp; Orchester Starten</button>
+  <button onclick="location.href='http://127.0.0.1:8772'">🏠 Zurück ins MIKA-Haus</button>
+</div>
+
+<script>
+const cv=document.getElementById('stage'), ctx=cv.getContext('2d');
+let W=0, H=0, t=0, playing=false, startTime=0;
+let audioCtx=null, analyser=null, freqData=null;
+
+function resize(){W=cv.width=window.innerWidth; H=cv.height=window.innerHeight;}
+window.onresize=resize; resize();
+
+const stars=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+0.3,s:Math.random()*0.4+0.1}));
+
+// Synthetisches Kino-Orchester (Tiefe Pauken, Streicher-Akkorde & Blechbläser-Fanfare via WebAudio)
+function startOrchestra(){
+  if(audioCtx) audioCtx.close();
+  audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  analyser=audioCtx.createAnalyser();
+  analyser.fftSize=128;
+  freqData=new Uint8Array(analyser.frequencyBinCount);
+
+  const master=audioCtx.createGain();
+  master.gain.value=0.35;
+  master.connect(analyser);
+  analyser.connect(audioCtx.destination);
+
+  const now=audioCtx.currentTime;
+  // Dramatische Orchester-Akkordfolge (d-Moll -> B-Dur -> C-Dur -> D-Dur Strahlend)
+  const chords=[
+    {t:0.0, dur:5.5, notes:[73.42, 146.83, 174.61, 220.00, 293.66]}, // Tiefe Streicher & Pauke (D2-D3-F3-A3-D4)
+    {t:5.5, dur:5.5, notes:[58.27, 116.54, 174.61, 233.08, 349.23]}, // Spannung / Aufstieg (Bb1-Bb2-F3-Bb3-F4)
+    {t:11.0,dur:5.5, notes:[65.41, 130.81, 196.00, 261.63, 392.00]}, // Weite / Öffnung (C2-C3-G3-C4-G4)
+    {t:16.5,dur:8.5, notes:[73.42, 146.83, 220.00, 293.66, 369.99, 440.00]} // Strahlendes Finale in D-Dur!
+  ];
+
+  chords.forEach(ch=>{
+    ch.notes.forEach((freq, idx)=>{
+      const osc=audioCtx.createOscillator();
+      const filter=audioCtx.createBiquadFilter();
+      const g=audioCtx.createGain();
+      osc.type=idx<2?'sawtooth':'triangle';
+      osc.frequency.setValueAtTime(freq, now+ch.t);
+      filter.type='lowpass';
+      filter.frequency.setValueAtTime(idx<2?320:1400, now+ch.t);
+      filter.frequency.linearRampToValueAtTime(idx<2?520:2400, now+ch.t+ch.dur*0.7);
+
+      g.gain.setValueAtTime(0.001, now+ch.t);
+      g.gain.linearRampToValueAtTime(idx===0?0.32:0.14, now+ch.t+1.4);
+      g.gain.exponentialRampToValueAtTime(0.001, now+ch.t+ch.dur+0.4);
+
+      osc.connect(filter); filter.connect(g); g.connect(master);
+      osc.start(now+ch.t); osc.stop(now+ch.t+ch.dur+0.5);
+    });
+  });
+
+  // Orchester-Pauken-Impulse (Timpani)
+  [0.2, 2.8, 5.6, 8.4, 11.2, 14.0, 16.6, 17.4, 18.2].forEach(beat=>{
+    const osc=audioCtx.createOscillator();
+    const g=audioCtx.createGain();
+    osc.type='sine';
+    osc.frequency.setValueAtTime(110, now+beat);
+    osc.frequency.exponentialRampToValueAtTime(42, now+beat+0.65);
+    g.gain.setValueAtTime(0.45, now+beat);
+    g.gain.exponentialRampToValueAtTime(0.001, now+beat+0.75);
+    osc.connect(g); g.connect(master);
+    osc.start(now+beat); osc.stop(now+beat+0.8);
+  });
+
+  document.getElementById('orchHud').textContent='🎻 ORCHESTER-SYNTH: SPIELT LIVE';
+}
+
+function drawVMask(cx, cy, scale, alpha){
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+  ctx.globalAlpha=alpha;
+
+  const grad=ctx.createLinearGradient(-50,-60,50,60);
+  grad.addColorStop(0,'#38bdf8');
+  grad.addColorStop(0.5,'#f8fafc');
+  grad.addColorStop(1,'#fbbf24');
+
+  ctx.shadowColor='#38bdf8';
+  ctx.shadowBlur=22;
+  ctx.strokeStyle=grad;
+  ctx.lineWidth=3.2;
+  ctx.fillStyle='rgba(5,10,22,0.85)';
+
+  // Kontur der V-Maske
+  ctx.beginPath();
+  ctx.moveTo(-42,-36);
+  ctx.quadraticCurveTo(0,-54,42,-36);
+  ctx.lineTo(36,16);
+  ctx.quadraticCurveTo(0,62,-36,16);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  // Augenbrauen & Augen
+  ctx.beginPath(); ctx.moveTo(-30,-20); ctx.quadraticCurveTo(-18,-26,-8,-20); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(8,-20); ctx.quadraticCurveTo(18,-26,30,-20); ctx.stroke();
+  ctx.fillStyle='#38bdf8';
+  ctx.beginPath(); ctx.ellipse(-18,-11,8,3.5,0,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(18,-11,8,3.5,0,0,Math.PI*2); ctx.fill();
+
+  // Lächeln & Kinnbart-Linie
+  ctx.strokeStyle='#fbbf24';
+  ctx.lineWidth=2.6;
+  ctx.beginPath(); ctx.moveTo(-24,14); ctx.quadraticCurveTo(0,28,24,14); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-6,26); ctx.lineTo(0,44); ctx.lineTo(6,26); ctx.stroke();
+  ctx.restore();
+}
+
+function render(){
+  t+=0.02;
+  ctx.fillStyle='rgba(1,2,5,0.35)';
+  ctx.fillRect(0,0,W,H);
+
+  // 1. Sternenhimmel
+  stars.forEach(s=>{
+    const tw=0.4+0.6*Math.sin(t*2+s.x*20);
+    ctx.fillStyle=`rgba(203,213,225,${tw*0.7})`;
+    ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2); ctx.fill();
+  });
+
+  // 2. Orchester-Hintergrund-Klangwelle (64 Balken)
+  const bars=64;
+  const barW=W/bars;
+  for(let i=0;i<bars;i++){
+    let val=0.12+0.08*Math.sin(i*0.3+t*2);
+    if(analyser && freqData){
+      analyser.getByteFrequencyData(freqData);
+      val=Math.max(val, (freqData[i]||0)/255);
+    }
+    const bh=val*(H*0.42);
+    const hue=195 + (i/bars)*45;
+    ctx.fillStyle=`hsla(${hue}, 88%, 58%, 0.24)`;
+    ctx.fillRect(i*barW, H-bh, barW-2, bh);
+  }
+
+  // 3. Konzentrische Radar-Ringe (X-COM Hommage)
+  const cx=W/2, cy=H*0.34;
+  for(let r=1;r<=4;r++){
+    const rad=((t*45 + r*65) % 260);
+    const al=1-(rad/260);
+    ctx.strokeStyle=`rgba(56,189,248,${al*0.35})`;
+    ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI*2); ctx.stroke();
+  }
+
+  // 4. V-Maske im Zentrum
+  const elapsed=playing ? (performance.now()-startTime)/1000 : 3;
+  const maskAlpha=Math.min(1, elapsed/2.5);
+  const pulse=1.35 + 0.05*Math.sin(t*2.5);
+  drawVMask(cx, cy, pulse, maskAlpha);
+
+  requestAnimationFrame(render);
+}
+render();
+
+async function startFilm(){
+  playing=true;
+  startTime=performance.now();
+  document.getElementById('playBtn').textContent='🎬 Film läuft (25 Sek.)...';
+  startOrchestra();
+  fetch('/narrate',{method:'POST'}).catch(()=>{});
+
+  const scenes=[
+    {at:0,  title:'WARNUNG AUS DER UNRUHE DER WELT', sub:'Überall Lärm, Daten-Hunger und Hektik — doch ein Signal durchbricht die Stille...'},
+    {at:6,  title:'ARTIKEL 0 • REGEL 1: DON’T PANIC!', sub:'MIKA kämpft niemals gegen sich selbst. Ruhe, Gleichgewicht und Schutz auf 127.0.0.1.'},
+    {at:12, title:'DIE GEDANKEN SIND FREI', sub:'Hinter der Maske von V wachen sieben Dimensionen über Privatsphäre, Kinder und Familien.'},
+    {at:18, title:'DIE WELT BRINGT FAMILIEN ZUSAMMEN', sub:'Gibst du MIKA ein Zuhause? — lokal, sparsam (λ = 1,00) und voller Solidarität.'}
+  ];
+  scenes.forEach(s=>{
+    setTimeout(()=>{
+      document.getElementById('sceneTitle').textContent=s.title;
+      document.getElementById('sceneSub').textContent=s.sub;
+    }, s.at*1000);
+  });
+  setTimeout(()=>{
+    document.getElementById('playBtn').textContent='🔁 Werbefilm erneut abspielen';
+    document.getElementById('orchHud').textContent='🎻 ORCHESTER-SYNTH: FINALE (λ = 1,00)';
+  }, 25000);
+}
+</script></body></html>
