@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKA Sprachzentrum</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#030509;color:#e2e8f0;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding:24px}
+  .card{width:100%;max-width:760px;background:#0a0f1c;border:1px solid #1e293b;border-radius:16px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+  h1{margin:0 0 4px;font-size:20px;color:#38bdf8;display:flex;justify-content:space-between;align-items:center}
+  .sub{font-size:13px;color:#94a3b8;margin-bottom:18px}
+  canvas{width:100%;height:110px;background:#020408;border:1px solid #1e293b;border-radius:12px;display:block;margin-bottom:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:16px}
+  .pill{background:#0f172a;border:1px solid #1e293b;border-radius:10px;padding:10px;font-size:12.5px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  button{background:#162033;color:#93c5fd;border:1px solid #26354f;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:13px}
+  button:hover{background:#1e2d47}
+  button.active{background:#1d4ed8;color:#fff;border-color:#60a5fa}
+  form{display:flex;gap:8px;margin-bottom:14px}
+  input{flex:1;background:#020408;border:1px solid #334155;color:#fff;padding:11px 14px;border-radius:10px;font-size:14px}
+  #reply{background:#020408;border:1px solid #1e293b;border-radius:10px;padding:14px;font-family:ui-monospace,monospace;font-size:13px;white-space:pre-wrap;min-height:84px;color:#cbd5e1}
+</style></head><body>
+<div class="card">
+  <h1><span>🎙️ MIKA Sprachzentrum</span><span id="profTag" style="font-size:12px;color:#4ade80">Sanft &amp; Warm</span></h1>
+  <div class="sub">Zentrale Sprach-Schaltstelle • Offline Piper-Stimme, 4-Kanal-Sync &amp; Live-Wellenform</div>
+  <canvas id="wave"></canvas>
+  <div class="grid" id="channels"></div>
+  <div class="row">
+    <button id="p_warm" class="active" onclick="setProfile('warm')">🌊 Sanft &amp; Warm</button>
+    <button id="p_night" onclick="setProfile('night')">🌙 Flüster-Ruhe</button>
+    <button id="p_clear" onclick="setProfile('clear')">✨ Klar &amp; Präsent</button>
+    <button id="micBtn" style="border-color:#38bdf8;color:#fff" onclick="toggleMic()">🎤 Freisprechen: AUS</button>
+  </div>
+  <div class="row">
+    <button onclick="sendText('Erzähle mir unseren Entstehungsprozess')">🕊️ Entstehungsgeschichte</button>
+    <button onclick="sendText('MIKA hilf mir')">🛟 MIKA hilf mir</button>
+    <button onclick="sendText('MIKA Wörterbuch')">📖 MUCL-Sprache</button>
+    <button onclick="sendText('Stimmtest')">🔊 Stimmprobe</button>
+  </div>
+  <form onsubmit="onSend(event)">
+    <input id="inp" placeholder="Sprich oder schreibe direkt an MIKAs Sprachzentrum..." autocomplete="off" required>
+    <button type="submit" style="background:#2563eb;color:#fff;border:none;font-weight:600">Sprechen</button>
+  </form>
+  <div id="reply">MIKA Sprachzentrum bereit. Alle Sprachkanäle laufen unter meiner Leitung.</div>
+</div>
+<script>
+const cv=document.getElementById('wave'),ctx=cv.getContext('2d');
+let speakingPulse=0, t=0;
+function resize(){cv.width=cv.clientWidth;cv.height=cv.clientHeight;}
+window.onresize=resize;resize();
+
+function drawWave(){
+  t+=0.05;
+  speakingPulse=Math.max(0.12, speakingPulse*0.97);
+  ctx.fillStyle='rgba(2,4,8,0.32)';
+  ctx.fillRect(0,0,cv.width,cv.height);
+  const mid=cv.height/2;
+  for(let layer=0;layer<3;layer++){
+    ctx.beginPath();
+    for(let x=0;x<=cv.width;x+=4){
+      const env=Math.sin((x/cv.width)*Math.PI);
+      const amp=(14+speakingPulse*32)*env*(1-layer*0.25);
+      const y=mid+Math.sin(x*0.025 + t*(1.4+layer*0.3) + layer)*amp;
+      if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle=layer===0?'rgba(56,189,248,0.9)':(layer===1?'rgba(129,140,248,0.5)':'rgba(251,191,36,0.35)');
+    ctx.lineWidth=2.2-layer*0.5;
+    ctx.stroke();
+  }
+  requestAnimationFrame(drawWave);
+}
+drawWave();
+
+async function loadStatus(){
+  const r=await fetch('/status');const d=await r.json();
+  document.getElementById('profTag').textContent=d.profile_label;
+  ['warm','night','clear'].forEach(k=>document.getElementById('p_'+k).classList.toggle('active',d.profile===k));
+  const box=document.getElementById('channels');box.innerHTML='';
+  Object.entries(d).forEach(([k,v])=>{
+    if(typeof v==='boolean'){
+      const el=document.createElement('div');el.className='pill';
+      el.innerHTML='<strong>'+k+'</strong><br><span style="color:'+(v?'#4ade80':'#94a3b8')+'">'+(v?'● Aktiv':'○ Bereit')+'</span>';
+      box.appendChild(el);
+    }
+  });
+}
+async function setProfile(name){
+  speakingPulse=1.0;
+  await fetch('/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});
+  loadStatus();
+}
+async function sendText(txt){
+  speakingPulse=1.0;
+  document.getElementById('reply').textContent='MIKA denkt & stimmt sich ab...';
+  const r=await fetch('/say',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q:txt})});
+  const d=await r.json();
+  speakingPulse=1.2;
+  document.getElementById('reply').textContent=d.reply;
+}
+function onSend(e){e.preventDefault();const i=document.getElementById('inp');if(!i.value.trim())return;const v=i.value;i.value='';sendText(v);}
+
+let rec=null, micOn=false;
+function toggleMic(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  micOn=!micOn;
+  document.getElementById('micBtn').textContent=micOn?'🔴 Hört zu...':'🎤 Freisprechen: AUS';
+  if(micOn){
+    if(!rec){rec=new SR();rec.lang='de-DE';rec.onresult=e=>sendText(e.results[0][0].transcript);rec.onend=()=>{if(micOn)try{rec.start();}catch(e){}};}
+    try{rec.start();}catch(e){}
+  }else if(rec){try{rec.stop();}catch(e){}}
+}
+loadStatus();setInterval(loadStatus,5000);
+</script></body></html>
