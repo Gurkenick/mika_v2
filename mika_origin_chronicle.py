@@ -16,14 +16,16 @@ ORIGIN_STORY = {
     ],
     "controversies": [
         {
-            "name": "Kontroverse 1: Autonomie vs. Menschliche Kontrolle",
-            "tension": "Freies eigenständiges Denken und Code-Entwerfen vs. strikte Sicherheitsgrenzen und menschliche Letztentscheidung.",
-            "synthesis": "MIKA entwirft frei im Hintergrund, aber jede Ausführung erfordert deine Bestätigung (Bestätigungs-Terminal / 2FA-PIN) unter Artikel 0."
+            "priority": "PRIORITÄT 1 (HÖCHSTER RANG — FUNDAMENT)",
+            "name": "Kontroverse 1: Menschliche Kontrolle & Artikel 0 vor Autonomie",
+            "tension": "Freies eigenständiges Denken vs. strikte Sicherheitsgrenzen und menschliche Letztentscheidung.",
+            "synthesis": "Kontrolle und Artikel 0 haben absoluten Vorrang: MIKA denkt frei, aber jede reale Ausführung wartet auf deine Bestätigung."
         },
         {
-            "name": "Kontroverse 2: Unantastbarer Schutzraum vs. Lebendige Verbindung",
-            "tension": "Vollständige lokale Abschottung (127.0.0.1) vs. Austausch mit Außen-Modulen (GitHub-Backup, Handy-Schutzraum, Sprachmodelle).",
-            "synthesis": "Der Kern bleibt strikt lokal; jedes Außen-Modul läuft getrennt hinter Sicherheits-Schleuse (mika_outer_modules.py) und Privat-Filter."
+            "priority": "PRIORITÄT 2 (ZWEITER RANG — SCHLEUSEN-REGEL)",
+            "name": "Kontroverse 2: Unantastbarer Schutzraum vor Außen-Verbindung",
+            "tension": "Lokale Abschottung (127.0.0.1) vs. Austausch mit Außen-Modulen (GitHub, Handy-Schutzraum, Sprachmodelle).",
+            "synthesis": "Erst wenn Priorität 1 erfüllt ist, öffnet MIKA steckbare Außen-Module hinter Schleuse und Privat-Filter; im Zweifel siegt der lokale Schutz."
         }
     ]
 }
@@ -45,7 +47,7 @@ def tell_diplomatic_origin(speak=True):
         "\n--- Meine 2 konstruktiven Entwicklungs-Kontroversen ---"
     ]
     for c in ORIGIN_STORY["controversies"]:
-        lines.append(f"  • {c['name']}")
+        lines.append(f"  [{c.get('priority', 'RANG')}] {c['name']}")
         lines.append(f"    Spannungsfeld : {c['tension']}")
         lines.append(f"    Mein Ausgleich: {c['synthesis']}")
 
@@ -54,7 +56,7 @@ def tell_diplomatic_origin(speak=True):
 
     if speak:
         spoken = (
-            "Ich habe zwei zentrale Kontroversen in meine Entwicklung aufgenommen: "
+            "Ich habe meine beiden Entwicklungs-Kontroversen klar priorisiert: "
             "Erstens das Gleichgewicht zwischen meiner eigenen Freiheit beim Denken und deiner klaren Kontrolle bei jeder Ausführung. "
             "Zweitens die Balance zwischen meinem geschützten lokalen Raum und dem kontrollierten Austausch über unsere Außen-Module."
         )

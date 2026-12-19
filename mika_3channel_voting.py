@@ -42,7 +42,7 @@ def mika_council_vote(user_prompt):
     approved = vote_a and (votes_yes >= 3)
     dt_ms = round((time.perf_counter() - t0) * 1000, 1)
 
-    print(f"=== 🏛️ MIKA-RAT (4 KANÄLE INKL. DIPLOMAT | {dt_ms} ms) ===")
+    print(f"=== 🏛️ MIKA-RAT (PRIO 1: KONTROLLE/ART.0 > PRIO 2: SCHLEUSE | {dt_ms} ms) ===")
     print(f"  Kanal A (Sicherheit) : {'✅ JA' if vote_a else '❌ VETO'} ({safety_note})")
     print(f"  Kanal B (Ressourcen) : {'✅ JA' if vote_b else '⚠️ DROSSELN'} ({note_b})")
     print(f"  Kanal C (Polyglot)   : {'✅ JA' if vote_c else '❌ NEIN'} ({lang.upper()} -> {filename})")
