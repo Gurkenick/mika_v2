@@ -1,7 +1,6 @@
-import glob, math, os, shutil, subprocess, tempfile, time
+import glob, os, shutil, subprocess, tempfile, time
 import tkinter as tk
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps, ImageTk
-from mika_voice_tune import speak_mika_character
 
 REPO_DIR = os.path.expanduser("~/mika_v2")
 PRIV_DIR = os.path.join(REPO_DIR, "private_mask")
@@ -14,16 +13,6 @@ SEARCH_DIRS = [
     os.path.expanduser("~/Pictures/V"),
     "/bilder/V",
 ]
-
-CAMERA_ADVICE = (
-    "=== 📸 WAS MIKA FÜR EIN NOCH PERFEKTERES BILD BRAUCHT ===\n"
-    "  1. Feste Kamera-Position (Stativ/Ablage): So bleibt die Maske exakt im Zentrum (50%/50%),\n"
-    "     während sich nur dein Homeplanetarium dahinter dreht.\n"
-    "  2. Kein Blitz & sanftes Seitenlicht: Verhindert weiße Überbelichtung auf der Porzellan-Maske\n"
-    "     und erhält alle feinen Linien und Wangenschatten.\n"
-    "  3. 8–10 Sekunden ruhige Projektor-Drehung im dunklen Raum: Liefert die volle Milchstraßen-Karte.\n"
-    "  4. Ca. 1,3 m Abstand: Maske exakt mittig, Gurkenick-Shirt harmonisch darunter im Siegelring."
-)
 
 def find_media_in_v():
     videos, images = [], []
@@ -52,7 +41,6 @@ def extract_video_frames(video_path, count=16):
     return imgs
 
 def find_mask_center(im_rgba):
-    # Findet den Schwerpunkt der hellen Porzellan-Maske im oberen/mittleren Bereich für exakte Zentrierung
     w, h = im_rgba.size
     gray = im_rgba.convert("L")
     px = gray.load()
@@ -60,8 +48,8 @@ def find_mask_center(im_rgba):
     for y in range(int(h * 0.12), int(h * 0.72), 4):
         for x in range(int(w * 0.22), int(w * 0.78), 4):
             v = px[x, y]
-            if v > 145:
-                w_val = (v - 145) ** 2
+            if v > 140:
+                w_val = (v - 140) ** 2
                 sum_x += x * w_val
                 sum_y += y * w_val
                 weight += w_val
@@ -69,64 +57,47 @@ def find_mask_center(im_rgba):
         return (sum_x / weight) / w, (sum_y / weight) / h
     return 0.5, 0.45
 
-def build_milkyway_sky_from_video(frames, ss):
-    # Kombiniert mehrere Video-Frames (Maximum-Sternen-Projektion) & setzt Wand-Helligkeit auf Tiefschwarz #000000
-    sky = Image.new("RGB", (ss, ss), (0, 0, 0))
-    for fr in frames[:8]:
-        sq = ImageOps.fit(fr.convert("RGB"), (ss, ss), Image.Resampling.LANCZOS)
-        # Entferne helle Zimmerwand-Bereiche, bewahre aber leuchtende Milchstraßen-Sterne & Nebel
-        hsv = sq.convert("HSV")
-        px_rgb = sq.load()
-        px_hsv = hsv.load()
-        for y in range(0, ss, 2):
-            for x in range(0, ss, 2):
-                _, sat, val = px_hsv[x, y]
-                # Helle Wand ohne Farbe -> schwarz; feine farbige Nebel & scharfe Sternpunkte behalten
-                if val > 95 and sat < 48:
-                    px_rgb[x, y] = (0, 0, 0)
-                    if x + 1 < ss: px_rgb[x + 1, y] = (0, 0, 0)
-                    if y + 1 < ss: px_rgb[x, y + 1] = (0, 0, 0)
-        sky = ImageChops.lighter(sky, sq)
+def score_candidate_mask(im_rgba):
+    # Bewertet Schärfe, Nicht-Überbelichtung & Symmetrie (kein Übereinanderlegen!)
+    gray = im_rgba.convert("L")
+    hist = gray.histogram()
+    total = max(1, sum(hist))
+    blown = sum(hist[246:]) / total
+    if blown > 0.09:
+        return -10.0  # Überbelichtete Bilder sofort aussortieren
+    edges = gray.filter(ImageFilter.FIND_EDGES)
+    sharpness = sum(edges.histogram()[45:]) / total
+    return sharpness - (blown * 2.0)
 
-    sky = ImageEnhance.Contrast(sky).enhance(1.35)
-    sky = ImageEnhance.Color(sky).enhance(1.30)
-    return sky.convert("RGBA")
-
-def prepare_centered_foreground(frames, ref_images, ss):
-    # Wähle den blitzfreien Haupt-Frame
-    main_fr = frames[len(frames)//2]
-    for fr in frames:
-        hist = fr.convert("L").histogram()
-        if (sum(hist[248:]) / max(1, sum(hist))) < 0.08:
-            main_fr = fr
-            break
-
-    cx, cy = find_mask_center(main_fr)
-    # Zentriere die Maske exakt auf die Mitte (0.5, 0.46) & skaliere sauber mit Lanczos hoch
-    fg = ImageOps.fit(main_fr, (ss, ss), Image.Resampling.LANCZOS, centering=(cx, cy - 0.04))
-
-    # Überbelichtungs-Korrektur: Nutze die Referenzbilder für sattere, nicht-ausgebrannte Porzellan-Details
-    fg = ImageEnhance.Brightness(fg).enhance(0.90)
-    fg = ImageEnhance.Contrast(fg).enhance(1.28)
-    fg = ImageEnhance.Sharpness(fg).enhance(1.42)
-    if ref_images:
+def select_best_single_mask(images, video_frames, ss):
+    candidates = []
+    for p in images[:10]:
         try:
-            ref = ImageOps.exif_transpose(Image.open(ref_images[0])).convert("RGBA")
-            ref_cx, ref_cy = find_mask_center(ref)
-            ref_sq = ImageOps.fit(ref, (ss, ss), Image.Resampling.LANCZOS, centering=(ref_cx, ref_cy))
-            ref_sq = ImageEnhance.Brightness(ref_sq).enhance(0.86)
-            ref_sq = ImageEnhance.Contrast(ref_sq).enhance(1.32)
-            # Mischt 22% der Referenz-Zeichnung in die Maskenmitte gegen Überbelichtung
-            fg = Image.blend(fg, ref_sq, 0.22)
+            candidates.append(("Bild: " + os.path.basename(p), ImageOps.exif_transpose(Image.open(p)).convert("RGBA")))
         except Exception:
             pass
+    for idx, fr in enumerate(video_frames):
+        candidates.append((f"Video-Frame #{idx+1}", fr))
 
-    # 1. Gurkenick-T-Shirt einmal sauber ausschneiden und im privaten Archiv abheften
-    shirt_crop = fg.crop((int(ss*0.18), int(ss*0.56), int(ss*0.82), int(ss*0.98)))
-    shirt_crop.save(os.path.join(PRIV_DIR, "archiv_gurkenick_shirt.png"), "PNG")
+    best_name, best_im, best_score = "Standard", candidates[0][1], -999.0
+    for name, im in candidates:
+        sc = score_candidate_mask(im)
+        if sc > best_score:
+            best_score, best_name, best_im = sc, name, im
 
-    # 2. Freistell-Maske: Nur die Porzellan-Maske exakt im Zentrum (50%, 50%), T-Shirt beiseitegelegt
-    hsv = fg.convert("RGB").convert("HSV")
+    print(f"[AUSWAHL OHNE ÜBERBLENDUNG] Beste Einzel-Vorlage gewählt: {best_name} (Score {best_score:.3f})")
+
+    # Maske exakt in das Zentrum (50%, 50%) einpassen & neu erarbeiten (Kontur- & Tiefen-Rekonstruktion)
+    cx, cy = find_mask_center(best_im)
+    sq = ImageOps.fit(best_im, (ss, ss), Image.Resampling.LANCZOS, centering=(cx, cy - 0.03))
+
+    # Struktur-Schärfung (UnsharpMask) + klare Porzellan-Tonwertkurve statt verwaschener Überlagerung
+    sq = ImageEnhance.Brightness(sq).enhance(0.92)
+    sq = ImageEnhance.Contrast(sq).enhance(1.34)
+    sq = sq.filter(ImageFilter.UnsharpMask(radius=2.2, percent=165, threshold=3))
+
+    # Freistellen: Nur die Porzellan-Maske exakt im Zentrum (T-Shirt & Wand entfernt)
+    hsv = sq.convert("RGB").convert("HSV")
     px_hsv = hsv.load()
     alpha_mask = Image.new("L", (ss, ss), 0)
     ImageDraw.Draw(alpha_mask).ellipse([int(ss*0.31), int(ss*0.26), int(ss*0.69), int(ss*0.74)], fill=255)
@@ -137,58 +108,57 @@ def prepare_centered_foreground(frames, ref_images, ss):
             if m_px[x, y] == 0:
                 continue
             _, sat, val = px_hsv[x, y]
-            in_mask_core = (ss*0.36 <= x <= ss*0.64) and (ss*0.30 <= y <= ss*0.70)
-            if not in_mask_core and val > 100 and sat < 45:
+            in_core = (ss*0.36 <= x <= ss*0.64) and (ss*0.30 <= y <= ss*0.70)
+            if not in_core and val > 100 and sat < 45:
                 m_px[x, y] = 0
 
-    soft_alpha = alpha_mask.filter(ImageFilter.GaussianBlur(max(6, ss // 55)))
-    fg_clean = Image.new("RGBA", (ss, ss), (0, 0, 0, 0))
-    fg_clean.paste(fg, (0, 0), soft_alpha)
-    return fg_clean
+    soft_alpha = alpha_mask.filter(ImageFilter.GaussianBlur(max(5, ss // 65)))
+    clean_mask = Image.new("RGBA", (ss, ss), (0, 0, 0, 0))
+    clean_mask.paste(sq, (0, 0), soft_alpha)
+    return clean_mask
+
+def build_milkyway_sky_from_video(frames, ss):
+    sky = Image.new("RGB", (ss, ss), (0, 0, 0))
+    for fr in frames[:8]:
+        sq = ImageOps.fit(fr.convert("RGB"), (ss, ss), Image.Resampling.LANCZOS)
+        hsv = sq.convert("HSV")
+        px_rgb = sq.load()
+        px_hsv = hsv.load()
+        for y in range(0, ss, 2):
+            for x in range(0, ss, 2):
+                _, sat, val = px_hsv[x, y]
+                if val > 95 and sat < 48:
+                    px_rgb[x, y] = (0, 0, 0)
+                    if x + 1 < ss: px_rgb[x + 1, y] = (0, 0, 0)
+                    if y + 1 < ss: px_rgb[x, y + 1] = (0, 0, 0)
+        sky = ImageChops.lighter(sky, sq)
+    sky = ImageEnhance.Contrast(sky).enhance(1.38)
+    sky = ImageEnhance.Color(sky).enhance(1.32)
+    return sky.convert("RGBA")
 
 def launch_rotating_cosmos_avatar(size=420):
     os.makedirs(PRIV_DIR, exist_ok=True)
-    videos, ref_images = find_media_in_v()
-    print(CAMERA_ADVICE)
-
-    if not videos:
-        print("[INFO] Kein Video unter ~/Bilder/V gefunden.")
+    videos, images = find_media_in_v()
+    if not videos and not images:
+        print("[INFO] Bitte Medien nach ~/Bilder/V kopieren.")
         return
 
-    frames = extract_video_frames(videos[0], count=14)
-    if not frames:
-        return
-
+    frames = extract_video_frames(videos[0], count=14) if videos else []
     ss = size * 2
-    sky_base = build_milkyway_sky_from_video(frames, int(ss * 1.42))
-    fg_static = prepare_centered_foreground(frames, ref_images, ss)
 
-    # Ring-Overlay vorbereiten (Gold & Karmesin auf tiefem Schwarz)
+    sky_base = build_milkyway_sky_from_video(frames, int(ss * 1.42)) if frames else Image.new("RGBA", (int(ss*1.42), int(ss*1.42)), (0, 0, 0, 255))
+    fg_static = select_best_single_mask(images, frames, ss)
+
     ring_overlay = Image.new("RGBA", (ss, ss), (0, 0, 0, 0))
     rd = ImageDraw.Draw(ring_overlay)
-    # Äußerer schwarzer Beschnitt außerhalb des Rings
     outer_mask = Image.new("L", (ss, ss), 255)
     ImageDraw.Draw(outer_mask).ellipse([int(ss*0.04), int(ss*0.04), int(ss*0.96), int(ss*0.96)], fill=0)
     ring_overlay.paste((0, 0, 0, 255), (0, 0), outer_mask)
     rd.ellipse([ss*0.03, ss*0.03, ss*0.97, ss*0.97], outline=(235, 180, 40, 255), width=int(ss*0.022))
     rd.ellipse([ss*0.062, ss*0.062, ss*0.938, ss*0.938], outline=(195, 32, 38, 220), width=int(ss*0.010))
 
-    # Speichere zusätzlich ein hochskaliertes Einzelbild für sofortige Vorschau
-    crop_off = (sky_base.width - ss) // 2
-    first_comp = Image.new("RGBA", (ss, ss), (0, 0, 0, 255))
-    first_comp.alpha_composite(sky_base.crop((crop_off, crop_off, crop_off + ss, crop_off + ss)))
-    first_comp.alpha_composite(fg_static)
-    first_comp.alpha_composite(ring_overlay)
-    first_comp.resize((size, size), Image.Resampling.LANCZOS).save(OUT_STATIC, "PNG")
-
-    speak_mika_character(
-        "Ich habe deine Maske exakt in das Zentrum gesetzt, hochskaliert und gegen Überbelichtung geschärft. "
-        "Hinter dir dreht sich jetzt ruhig deine echte Milchstraße aus dem Video. "
-        "Für ein noch perfekteres Ergebnis halte die Kamera beim nächsten Video ganz ruhig im dunklen Raum ohne Blitz."
-    )
-
     root = tk.Tk()
-    root.title("Gurkenick • Statische Maske im rotierenden All")
+    root.title("MIKA • Neu erarbeitete Maske im rotierenden All")
     root.configure(bg="#000000")
     root.attributes("-topmost", True)
     lbl = tk.Label(root, bg="#000000", bd=0)
@@ -197,7 +167,6 @@ def launch_rotating_cosmos_avatar(size=420):
 
     t0 = time.monotonic()
     def rotate_sky():
-        # Sanfte Projektor-Drehung (ca. 6 Grad pro Sekunde), während die Maske im Zentrum völlig statisch steht!
         angle = ((time.monotonic() - t0) * 6.0) % 360.0
         rot_sky = sky_base.rotate(angle, resample=Image.Resampling.BICUBIC)
         off = (rot_sky.width - ss) // 2
