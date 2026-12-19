@@ -31,12 +31,13 @@
 
 <div class="controls">
   <button class="gold" id="playBtn" onclick="startFilm()">▶️ Werbefilm &amp; Orchester Starten</button>
-  <button onclick="location.href='http://127.0.0.1:8772'">🏠 Zurück ins MIKA-Haus</button>
+  <input type="file" id="btnUpload" accept="image/*" style="display:none" onchange="loadCustomButton(event)"><button onclick="document.getElementById('btnUpload').click()">🖼️ Eigenes Button-Foto einblenden</button><button onclick="location.href='http://127.0.0.1:8772'">🏠 Zurück ins MIKA-Haus</button>
 </div>
 
 <script>
 const cv=document.getElementById('stage'), ctx=cv.getContext('2d');
 let W=0, H=0, t=0, playing=false, startTime=0;
+const maskImg=new Image(); maskImg.src='/v_mask.svg';
 let audioCtx=null, analyser=null, freqData=null;
 
 function resize(){W=cv.width=window.innerWidth; H=cv.height=window.innerHeight;}
@@ -102,7 +103,24 @@ function startOrchestra(){
   document.getElementById('orchHud').textContent='🎻 ORCHESTER-SYNTH: SPIELT LIVE';
 }
 
+function loadCustomButton(ev){
+  const f=ev.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{ maskImg.src=e.target.result; };
+  r.readAsDataURL(f);
+}
 function drawVMask(cx, cy, scale, alpha){
+  if(maskImg.complete && maskImg.naturalWidth>0){
+    ctx.save();
+    ctx.globalAlpha=alpha;
+    ctx.shadowColor='#dc2626';
+    ctx.shadowBlur=28;
+    const sz=125*scale;
+    ctx.beginPath(); ctx.arc(cx, cy, sz/2, 0, Math.PI*2); ctx.clip();
+    ctx.drawImage(maskImg, cx-sz/2, cy-sz/2, sz, sz);
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.translate(cx, cy);
   ctx.scale(scale, scale);

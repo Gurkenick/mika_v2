@@ -14,6 +14,10 @@ NARRATION = (
 class IntroHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *args): pass
     def do_GET(self):
+        if self.path == "/v_mask.svg":
+            body = open(os.path.join(REPO_DIR, "mika_v_mask.svg"), "rb").read()
+            self.send_response(200); self.send_header("Content-Type", "image/svg+xml"); self.end_headers(); self.wfile.write(body)
+            return
         body = open(INTRO_HTML, "rb").read()
         self.send_response(200)
         self.send_header("Content-Type", "text/html; charset=utf-8")
