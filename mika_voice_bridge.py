@@ -1,3 +1,4 @@
+from mika_safety_shield import evaluate_safety_laws, set_age_tier, get_age_tier
 from mika_universal_slang import evolve_and_compress, print_mucl_lesson_book
 from mika_polyglot_brain import think_in_any_code
 import ast, hashlib, os, re, subprocess, time
@@ -152,11 +153,23 @@ def route_voice_or_text(raw_input, confirm_pin=""):
         print(f"  [GATE] {status}")
         return
 
+    decision, safety_msg = evaluate_safety_laws(cmd)
+    if decision == "EMERGENCY":
+        print(safety_msg)
+        return
+    if decision == "BLOCK":
+        print(f"  {safety_msg}")
+        return
+
     low = cmd.lower()
     msl_tag = encode_msl("H", "G", hashlib.sha256(cmd.encode()).hexdigest()[:4].upper())
     print(f"  [GATE OK] MSL-Siegel: {msl_tag}")
 
-    if any(k in low for k in ("wörterbuch", "sprache", "lernen", "mucl", "übersetz")):
+    age_m = re.search(r"\balter\s+(\d{1,3})\b", low)
+    if age_m:
+        t, lbl, s = set_age_tier(int(age_m.group(1)))
+        print(f"  [SCHUTZ-GESETZ AKTUALISIERT] Stufe: {lbl} (Zero-Knowledge-Siegel #{s})")
+    elif any(k in low for k in ("wörterbuch", "sprache", "lernen", "mucl", "übersetz")):
         print_mucl_lesson_book()
     elif any(k in low for k in ("statisch", "static", "anker", "einfrieren")):
         restore_static_state()
