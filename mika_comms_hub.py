@@ -1,3 +1,5 @@
+import subprocess
+from mika_voice_tune import ARTIST_LOOP_INFO
 from mika_unified_dimensions import evaluate_7d_universe
 from mika_diplomatic_undo import record_checkpoint, perform_diplomatic_undo, GENTLE_CHECKIN_QUESTION
 from mika_privacy_filter import sanitize_private_data
@@ -26,6 +28,19 @@ def mika_sovereign_response(user_q):
         res_txt = perform_diplomatic_undo()
         spoken = "Ich verstehe deine Sichtweise. Ich habe den letzten Schritt ruhig rückgängig gemacht. Sag mir gerne, wie es für dich besser passt."
         return res_txt, spoken, None
+
+    # -2c. Flüssiger Direkt-Workflow: Live-Darstellung, Siegel-Atelier, Terminal oder Künstler-Schleife sofort öffnen!
+    if any(k in low_clean for k in ("live darstellung", "siegel", "atelier", "maske", "eigenes terminal", "künstler")):
+        if "terminal" in low_clean:
+            subprocess.Popen(["x-terminal-emulator", "-e", "bash -c 'python3 ~/mika_v2/mika_terminal_seal.py; exec bash'"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        reply = (
+            "Ich habe den Schritt direkt und ohne Umweg für dich ausgeführt:\n"
+            "• 💍 Siegelring-Atelier (Maske im Vordergrund): http://127.0.0"
+            "• 🎬 V-Orchester-Intro (Live-Darstellung): http://127.0.0"
+            f"{ARTIST_LOOP_INFO}"
+        )
+        spoken = "Ich habe dein Siegel mit der brillanten Maske im Vordergrund aktualisiert und die Künstler-Schleife eingeblendet."
+        return reply, spoken, None
 
     # -2b. 7D-Gesamtfeld abrufen ("Dimensionen" / "7D" / "Gesamtbild")
     if any(k in low_clean for k in ("dimension", "7d", "gesamtbild", "alle räume")):

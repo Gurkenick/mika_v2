@@ -1,32 +1,41 @@
 <svg xmlns="http://w3.org" viewBox="0 0 140 140" width="140" height="140">
   <defs>
-    <radialGradient id="vBg" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#111827"/>
+    <radialGradient id="onyxRing" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="75%" stop-color="#090d16"/>
       <stop offset="100%" stop-color="#020408"/>
     </radialGradient>
-    <linearGradient id="vRing" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#dc2626"/>
-      <stop offset="50%" stop-color="#f8fafc"/>
-      <stop offset="100%" stop-color="#fbbf24"/>
+    <radialGradient id="vintagePorcelain" cx="42%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f3ead8"/>
+      <stop offset="100%" stop-color="#cbbba0"/>
+    </radialGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="50%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
   </defs>
-  <!-- Äußerer V-Kreis -->
-  <circle cx="70" cy="70" r="64" fill="url(#vBg)" stroke="url(#vRing)" stroke-width="3.5"/>
-  <!-- Charakteristische Porzellan-Masken-Kontur -->
-  <path d="M38 38 Q70 24 102 38 L96 82 Q70 118 44 82 Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <!-- Geschwungene Brauen -->
-  <path d="M45 50 Q55 43 64 51" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
-  <path d="M76 51 Q85 43 95 50" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
-  <!-- Schmale, wache Augen -->
-  <path d="M47 57 Q55 52 63 57 Q55 61 47 57 Z" fill="#0f172a"/>
-  <path d="M77 57 Q85 52 93 57 Q85 61 77 57 Z" fill="#0f172a"/>
-  <!-- Dezente Wangen-Akzente -->
-  <ellipse cx="47" cy="69" rx="6" ry="3.5" fill="#f87171" opacity="0.45"/>
-  <ellipse cx="93" cy="69" rx="6" ry="3.5" fill="#f87171" opacity="0.45"/>
-  <!-- Charakteristischer gezwirbelter Schnurrbart & Spitzbart -->
-  <path d="M46 77 Q58 72 70 78 Q82 72 94 77 Q84 82 70 79 Q56 82 46 77 Z" fill="#0f172a"/>
-  <path d="M52 84 Q70 94 88 84" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M66 89 L70 107 L74 89 Z" fill="#0f172a"/>
-  <!-- Das große rote V-Symbol -->
-  <path d="M24 26 L70 122 L116 26" fill="none" stroke="#dc2626" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+  <!-- Siegelring-Fassung -->
+  <circle cx="70" cy="70" r="65" fill="url(#onyxRing)" stroke="url(#goldRim)" stroke-width="4"/>
+  <circle cx="70" cy="70" r="59" fill="none" stroke="#dc2626" stroke-width="1.5" opacity="0.8"/>
+  <!-- Leuchtendes V im Hintergrund -->
+  <path d="M22 26 L70 124 L118 26" fill="none" stroke="#dc2626" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+  <!-- Brillante historische Porzellan-Maske im VORDERGRUND -->
+  <path d="M37 36 Q70 21 103 36 L97 83 Q70 120 43 83 Z" fill="url(#vintagePorcelain)" stroke="#78716c" stroke-width="1.6"/>
+  <!-- Feine Schattierung & Wangen-Patina -->
+  <ellipse cx="47" cy="69" rx="6.5" ry="3.8" fill="#e11d48" opacity="0.32"/>
+  <ellipse cx="93" cy="69" rx="6.5" ry="3.8" fill="#e11d48" opacity="0.32"/>
+  <!-- Geschwungene klassische Brauen -->
+  <path d="M44 49 Q54 41 64 50" fill="none" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M76 50 Q86 41 96 49" fill="none" stroke="#1c1917" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Ausdrucksstarke Augen -->
+  <path d="M46 57 Q55 51 63 57 Q55 62 46 57 Z" fill="#1c1917"/>
+  <path d="M77 57 Q85 51 94 57 Q85 62 77 57 Z" fill="#1c1917"/>
+  <circle cx="53" cy="56" r="1.1" fill="#ffffff"/>
+  <circle cx="83" cy="56" r="1.1" fill="#ffffff"/>
+  <!-- Klassischer gezwirbelter Bart & Lächeln im Vordergrund -->
+  <path d="M45 77 Q58 71 70 78 Q82 71 95 77 Q84 83 70 79 Q56 83 45 77 Z" fill="#1c1917"/>
+  <path d="M51 84 Q70 95 89 84" fill="none" stroke="#1c1917" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M65 89 L70 109 L75 89 Z" fill="#1c1917"/>
 </svg>
