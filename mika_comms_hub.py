@@ -18,8 +18,8 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             low = q.lower()
             buf = io.StringIO()
             code_obj = None
-            if any(k in low for k in ("hilf", "statisch", "status", "eco", "spiel", "wörterbuch", "alter")):
-                pref = q if low.startswith(("mika", "hey mika", "hallo mika")) else f"MIKA, {q}"
+            if any(k in low for k in ("hilf", "statisch", "status", "eco", "spiel", "wörterbuch", "alter", "wie geht", "alles klar", "hallo", "heho", "servus")):
+                pref = q if low.startswith(("mika", "hey mika", "hallo mika", "heho mika")) else f"MIKA, {q}"
                 with contextlib.redirect_stdout(buf):
                     route_voice_or_text(pref)
                 spoken = "Befehl im Regelkreis geprüft und ausgeführt."
