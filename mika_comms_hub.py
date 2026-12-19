@@ -1,3 +1,4 @@
+from mika_diplomatic_undo import record_checkpoint, perform_diplomatic_undo, GENTLE_CHECKIN_QUESTION
 from mika_privacy_filter import sanitize_private_data
 from mika_self_identity import verify_self_identity
 from mika_sanctuary import explain_article_zero
@@ -17,6 +18,13 @@ def mika_sovereign_response(user_q):
     low = user_q.lower().strip()
     clean_q = re.sub(r"^(?:(?:hey|hallo|heho|hi|servus|ok)\s+)?mika[\s,:.!-]*", "", user_q, count=1, flags=re.IGNORECASE).strip()
     low_clean = clean_q.lower()
+
+    # -3. Kommunikative Klärung bei Meinungsverschiedenheit oder Rückgängig-Wunsch
+    undo_triggers = ("rückgängig", "undo", "nicht so", "passt nicht", "gefällt mir nicht", "anders machen", "zurücknehmen", "meinungsverschiedenheit", "streit")
+    if any(k in low_clean for k in undo_triggers):
+        res_txt = perform_diplomatic_undo()
+        spoken = "Ich verstehe deine Sichtweise. Ich habe den letzten Schritt ruhig rückgängig gemacht. Sag mir gerne, wie es für dich besser passt."
+        return res_txt, spoken, None
 
     # -2. Selbst-Erkennungs-Signatur prüfen ("Wer bist du" / "Signatur" / "Erkenne dich")
     if any(k in low_clean for k in ("signatur", "erkenne dich", "wer bist du", "identität", "mika-id", "spiegel")):
@@ -77,7 +85,7 @@ def mika_sovereign_response(user_q):
         f"Kurze Lesehilfe zu meiner Kurzsprache:\n{lesson}"
     )
     spoken = f"Ich habe alles intern geprüft und mich für die Datei {fn} entschieden. Bitte bestätige die Ausführung im Terminal."
-    return reply, spoken, {"filename": fn, "code": code}
+    return reply + GENTLE_CHECKIN_QUESTION, spoken, {"filename": fn, "code": code}
 
 class HubHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *args): pass
@@ -104,6 +112,7 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             fn = os.path.basename(body.get("filename", "mika_out.py"))
             code = body.get("code", "")
             target = os.path.join(REPO_DIR, fn)
+            record_checkpoint(f"Datei {fn}", target)
             with open(target, "w", encoding="utf-8") as f:
                 f.write(code + "\n")
             cmd = ["python3", target] if fn.endswith(".py") else ["bash", target]
