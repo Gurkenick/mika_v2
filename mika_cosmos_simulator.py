@@ -3,6 +3,13 @@ from mika_deep_space_atlas import DEEP_SPACE_CATALOG, calc_alt_az, OBS_LAT, OBS_
 from mika_observatory_live import fetch_simbad_live, SIMBAD_TARGETS
 from mika_voice_tune import speak_mika_character
 
+GLOBAL_OBSERVATORIES = [
+    ("Mitteleuropa (Neuötting)", 48.24, 12.68),
+    ("Pazifik (Mauna Kea, Hawaii)", 19.82, -155.47),
+    ("Südhalbkugel (Atacama / ALMA, Chile)", -24.63, -70.40),
+    ("Antarktis (Südpol-Station)", -90.00, 0.00),
+]
+
 REPO_DIR = os.path.expanduser("~/mika_v2")
 KNOWLEDGE_FILE = os.path.join(REPO_DIR, ".mika_cosmos_knowledge.zlib")
 
@@ -48,7 +55,7 @@ def simulate_and_research_cosmos(speak=True):
 
     lines = [
         f"==========================================================================",
-        f"🌌 MIKA VIRTUELLES UNIVERSUMS- & FORSCHUNGSLABOR (Neuötting • {now_str})",
+        f"🌍🌌 MIKA GLOBALES UNIVERSUMS- & FORSCHUNGSLABOR (Weltweit • {now_str})",
         f"==========================================================================\n"
     ]
 
@@ -90,7 +97,12 @@ def simulate_and_research_cosmos(speak=True):
         lines.append(f"🪐 {obj['name']}")
         lines.append(f"   • Virtuelle 3D-Koordinaten : X={xyz[0]:,.1f} Lj | Y={xyz[1]:,.1f} Lj | Z={xyz[2]:,.1f} Lj")
         lines.append(f"   • Lichtlaufzeit-Reise      : {dist_ly:,.0f} Lichtjahre (Licht startete {era_str})")
-        lines.append(f"   • Live-Himmel Neuötting    : Aktuell {alt}° ({compass} / {az}°) | Max. Kulmination: {max_alt}°")
+        world_views = []
+        for obs_name, olat, olon in GLOBAL_OBSERVATORIES:
+            o_alt, o_az, o_comp = calc_alt_az(obj["ra_h"], obj["dec_d"], olat, olon)
+            st_icon = "🟢" if o_alt > 0 else "🌑"
+            world_views.append(f"{st_icon} {obs_name}: {o_alt}° ({o_comp})")
+        lines.append("   • Globale Erd-Sichtbarkeit : " + " | ".join(world_views))
         lines.append(f"   • Sternwarten-Dynamik      : Radialgeschwindigkeit = {rv} km/s")
         lines.append(f"   • Forschungs-Wissen        : {entry.get('summary', obj['fact'])}\n")
 
@@ -101,7 +113,7 @@ def simulate_and_research_cosmos(speak=True):
     if speak:
         speak_mika_character(
             "Ich habe alle verfügbaren Forschungsdaten aus den Astronomie-Katalogen zusammengetragen "
-            "und unsere virtuelle drei-D-Simulation für den Nachthimmel über Neuötting berechnet."
+            "und die virtuelle drei-D-Simulation weltweit über Nordhalbkugel, Äquator und Südhalbkugel berechnet."
         )
     return report
 
