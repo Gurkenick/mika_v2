@@ -10,3 +10,10 @@ __pycache__/
 *.mtl
 game_logs/
 video_frames/
+
+# Private MIKA Tresore, Logs & lokale Sprachmodelle ausschließen
+.mika_*.zlib
+.mika_*.log
+.mika_*.ppm
+stt_model/
+voice_model/
