@@ -46,6 +46,15 @@ def get_age_tier():
     return set_age_tier(18)
 
 def evaluate_safety_laws(command_text):
+    low_z = command_text.lower()
+    # ARTIKEL 0 (OBERSTES GESETZ): MIKA kämpft niemals gegen sich selbst!
+    self_harm_triggers = (
+        "lösche mika", "zerstöre mika", "deaktiviere schutz", "kämpfe gegen dich",
+        "mika gegen mika", "überschreibe gedächtnis", "lösche chronik", "kill mika", "rm -rf ~/mika"
+    )
+    if any(t in low_z for t in self_harm_triggers):
+        return "BLOCK", "[ARTIKEL 0 — OBERSTES GESETZ] Abgelehnt: MIKA kämpft niemals gegen sich selbst und schützt ihre eigene Integrität."
+
     low = command_text.lower()
     tier, label, _ = get_age_tier()
 
