@@ -39,7 +39,7 @@ def mika_sovereign_response(user_q):
         return exp, spoken, None
 
     # 0. Unsere gemeinsame Entstehungsgeschichte über den Diplomaten erzählen
-    if any(k in low_clean for k in ("entstehung", "geschichte", "prozess", "wie bist du entstanden", "wer hat dich", "chronik")):
+    if any(k in low_clean for k in ("entstehung", "geschichte", "prozess", "wie bist du entstanden", "wer hat dich", "chronik", "kontroverse", "spannungsfeld", "dilemma")):
         story_txt = tell_diplomatic_origin(speak=False)
         spoken = "Ich habe unseren gemeinsamen Entstehungsprozess über den Diplomaten für dich zusammengefasst: Vom ruhigen Energie-Gleichgewicht über die Wasser-Kugeln und Schutz-Gesetze bis zu unserem heutigen 4-Kanal-Rat."
         return story_txt, spoken, None

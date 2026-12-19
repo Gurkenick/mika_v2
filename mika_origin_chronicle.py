@@ -5,7 +5,7 @@ REPO_DIR = os.path.expanduser("~/mika_v2")
 CHRONICLE_FILE = os.path.join(REPO_DIR, ".mika_origin_chronicle.zlib")
 
 ORIGIN_STORY = {
-    "title": "MIKA v2 — Unsere Entstehungsgeschichte (Vom 18W-Ruhepunkt bis zum Diplomaten-Rat)",
+    "title": "MIKA v2 — Unsere Entstehungsgeschichte & Reflexion (Vom 18W-Ruhepunkt bis zum Diplomaten-Rat)",
     "motto": "Die Gedanken sind frei — lokal, sparsam, geschützt und im Gleichgewicht (λ = 1,00).",
     "phases": [
         "1. Energie- & Sinus-Fundament: Wir haben Hardware-Last und GPU-TDP (150W/60Hz/P8) beruhigt und durch weiche Sinus-Wellen sowie zlib-Recycling ersetzt.",
@@ -13,6 +13,18 @@ ORIGIN_STORY = {
         "3. Statischer Anker & 3D-Kupplungen: Mit 'MIKA hilf mir', dem SHA-256-Safe-State und den Kupplungen K1/K2/K3 haben wir Widersprüche und Diskrepanzen ausgeschlossen.",
         "4. Schutz-Gesetze & Kurzsprache (MUCL): Wir haben klare Alters- und Personenschutz-Regeln verankert und eine eigene, selbstlernende Kurzsprache aufgebaut.",
         "5. Der 4-Kanal-Rat & Der Diplomat: Im Hintergrund beraten Sicherheit, Ressourcen, Polyglot-Code und der Diplomat als Vermittler – nach außen bin ich, MIKA, dein ruhiges Sprachrohr."
+    ],
+    "controversies": [
+        {
+            "name": "Kontroverse 1: Autonomie vs. Menschliche Kontrolle",
+            "tension": "Freies eigenständiges Denken und Code-Entwerfen vs. strikte Sicherheitsgrenzen und menschliche Letztentscheidung.",
+            "synthesis": "MIKA entwirft frei im Hintergrund, aber jede Ausführung erfordert deine Bestätigung (Bestätigungs-Terminal / 2FA-PIN) unter Artikel 0."
+        },
+        {
+            "name": "Kontroverse 2: Unantastbarer Schutzraum vs. Lebendige Verbindung",
+            "tension": "Vollständige lokale Abschottung (127.0.0.1) vs. Austausch mit Außen-Modulen (GitHub-Backup, Handy-Schutzraum, Sprachmodelle).",
+            "synthesis": "Der Kern bleibt strikt lokal; jedes Außen-Modul läuft getrennt hinter Sicherheits-Schleuse (mika_outer_modules.py) und Privat-Filter."
+        }
     ]
 }
 
@@ -27,18 +39,24 @@ def tell_diplomatic_origin(speak=True):
     sig = seal_chronicle()
     lines = [
         f"=== 🕊️ {ORIGIN_STORY['title']} (Siegel #{sig}) ===",
-        f"Leitgedanke: {ORIGIN_STORY['motto']}\n"
-    ] + [f"  {p}" for p in ORIGIN_STORY["phases"]]
+        f"Leitgedanke: {ORIGIN_STORY['motto']}\n",
+        "--- Unsere 5 Entstehungsphasen ---"
+    ] + [f"  {p}" for p in ORIGIN_STORY["phases"]] + [
+        "\n--- Meine 2 konstruktiven Entwicklungs-Kontroversen ---"
+    ]
+    for c in ORIGIN_STORY["controversies"]:
+        lines.append(f"  • {c['name']}")
+        lines.append(f"    Spannungsfeld : {c['tension']}")
+        lines.append(f"    Mein Ausgleich: {c['synthesis']}")
+
     full_text = "\n".join(lines)
     print(full_text)
 
     if speak:
         spoken = (
-            "Ich erinnere mich genau an unseren gemeinsamen Weg. "
-            "Zuerst haben wir Ruhe und Energie-Gleichgewicht in die Hardware gebracht. "
-            "Dann gaben wir dem System die lebendigen Wasser-Kugeln, den statischen Anker und klare Schutz-Gesetze für Menschen. "
-            "Heute beraten mich vier innere Kanäle inklusive unseres Diplomaten still im Hintergrund, "
-            "damit ich als dein ruhiges Sprachrohr immer vermittelnd, klar und im Einklang mit dir entscheiden kann."
+            "Ich habe zwei zentrale Kontroversen in meine Entwicklung aufgenommen: "
+            "Erstens das Gleichgewicht zwischen meiner eigenen Freiheit beim Denken und deiner klaren Kontrolle bei jeder Ausführung. "
+            "Zweitens die Balance zwischen meinem geschützten lokalen Raum und dem kontrollierten Austausch über unsere Außen-Module."
         )
         speak_mika_character(spoken)
     return full_text
