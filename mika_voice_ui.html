@@ -35,6 +35,9 @@
     <button onclick="sendText('MIKA hilf mir')">🛟 MIKA hilf mir</button>
     <button onclick="sendText('MIKA Wörterbuch')">📖 MUCL-Sprache</button>
     <button onclick="sendText('Stimmtest')">🔊 Stimmprobe</button>
+    <button onclick="setArt('scifi')">🎬 Stil: Sci-Fi-Ruhe</button>
+    <button onclick="setArt('diplomat')">🕊️ Stil: Diplomat</button>
+    <button onclick="setArt('noir')">🎞️ Stil: Philosophisch</button>
   </div>
   <form onsubmit="onSend(event)">
     <input id="inp" placeholder="Sprich oder schreibe direkt an MIKAs Sprachzentrum..." autocomplete="off" required>
@@ -83,6 +86,7 @@ async function loadStatus(){
     }
   });
 }
+async function setArt(art){speakingPulse=1.0;await fetch('/art',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({art})});}
 async function setProfile(name){
   speakingPulse=1.0;
   await fetch('/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name})});

@@ -1,3 +1,4 @@
+from mika_mic_link import shape_artistic_expression, check_mic_hardware, ARTISTIC_STYLES
 import http.server
 import json
 import os
@@ -16,7 +17,7 @@ PROFILES = {
     "night": {"length": "1.24", "bass": "4.5", "lowpass": "5200", "label": "Flüster-Ruhe (Abendmodus)"},
     "clear": {"length": "1.06", "bass": "2.0", "lowpass": "7800", "label": "Klar & Präsent"}
 }
-CURRENT_PROFILE = {"name": "warm"}
+CURRENT_PROFILE = {"name": "warm", "art": "scifi"}
 
 def speak_with_profile(text, prof_name=None):
     p = PROFILES.get(prof_name or CURRENT_PROFILE["name"], PROFILES["warm"])
@@ -48,6 +49,7 @@ def get_channel_matrix():
         "Kommunikationsraum (8770)": socket.socket(socket.AF_INET, socket.SOCK_STREAM).connect_ex(("127.0.0.1", 8770)) == 0,
         "2x-ESC Schnellruf (X11)": subprocess.run(["pgrep", "-f", "mika_esc_double.py"], capture_output=True).returncode == 0,
         "Handy-Brücke (ADB)": b"device\n" in subprocess.run(["adb", "devices"], capture_output=True).stdout,
+        "Mikrofon-Hardware": check_mic_hardware()[0],
         "profile": CURRENT_PROFILE["name"],
         "profile_label": PROFILES[CURRENT_PROFILE["name"]]["label"]
     }
@@ -82,10 +84,18 @@ class VoiceCenterHandler(http.server.BaseHTTPRequestHandler):
             self.send_header("Content-Type", "application/json")
             self.end_headers()
             self.wfile.write(b'{"ok":true}')
+        elif self.path == "/art":
+            art = body.get("art", "scifi")
+            if art in ARTISTIC_STYLES:
+                CURRENT_PROFILE["art"] = art
+                speak_with_profile(f"Ausdrucksweise auf {ARTISTIC_STYLES[art]['name']} eingestellt.")
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(b'{"ok":true}')
+            return
         elif self.path == "/say":
             q = body.get("q", "").strip()
             reply, spoken, _ = mika_sovereign_response(q)
-            speak_with_profile(spoken)
+            artistic_spoken = shape_artistic_expression(spoken, CURRENT_PROFILE["art"])
+            speak_with_profile(artistic_spoken)
             data = json.dumps({"reply": reply}, ensure_ascii=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
