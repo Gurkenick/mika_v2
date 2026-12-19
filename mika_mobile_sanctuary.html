@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>MIKA Handy-Schutzraum</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#000;color:#e2e8f0;font-family:system-ui,sans-serif;padding:16px;min-height:100vh}
+  .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1e293b;padding-bottom:12px;margin-bottom:14px}
+  .title{font-size:17px;font-weight:700;color:#38bdf8}
+  .badge{font-size:11px;padding:3px 9px;border-radius:12px;background:#0f172a;border:1px solid #fbbf24;color:#fbbf24}
+  .card{background:#070b14;border:1px solid #1e293b;border-radius:14px;padding:14px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:14px;color:#93c5fd}
+  .row{display:flex;justify-content:space-between;font-size:13px;padding:4px 0;border-bottom:1px solid #0f172a}
+  .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  button{background:#111827;color:#e2e8f0;border:1px solid #334155;border-radius:10px;padding:11px;font-size:13px;font-weight:600;cursor:pointer}
+  button.gold{border-color:#fbbf24;color:#fbbf24}
+  button.safe{border-color:#4ade80;color:#4ade80}
+  form{display:flex;gap:8px;margin-top:8px}
+  input{flex:1;background:#020408;border:1px solid #334155;color:#fff;padding:10px;border-radius:10px;font-size:14px}
+  .sos{font-size:12px;line-height:1.5;color:#cbd5e1}
+  a.tel{color:#38bdf8;text-decoration:none;font-weight:700}
+</style></head><body>
+<div class="top">
+  <span class="title">🛡️ MIKA Handy-Schutzraum</span>
+  <span class="badge" id="sealTag">ARTIKEL 0</span>
+</div>
+
+<div class="card">
+  <h3>🔗 Synchroner Haus- &amp; Akku-Status</h3>
+  <div class="row"><span>Schutzraum-Schild</span><strong id="shieldSt" style="color:#4ade80">LÄDT...</strong></div>
+  <div class="row"><span>Klang-Dimension (D4)</span><strong id="dim4St">LÄDT...</strong></div>
+  <div class="row"><span>Handy-Zelle</span><strong id="battSt">LÄDT...</strong></div>
+  <div class="btn-grid">
+    <button class="gold" onclick="lockSanctuary()">🔒 Haus Verriegeln</button>
+    <button class="safe" onclick="openOrb()">💠 Schlaf-Kugel</button>
+  </div>
+</div>
+
+<div class="card">
+  <h3>📌 Geschützter Gedanke ins Haus senden</h3>
+  <div style="font-size:11.5px;color:#94a3b8">Läuft automatisch durch MIKAs Privat-Filter ins Gedächtnis-Zimmer.</div>
+  <form onsubmit="sendThought(event)">
+    <input id="thoughtInp" placeholder="Freier Gedanke für die Pinnwand..." required>
+    <button type="submit" style="background:#2563eb;border:none;color:#fff">Senden</button>
+  </form>
+  <div id="ack" style="font-size:12px;color:#4ade80;margin-top:6px"></div>
+</div>
+
+<div class="card">
+  <h3>🆘 Anonymer Schutz- &amp; Hilfe-Kompass</h3>
+  <div class="sos">
+    • Polizei Notruf: <a class="tel" href="tel:110">110</a><br>
+    • Hilfetelefon Gewalt gegen Frauen: <a class="tel" href="tel:116016">116 016</a><br>
+    • Nummer gegen Kummer (Kinder/Jugend): <a class="tel" href="tel:116111">116 111</a>
+  </div>
+</div>
+
+<script>
+async function syncMobile(){
+  try{
+    const r=await fetch('/api/mobile_state');
+    const d=await r.json();
+    document.getElementById('sealTag').textContent='#'+d.seal.slice(0,8);
+    document.getElementById('shieldSt').textContent=d.shield_closed?'🔒 GESCHLOSSEN & SICHER':'🕊️ OFFEN (127.0.0.1)';
+    document.getElementById('dim4St').textContent=d.d4_active?'🌌 D4 AKTIV (1,00)':'🤫 D4 STILLE (0,00)';
+    document.getElementById('battSt').textContent=`${d.soc}% • ${d.mv} mV • ${d.temp}°C`;
+  }catch(e){}
+}
+async function lockSanctuary(){
+  await fetch('/api/mobile_lock',{method:'POST'});
+  syncMobile();
+}
+function openOrb(){
+  location.href='http://127.0.0';
+}
+async function sendThought(e){
+  e.preventDefault();
+  const inp=document.getElementById('thoughtInp');
+  const txt=inp.value.trim();if(!txt)return;
+  inp.value='';
+  const r=await fetch('/api/mobile_note',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})});
+  const d=await r.json();
+  document.getElementById('ack').textContent='✓ Geschützt im Haus abgelegt ('+d.redacted+' sensible Daten gefiltert)';
+}
+syncMobile();setInterval(syncMobile,3500);
+</script></body></html>
