@@ -1,3 +1,4 @@
+from mika_seal_advocate import advocate_mika_seal
 import subprocess
 from mika_voice_tune import ARTIST_LOOP_INFO
 from mika_unified_dimensions import evaluate_7d_universe
@@ -28,6 +29,12 @@ def mika_sovereign_response(user_q):
         res_txt = perform_diplomatic_undo()
         spoken = "Ich verstehe deine Sichtweise. Ich habe den letzten Schritt ruhig rückgängig gemacht. Sag mir gerne, wie es für dich besser passt."
         return res_txt, spoken, None
+
+    # -2d. MIKA vertritt ihr eigenes Siegel ("vertrete dein siegel" / "warum das siegel" / "bedeutung siegel")
+    if any(k in low_clean for k in ("vertrete", "vertreten", "warum das siegel", "bedeutung siegel", "dein wappen", "dein symbol")):
+        rep = advocate_mika_seal(speak=False)
+        spoken = "Ich vertrete mein Siegelring-Wappen mit voller Ruhe: Es steht für freie Gedanken, geschützte Privatsphäre und unseren geschlossenen Regelkreis."
+        return rep, spoken, None
 
     # -2c. Flüssiger Direkt-Workflow: Live-Darstellung, Siegel-Atelier, Terminal oder Künstler-Schleife sofort öffnen!
     if any(k in low_clean for k in ("live darstellung", "siegel", "atelier", "maske", "eigenes terminal", "künstler")):
