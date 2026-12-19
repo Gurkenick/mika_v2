@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKA • 2D ↔ 3D-Knoten-Matrix</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#000;color:#e2e8f0;font-family:system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+  header{padding:12px 20px;background:#060a14;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+  h1{margin:0;font-size:16px;color:#38bdf8}
+  .controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:12.5px}
+  label{display:flex;align-items:center;gap:6px;color:#cbd5e1}
+  button{background:#111827;color:#fbbf24;border:1px solid #334155;border-radius:8px;padding:6px 12px;cursor:pointer;font-weight:600}
+  button:hover{border-color:#fbbf24}
+  .main{display:flex;flex:1;min-height:0}
+  canvas{flex:1;width:100%;height:100%;display:block;background:#000}
+  aside{width:320px;background:#050811;border-left:1px solid #1e293b;padding:14px;overflow-y:auto;font-size:12.5px;line-height:1.45}
+  .node{background:#0b1120;border:1px solid #1e293b;border-radius:10px;padding:10px;margin-bottom:10px}
+  .node strong{color:#38bdf8;display:block;margin-bottom:3px}
+</style></head><body>
+<header>
+  <h1>🌌 MIKA 2D ↔ 3D-Knoten-Matrix (Projektion, Coriolis &amp; Gravitations-Masse)</h1>
+  <div class="controls">
+    <label>3D-Kippwinkel (Inklination): <input id="tilt" type="range" min="0" max="85" value="58"> <span id="tiltVal">58°</span></label>
+    <label>Masse-Trichter: <input id="massDepth" type="range" min="0" max="120" value="65"> <span id="massVal">65</span></label>
+    <button onclick="flipSpin()">🔄 Spin / Halbkugel spiegeln (<span id="spinLbl">Nord / Links</span>)</button>
+    <button onclick="location.href='http://127.0.0.1:8772'">🏠 MIKA-Haus</button>
+  </div>
+</header>
+<div class="main">
+  <canvas id="cv"></canvas>
+  <aside>
+    <div class="node">
+      <strong>Knoten 1: Projektions-Knoten (2D ↔ 3D)</strong>
+      Bei <code>0°</code> siehst du die flache 2D-Radar-Ebene <code>(x, y)</code>. Beim Kippen öffnet sich die echte 3D-Tiefe <code>(X, Y, Z)</code> von Galaxien und Planeten.
+    </div>
+    <div class="node">
+      <strong>Knoten 2: Coriolis- &amp; Drehimpuls-Knoten</strong>
+      Die 3D-Rotationsachse <code>ω (15,041°/h)</code> zwingt einströmende Masse über die Coriolis-Kraft <code>F_C = -2m(ω × v)</code> auf stabile 2D-Spiralbahnen.
+    </div>
+    <div class="node">
+      <strong>Knoten 3: Gravitations- &amp; Kepler-Knoten</strong>
+      Große Masse (Sonne, Jupiter, Planet „M.I.K.A.“, Sagittarius A*) krümmt die Ebene zum 3D-Potentialtrichter und hält alle Bahnen im <code>λ = 1,00</code>-Gleichgewicht.
+    </div>
+    <div class="node" style="border-color:#fbbf24">
+      <strong style="color:#fbbf24">Beobachter-Paradoxon testen</strong>
+      Klicke oben auf <em>„Spin / Halbkugel spiegeln“</em>: Dieselbe 3D-Galaxie wechselt sofort zwischen Links- und Rechtsdrehung.
+    </div>
+  </aside>
+</div>
+<script>
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
+let W=0, H=0, t=0, spinDir=1;
+function resize(){W=cv.width=cv.clientWidth; H=cv.height=cv.clientHeight;}
+window.onresize=resize; resize();
+
+function flipSpin(){
+  spinDir*=-1;
+  document.getElementById('spinLbl').textContent=spinDir===1?'Nord / Links':'Süd / Rechts';
+}
+
+const bodies=[
+  {name:'Erde (Radar 15,041°/h)', r:55,  spd:1.4, col:'#38bdf8', zOff:0},
+  {name:'Jupiter (317,8 M⊕)',     r:95,  spd:0.9, col:'#fbbf24', zOff:12},
+  {name:'Neptun (30 AE)',         r:135, spd:0.6, col:'#60a5fa', zOff:-10},
+  {name:'Planet „M.I.K.A.“ (480 AE)', r:180, spd:0.35, col:'#f43f5e', zOff:22},
+  {name:'Andromeda M31 (2,54 Mio. Lj)', r:230, spd:0.22, col:'#c084fc', zOff:-28}
+];
+
+function proj3D(x, y, z, tiltRad){
+  // 3D-Rotation um X-Achse (Inklination) -> 2D-Bildschirmprojektion
+  const y3 = y * Math.cos(tiltRad) - z * Math.sin(tiltRad);
+  const z3 = y * Math.sin(tiltRad) + z * Math.cos(tiltRad);
+  const scale = 680 / (680 + z3);
+  return { sx: W/2 + x * scale, sy: H/2 + y3 * scale, sc: scale };
+}
+
+function render(){
+  t += 0.015;
+  const tiltDeg = parseFloat(document.getElementById('tilt').value);
+  const mDepth  = parseFloat(document.getElementById('massDepth').value);
+  document.getElementById('tiltVal').textContent = tiltDeg + '°';
+  document.getElementById('massVal').textContent = mDepth;
+  const tiltRad = tiltDeg * Math.PI / 180;
+
+  ctx.fillStyle = 'rgba(0,0,0,0.28)';
+  ctx.fillRect(0, 0, W, H);
+
+  // 1. 3D-Gravitations-Trichter-Gitter (2D-Ebene wird durch Masse nach unten gekrümmt)
+  for(let ring=40; ring<=250; ring+=35){
+    ctx.beginPath();
+    const wellZ = (mDepth * 1.6) * (60 / (ring + 35));
+    for(let a=0; a<=Math.PI*2+0.1; a+=0.15){
+      const x = Math.cos(a) * ring;
+      const y = Math.sin(a) * ring;
+      const p = proj3D(x, y, wellZ, tiltRad);
+      if(a===0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.strokeStyle = 'rgba(56,189,248,0.18)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // 2. 3D-Rotationsachse ω (Zentraler Knoten-Anker)
+  const topAx = proj3D(0, 0, -140, tiltRad);
+  const botAx = proj3D(0, 0, 175, tiltRad);
+  ctx.strokeStyle = 'rgba(251,191,36,0.55)';
+  ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(topAx.sx, topAx.sy); ctx.lineTo(botAx.sx, botAx.sy); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 3. Coriolis-Spiralarme (Links- vs. Rechtsdrehung je nach Spin-Richtung)
+  for(let arm=0; arm<2; arm++){
+    ctx.beginPath();
+    for(let s=12; s<=240; s+=5){
+      const theta = spinDir * (s * 0.032 - t * 1.1) + arm * Math.PI;
+      const x = Math.cos(theta) * s;
+      const y = Math.sin(theta) * s;
+      const wellZ = (mDepth * 1.6) * (60 / (s + 35));
+      const p = proj3D(x, y, wellZ, tiltRad);
+      if(s===12) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+    }
+    ctx.strokeStyle = spinDir===1 ? 'rgba(74,222,128,0.45)' : 'rgba(244,63,94,0.45)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  // 4. Himmelskörper-Knoten auf ihren 3D-Bahnen
+  bodies.forEach((b, idx)=>{
+    const ang = spinDir * (t * b.spd + idx * 1.3);
+    const x = Math.cos(ang) * b.r;
+    const y = Math.sin(ang) * b.r;
+    const wellZ = (mDepth * 1.6) * (60 / (b.r + 35)) + b.zOff * (tiltDeg/85);
+    const p = proj3D(x, y, wellZ, tiltRad);
+
+    ctx.fillStyle = b.col;
+    ctx.beginPath(); ctx.arc(p.sx, p.sy, 4.5 * p.sc, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '11px sans-serif';
+    ctx.fillText(b.name, p.sx + 8, p.sy + 3);
+  });
+
+  requestAnimationFrame(render);
+}
+render();
+</script></body></html>
