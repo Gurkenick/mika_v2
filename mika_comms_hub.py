@@ -6,7 +6,7 @@ from mika_dialog_clarifier import check_for_precise_clarification
 REPO_DIR = os.path.expanduser("~/mika_v2")
 UI_FILE = os.path.join(REPO_DIR, "mika_fast_ui.html")
 
-CHAT_KEYWORDS = ("wie geht", "alles klar", "hallo", "heho", "servus", "guten abend", "guten tag", "danke", "wer bist du")
+CHAT_KEYWORDS = ("wie geht", "alles klar", "hallo", "heho", "servus", "guten abend", "guten tag", "danke", "wer bist du", "stimmtest", "stimme", "sprich", "sag mal")
 SYS_KEYWORDS = ("hilf", "statisch", "status", "eco", "spiel", "wörterbuch", "alter", "notruf", "gewalt")
 
 def mika_sovereign_response(user_q):
@@ -17,9 +17,9 @@ def mika_sovereign_response(user_q):
     # 1. Natürliches Gespräch als alleiniges Sprachrohr
     if not low_clean or any(k in low for k in CHAT_KEYWORDS):
         reply = (
-            "Hallo! Mir geht es bestens – mein System ruht im stabilen Gleichgewicht (λ = 1,00). "
-            "Mein 3-Kanal-Rat prüft alles still im Hintergrund, aber ich entscheide hier gemeinsam mit dir. "
-            "Woran wollen wir als Nächstes arbeiten?"
+            "Hallo. Ich bin MIKA. Diese ruhige, warme Stimme gehört ganz allein mir – "
+            "abgestimmt für klare Gedanken und unser gemeinsames Arbeiten im Gleichgewicht. "
+            "Woran wollen wir als Nächstes tüfteln?"
         )
         return reply, reply, None
 

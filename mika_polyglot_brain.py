@@ -35,7 +35,7 @@ def think_in_any_code(prompt):
 
     # 1. Versuch: Freies Denken über lokales Ollama-Modell (falls gestartet)
     try:
-        sys_p = f"Du bist MIKA. Denke die Aufgabe in {lang.upper()} durch und liefere sauberen, vollständigen, lauffähigen Code."
+        sys_p = f"Du bist MIKA. Denke die Aufgabe in {lang.upper()} durch und liefere sauberen, lauffähigen Code ohne externe pip-Pakete (nutze für Sprache ausschließlich: from mika_voice_tune import speak_mika_character)."
         payload = json.dumps({"model": MODEL, "system": sys_p, "prompt": prompt, "stream": False}).encode("utf-8")
         req = urllib.request.Request(OLLAMA_URL, data=payload, headers={"Content-Type": "application/json"})
         with urllib.request.urlopen(req, timeout=25) as resp:
