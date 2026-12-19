@@ -1,3 +1,4 @@
+from mika_privacy_filter import sanitize_private_data
 from mika_self_identity import verify_self_identity
 from mika_sanctuary import explain_article_zero
 from mika_origin_chronicle import tell_diplomatic_origin
@@ -91,7 +92,8 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("utf-8"))
         if self.path == "/ask":
             q = body.get("q", "").strip()
-            reply, spoken, code_obj = mika_sovereign_response(q)
+            raw_reply, spoken, code_obj = mika_sovereign_response(q)
+            reply, _ = sanitize_private_data(raw_reply)
             res = json.dumps({"reply": reply, "spoken": spoken, "code_obj": code_obj}, ensure_ascii=False).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json")

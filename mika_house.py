@@ -1,3 +1,4 @@
+from mika_privacy_filter import sanitize_private_data
 from mika_sanctuary import get_sanctuary_state, set_sanctuary_mode
 import http.server, json, os, socket, subprocess, time, zlib
 from mika_origin_chronicle import ORIGIN_STORY, seal_chronicle
@@ -80,7 +81,7 @@ class HouseHandler(http.server.BaseHTTPRequestHandler):
         if self.path == "/api/memory":
             length = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(length).decode("utf-8"))
-            txt = body.get("text", "").strip()
+            txt, _ = sanitize_private_data(body.get("text", "").strip())
             if txt:
                 notes = load_notes()
                 notes.append({"ts": time.strftime("%d.%m.%Y %H:%M"), "text": txt})
