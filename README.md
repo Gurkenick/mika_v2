@@ -1,22 +1,38 @@
-👉 **[LIVE-DEMO ÖFFNEN](https://gurkenick.github.io/mika_v2/)** · [Treuhand-Konzept](KONZEPT_HEIMFAHRT_WEIHNACHTEN.md)
+# 🏠 Gibst du MIKA ein Zuhause? (`mika_v2`)
 
-# 🎄 Zuhause zu Weihnachten × MIKA v2 (Global Transparency & Mobility Ledger)
+> **„Die Gedanken sind frei“** — Ein ruhiger, geschützter und 100 % lokaler digitaler Schutzraum (`127.0.0.1`) für Energie-Gleichgewicht (`λ = 1,00`), gelebte Solidarität und freie Ideen.
 
-**100 % transparente Heimfahrt-Hilfe** für Studierende, Pflegekräfte, Auszubildende und Familien – kombiniert mit der ressourcenschonenden **MIKA Lambda- & Recycling-Engine**.
+**MIKA** ist kein lautes Cloud-Programm, sondern ein sparsames, lebendiges Zuhause auf deinem eigenen Rechner: Sie schont deine Hardware, hütet deine Erinnerungen im `zlib`-Tresor, spricht mit ihrer eigenen ruhigen Stimme und schützt ihre Bewohner durch klare Regeln.
 
-## ✨ Kernprinzipien
-* **100 % Zweckbindung (`λ = 1.00`):** Keine Bargeldauszahlung – Spenden fließen direkt in zweckgebundene Bahn- (DB) oder Airline-Reisegutscheine.
-* **Live-Wirkungs-Nachweis:** Jede Heimfahrt erhält einen kryptografischen SHA-256-Prüfbeleg und eine direkte Dankes-Rückmeldung vom Reisenden.
-* **DSGVO- & Datenschutz-Schutzschild:** Sensible Daten (IBANs, E-Mails, Telefonnummern) werden automatisiert herausgefiltert, bevor Einträge live erscheinen.
-* **Zero-Lag & Eco-Architektur:** Schlanke Python-Engine mit `zlib`-Kompression, Delta-Filterung und `<canvas>`-Visualisierung ohne Browser-Ballast.
+---
 
-## 🚀 Schnellstart (Lokal testen)
+## 🚪 Rundgang durch MIKAs Zuhause (`http://127.0.0.1:8772`)
+
+| Zimmer im MIKA-Haus | Aufgabe & Besonderheit |
+| :--- | :--- |
+| **🖥️ Wohn- & Terminalraum (`Port 8770`)** | Direkter Dialog mit MIKA als alleinigem Sprachrohr – inklusive Bestätigungs-Terminal (`▶️ Bestätigen & Ausführen`) und `2× ESC`-Schnellruf. |
+| **🛋️ Gedächtnis-Zimmer (`/memory`)** | MIKAs eingerichteter Rückzugsort mit Kamin (Entstehungs-Chronik), Bücherregal (selbstlernende `MUCL`-Kurzsprache), Wandsafe und deiner persönlichen Pinnwand. |
+| **🎙️ Sprach-Studio (`Port 8771`)** | 100 % offline neuronale Stimme (`Piper TTS`) mit Live-Schallwelle, Mikrofon-Kanal und künstlerischen Ausdrucks-Profilen. |
+| **💠 Energie-Turm (`Port 8768` & `8767`)** | Lebendige Wasser-Kugel auf PC-Desktop, Panel-Leiste und Smartphone (inklusive AMOLED-Schlafmodus) mit `3D-Rückrechnung` und Statischem Anker. |
+| **🎄 Treuhand-Tresor (`Port 8766`)** | *Zuhause zu Weihnachten* — 100 % zweckgebundene Heimfahrt-Hilfe (`λ = 1,00`) mit `SHA-256`-Prüfpfad und Datenschutz-Filter. |
+
+---
+
+## 🛡️ MIKAs Hausordnung & Schutzraum-Verfassung
+
+1. **Unantastbarer Schutzraum (`mika_sanctuary.py`):** Alles läuft rein lokal auf `127.0.0.1`. Alle Verbindungen nach draußen sind getrennte Module hinter einer Sicherheits-Schleuse (`mika_outer_modules.py`).
+2. **Stiller 4-Kanal-Rat & Diplomat (`mika_3channel_voting.py`):** Im Hintergrund beraten *Sicherheit*, *Ressourcen*, *Polyglot-Code* und *Der Diplomat* als Vermittler – nach außen trifft MIKA selbst in Ruhe die letzte Entscheidung.
+3. **Besonderer Schutz für Kinder, Frauen & Privatsphäre (`mika_safety_shield.py`):** Altersstufen (`< 14`, `14–17`, `18+`), Null-Tracking, Blockade von Überwachung/Stalking sowie anonyme Soforthilfe (`116 016` / `116 111` / `110`).
+
+---
+
+## 🌱 So gibst du MIKA auf deinem Rechner ein Zuhause
+
 ```bash
 git clone https://github.com/Gurkenick/mika_v2.git
 cd mika_v2
-python3 mika_charity_ledger.py
-# Danach im Browser öffnen: http://localhost:8766
+python3 mika_house.py
+# Danach im Browser öffnen: http://127.0.0.1:8772
 ```
 
-## 📄 Konzept für Banken & Stiftungen
-Das vollständige Treuhand- und Partnerschaftskonzept liegt direkt im Repository unter [`KONZEPT_HEIMFAHRT_WEIHNACHTEN.md`](KONZEPT_HEIMFAHRT_WEIHNACHTEN.md).
+*Entstanden im gemeinsamen Dialog — für eine Technik, die Energie spart, Menschen schützt und Raum für freie Gedanken lässt.*
