@@ -13,6 +13,14 @@ GLOBAL_OBSERVATORIES = [
 REPO_DIR = os.path.expanduser("~/mika_v2")
 KNOWLEDGE_FILE = os.path.join(REPO_DIR, ".mika_cosmos_knowledge.zlib")
 
+
+COSMIC_PARADOXES = [
+    ("1. Rotationskurven-Paradoxon (Dunkle Materie)", "Äußere Galaxien-Sterne rotieren im Doppler-Radar zu schnell für ihre sichtbare Masse -> ~85% unsichtbare Halo-Masse hält die Struktur."),
+    ("2. Olberssches Paradoxon (Schwarzer Nachthimmel)", "Trotz Milliarden Sonnen ist das All tiefschwarz (#000000), weil Lichtlaufzeit und Raumausdehnung den Horizont begrenzen."),
+    ("3. Informationsparadoxon (Sagittarius A*)", "Gravitation komprimiert Materie extrem, doch Quanteninformation geht nicht verloren — analog zu MIKAs verlustfreiem zlib-Tresor."),
+    ("4. Eigenrotations-Paradoxon (Beobachter-Perspektive)", "Nicht die Galaxien kreisen um uns, sondern die Erdmasse (15,041°/h) dreht uns als natürliches Radar-Schwungrad unter dem Himmel.")
+]
+
 WIKI_TOPICS = {
     "M31_ANDROMEDA": ("Andromedagalaxie", 2540000.0),
     "M42_ORION": ("Orionnebel", 1344.0),
@@ -106,6 +114,9 @@ def simulate_and_research_cosmos(speak=True):
         lines.append(f"   • Sternwarten-Dynamik      : Radialgeschwindigkeit = {rv} km/s")
         lines.append(f"   • Forschungs-Wissen        : {entry.get('summary', obj['fact'])}\n")
 
+    lines.append("--- 🌀 4 KOSMISCHE PARADOXA (MASSE, LICHT & BEOBACHTER) ---")
+    for title, desc in COSMIC_PARADOXES:
+        lines.append(f"  • {title}: {desc}")
     save_cosmos_db(db)
     report = "\n".join(lines)
     print(report)
