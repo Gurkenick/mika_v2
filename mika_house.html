@@ -16,6 +16,7 @@
 <nav>
   <span class="brand">🏠 MIKA-Haus</span>
   <button id="r_term" class="active" onclick="openRoom('term','http://127.0.0.1:8770')">🖥️ Terminal- &amp; Wohnraum</button>
+  <button id="r_mem" onclick="openRoom('mem','/memory')">🛋️ Gedächtnis-Zimmer</button>
   <button id="r_voice" onclick="openRoom('voice','http://127.0.0.1:8771')">🎙️ Sprach-Studio</button>
   <button id="r_orb" onclick="openRoom('orb','http://127.0.0.1:8768')">💠 Energie-Turm (Kugel)</button>
   <button id="r_ledger" onclick="openRoom('ledger','http://127.0.0.1:8766')">🛡️ Tresor &amp; Ledger</button>
@@ -26,7 +27,7 @@
 <script>
 function openRoom(id, url){
   document.getElementById('frame').src=url;
-  ['term','voice','orb','ledger'].forEach(k=>{
+  ['term','mem','voice','orb','ledger'].forEach(k=>{
     document.getElementById('r_'+k).classList.toggle('active', k===id);
   });
 }

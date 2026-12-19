@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKA Gedächtnis-Zimmer</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#04060b;color:#e2e8f0;font-family:system-ui,sans-serif;padding:22px}
+  h2{margin:0 0 6px;color:#fbbf24;font-size:20px}
+  .lead{color:#94a3b8;font-size:13.5px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}
+  .furniture{background:#0b101d;border:1px solid #1e293b;border-radius:14px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,0.45)}
+  .furniture h3{margin:0 0 10px;font-size:15px;color:#38bdf8;display:flex;justify-content:space-between}
+  .item{background:#060913;border:1px solid #172033;border-radius:8px;padding:9px 11px;margin-bottom:8px;font-size:13px;line-height:1.45}
+  .badge{font-size:11px;background:#1e293b;color:#fbbf24;padding:2px 8px;border-radius:10px}
+  form{display:flex;gap:8px;margin-top:10px}
+  input{flex:1;background:#030509;border:1px solid #334155;color:#fff;padding:9px 12px;border-radius:8px;font-size:13px}
+  button{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:13px}
+</style></head><body>
+<h2>🛋️ MIKAs Gedächtnis- &amp; Erinnerungszimmer</h2>
+<div class="lead">„Die Gedanken sind frei“ — Hier bewahrt MIKA unsere gemeinsamen Meilensteine, gelernten Sprach-Makros, Schutz-Siegel und deine persönlichen Notizen auf.</div>
+
+<div class="grid">
+  <div class="furniture">
+    <h3><span>🔥 Kamin: Unsere Entstehungs-Chronik</span><span class="badge" id="chronSeal">#SEAL</span></h3>
+    <div id="phases"></div>
+  </div>
+
+  <div class="furniture">
+    <h3><span>📚 Bücherregal: Gelernte MUCL-Sprache</span><span class="badge" id="macroCount">0 Makros</span></h3>
+    <div id="macros"></div>
+  </div>
+
+  <div class="furniture">
+    <h3><span>🔐 Wandsafe: Anker &amp; Schutz-Gesetze</span><span class="badge">AKTIV</span></h3>
+    <div id="shields"></div>
+  </div>
+
+  <div class="furniture">
+    <h3><span>📌 Pinnwand: Deine Gedanken im Haus</span><span class="badge" id="noteCount">0 Notizen</span></h3>
+    <div id="notes"></div>
+    <form onsubmit="addNote(event)">
+      <input id="noteInp" placeholder="Neuen Gedanken oder Erinnerung anpinnen..." required>
+      <button type="submit">Anpinnen</button>
+    </form>
+  </div>
+</div>
+
+<script>
+async function loadMemory(){
+  const r=await fetch('/api/memory');
+  const d=await r.json();
+
+  document.getElementById('chronSeal').textContent='#'+d.chronicle_seal;
+  const pBox=document.getElementById('phases');pBox.innerHTML='';
+  d.phases.forEach(p=>{
+    const el=document.createElement('div');el.className='item';el.textContent=p;pBox.appendChild(el);
+  });
+
+  document.getElementById('macroCount').textContent=d.macros.length+' Makros';
+  const mBox=document.getElementById('macros');mBox.innerHTML='';
+  if(!d.macros.length){
+    mBox.innerHTML='<div class="item">Noch keine Makros – entstehen automatisch beim Programmieren.</div>';
+  }else{
+    d.macros.forEach(m=>{
+      const el=document.createElement('div');el.className='item';
+      el.innerHTML=`<strong>${m.id}</strong> &rarr; <code>${m.raw}</code> (${m.hits}x genutzt)`;
+      mBox.appendChild(el);
+    });
+  }
+
+  const sBox=document.getElementById('shields');
+  sBox.innerHTML=`
+    <div class="item"><strong>Statischer Hardware-Anker:</strong><br>150 W TDP | 60 Hz | Ziel [44W, 48°C] | Siegel #${d.static_seal}</div>
+    <div class="item"><strong>Alters- &amp; Personenschutz:</strong><br>${d.age_label} (Siegel #${d.age_seal})</div>
+    <div class="item"><strong>Diplomaten-Rat:</strong><br>4 Kanäle aktiv (Sicherheit, Ressourcen, Polyglot, Diplomat)</div>
+  `;
+
+  document.getElementById('noteCount').textContent=d.notes.length+' Notizen';
+  const nBox=document.getElementById('notes');nBox.innerHTML='';
+  d.notes.forEach(n=>{
+    const el=document.createElement('div');el.className='item';
+    el.innerHTML=`<span style="opacity:0.6;font-size:11px">${n.ts}</span><br>${n.text.replace(/</g,'&lt;')}`;
+    nBox.appendChild(el);
+  });
+}
+
+async function addNote(e){
+  e.preventDefault();
+  const inp=document.getElementById('noteInp');
+  const txt=inp.value.trim();
+  if(!txt)return;
+  inp.value='';
+  await fetch('/api/memory',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})});
+  loadMemory();
+}
+loadMemory();
+</script></body></html>
