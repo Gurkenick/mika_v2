@@ -2,7 +2,7 @@ import ast, json, os, re, subprocess, time, urllib.request, zlib
 
 REPO_DIR = os.path.expanduser("~/mika_v2")
 BACKUP_DIR = os.path.join(REPO_DIR, ".mika_vault")
-OLLAMA_URL = "http://127.0.0"
+OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
 MODEL = "qwen2.5-coder:7b"
 
 SYSTEM_PROMPT = """Du bist MIKA, ein präziser, ressourcensparender Coding-Assistent auf Linux.
