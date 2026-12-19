@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKA-Haus • Zentrale Architektur</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#030509;color:#e2e8f0;font-family:system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+  nav{background:#090d16;border-bottom:1px solid #1e293b;padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .brand{font-weight:700;color:#38bdf8;margin-right:12px;font-size:15px}
+  button{background:#111827;color:#cbd5e1;border:1px solid #1e293b;border-radius:8px;padding:7px 13px;cursor:pointer;font-size:13px}
+  button:hover{background:#1e293b}
+  button.active{background:#1d4ed8;color:#fff;border-color:#60a5fa;font-weight:600}
+  main{flex:1;position:relative;background:#000}
+  iframe{width:100%;height:100%;border:none;display:block}
+</style></head><body>
+<nav>
+  <span class="brand">🏠 MIKA-Haus</span>
+  <button id="r_term" class="active" onclick="openRoom('term','http://127.0.0.1:8770')">🖥️ Terminal- &amp; Wohnraum</button>
+  <button id="r_voice" onclick="openRoom('voice','http://127.0.0.1:8771')">🎙️ Sprach-Studio</button>
+  <button id="r_orb" onclick="openRoom('orb','http://127.0.0.1:8768')">💠 Energie-Turm (Kugel)</button>
+  <button id="r_ledger" onclick="openRoom('ledger','http://127.0.0.1:8766')">🛡️ Tresor &amp; Ledger</button>
+</nav>
+<main>
+  <iframe id="frame" src="http://127.0.0.1:8770"></iframe>
+</main>
+<script>
+function openRoom(id, url){
+  document.getElementById('frame').src=url;
+  ['term','voice','orb','ledger'].forEach(k=>{
+    document.getElementById('r_'+k).classList.toggle('active', k===id);
+  });
+}
+</script></body></html>
