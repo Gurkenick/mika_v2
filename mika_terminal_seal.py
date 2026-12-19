@@ -5,4 +5,4 @@ if __name__ == "__main__":
     if "--window" in sys.argv:
         open_gui_seal_window()
     else:
-        render_terminal_truecolor_graphic(44)
+        render_terminal_truecolor_graphic(46)
