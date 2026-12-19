@@ -1,3 +1,4 @@
+from mika_inner_eye_loop import inner_read_and_listen
 from mika_dialect_bridge import detect_and_bridge_dialect
 from mika_sign_language import translate_to_sign_language
 from mika_solar_system import analyze_full_solar_system
