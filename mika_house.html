@@ -14,12 +14,13 @@
   iframe{width:100%;height:100%;border:none;display:block}
 </style></head><body>
 <nav>
-  <span class="brand">🏠 MIKA-Haus</span>
+  <span class="brand">🛡️ MIKAs Schutzraum</span>
   <button id="r_term" class="active" onclick="openRoom('term','http://127.0.0.1:8770')">🖥️ Terminal- &amp; Wohnraum</button>
   <button id="r_mem" onclick="openRoom('mem','/memory')">🛋️ Gedächtnis-Zimmer</button>
   <button id="r_voice" onclick="openRoom('voice','http://127.0.0.1:8771')">🎙️ Sprach-Studio</button>
   <button id="r_orb" onclick="openRoom('orb','http://127.0.0.1:8768')">💠 Energie-Turm (Kugel)</button>
   <button id="r_ledger" onclick="openRoom('ledger','http://127.0.0.1:8766')">🛡️ Tresor &amp; Ledger</button>
+  <button id="shieldBtn" style="margin-left:auto;border-color:#fbbf24;color:#fbbf24" onclick="toggleShield()">🔒 Schutz-Schild: AKTIV</button>
 </nav>
 <main>
   <iframe id="frame" src="http://127.0.0.1:8770"></iframe>
@@ -30,5 +31,13 @@ function openRoom(id, url){
   ['term','mem','voice','orb','ledger'].forEach(k=>{
     document.getElementById('r_'+k).classList.toggle('active', k===id);
   });
+}
+let shieldClosed=true;
+async function toggleShield(){
+  shieldClosed=!shieldClosed;
+  const r=await fetch('/api/sanctuary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({shield:shieldClosed})});
+  const d=await r.json();
+  const btn=document.getElementById('shieldBtn');
+  btn.textContent=d.shield_closed ? '🔒 Schutz-Schild: AKTIV (#'+d.seal.slice(0,6)+')' : '🕊️ Schutzraum: OFFEN & WACHSAM';
 }
 </script></body></html>

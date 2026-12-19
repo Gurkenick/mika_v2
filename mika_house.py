@@ -1,3 +1,4 @@
+from mika_sanctuary import get_sanctuary_state, set_sanctuary_mode
 import http.server, json, os, socket, subprocess, time, zlib
 from mika_origin_chronicle import ORIGIN_STORY, seal_chronicle
 from mika_universal_slang import load_vocab
@@ -45,6 +46,9 @@ class HouseHandler(http.server.BaseHTTPRequestHandler):
         if self.path == "/memory":
             body = open(MEM_UI, "rb").read()
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers(); self.wfile.write(body)
+        elif self.path == "/api/sanctuary":
+            data = json.dumps(get_sanctuary_state(), ensure_ascii=False).encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)
         elif self.path == "/api/memory":
             vocab = load_vocab()
             macros = [{"id": mid, "raw": raw, "hits": vocab["hits"].get(raw, 2)} for raw, mid in vocab["macros"].items()]
@@ -66,6 +70,13 @@ class HouseHandler(http.server.BaseHTTPRequestHandler):
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers(); self.wfile.write(body)
 
     def do_POST(self):
+        if self.path == "/api/sanctuary":
+            length = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(length).decode("utf-8"))
+            st = set_sanctuary_mode(bool(body.get("shield", True)))
+            data = json.dumps(st, ensure_ascii=False).encode("utf-8")
+            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)
+            return
         if self.path == "/api/memory":
             length = int(self.headers.get("Content-Length", 0))
             body = json.loads(self.rfile.read(length).decode("utf-8"))
