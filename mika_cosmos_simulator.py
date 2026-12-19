@@ -29,6 +29,14 @@ GALAXY_SPIN_PHYSICS = [
     ("4. JWST / SDSS Spin-Asymmetrie", "Relativistisches Doppler-Beaming durch die Eigenrotation unserer Milchstraße macht entgegenlaufende Galaxien minimal heller.")
 ]
 
+
+PRE_BIG_BANG_MODELS = [
+    ("1. Big Bounce (Schleifenquantengravitation)", "Unser Urknall war der Rückprall eines kollabierten Vorgänger-Universums an der Quanten-Dichtegrenze."),
+    ("2. Ewige Inflation (Quanten-Vakuum)", "Ein hoch-energetisches Quantenfeld kondensierte lokal zu unserem Universum (Blasen-Übergang)."),
+    ("3. Hartle-Hawking (Keine-Grenze-Zustand)", "Zeit verhielt sich am Anfang wie Raum — wie am Nordpol gibt es kein 'Noch weiter nördlich'."),
+    ("4. Konforme Zyklische Kosmologie (Penrose)", "Ein unendlich gedehntes, masseloses Spät-Universum geht maßstabsfrei in den nächsten Urknall über.")
+]
+
 WIKI_TOPICS = {
     "M31_ANDROMEDA": ("Andromedagalaxie", 2540000.0),
     "M42_ORION": ("Orionnebel", 1344.0),
@@ -148,6 +156,9 @@ def simulate_and_research_cosmos(speak=True):
         lines.append(f"  • {title}: {desc}")
     lines.append("--- 🌀 ZUSAMMENHANG LINKS- & RECHTSDREHENDER GALAXIEN ---")
     for k, v in GALAXY_SPIN_PHYSICS:
+        lines.append(f"  • {k}: {v}")
+    lines.append("--- 🌌 4 WISSENSCHAFTLICHE MODELLE: VOR DEM URKNALL ---")
+    for k, v in PRE_BIG_BANG_MODELS:
         lines.append(f"  • {k}: {v}")
     lines.append(simulate_planet_nine_hypothesis())
     save_cosmos_db(db)
