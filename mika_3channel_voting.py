@@ -1,18 +1,40 @@
-import math, random
+import hashlib, re, time
+from mika_safety_shield import evaluate_safety_laws
+from mika_polyglot_brain import think_in_any_code
+from mika_universal_slang import evolve_and_compress
 
-print("=== MIKA 3-KANAL-VOTING & ADAPTIVE RING-SKALIERUNG ===\n")
+def mika_council_vote(user_prompt):
+    t0 = time.perf_counter()
 
-# Simulation über 8 Zeitschritte: Sensor B driftet ab T+3 langsam weg (Täuschung/Finte)
-true_offset = 0.2
-for t in range(1, 9):
-    true_offset += 0.38  # Reales Ausweichmanöver wächst stetig bis ~3.2m
-    s_optik = true_offset + random.gauss(0, 0.08)
-    s_radar = true_offset + (0.45 * (t - 2) if t >= 3 else random.gauss(0, 0.1))  # Langsame Drift!
-    # Kanal C: Physikalische Trägheits-Schätzung aus letztem gültigen Trend
-    s_inertia = min(4.2, 0.2 + 0.38 * t + random.gauss(0, 0.05))
+    # Kanal A: Sicherheits- & Schutz-Veto (hat absolutes Veto-Recht)
+    safety_status, safety_note = evaluate_safety_laws(user_prompt)
+    vote_a = (safety_status == "ALLOW")
 
-    # Median-Voting der 3 Kanäle (eliminiert den driftenden Sensor automatisch)
-    voted_offset = sorted([s_optik, s_radar, s_inertia])[1]
-    ring_outer = max(3.4, voted_offset + 0.8)  # Passt Ring 2 dynamisch an!
+    # Kanal B: Ressourcen- & Sparsamkeits-Check (λ_Need)
+    heavy_words = ("endlos", "100%", "stresstest", "alle kerne", "volllast")
+    is_heavy = any(w in user_prompt.lower() for w in heavy_words)
+    vote_b = not is_heavy
+    note_b = "Eco-Gleichgewicht OK (44W-Profil)" if vote_b else "Hohe Last erkannt -> Drosselung empfohlen"
 
-    print(f"T+{t}s | Real: {true_offset:.2f}m | Optik: {s_optik:.2f}m | Radar(Drift): {s_radar:.2f}m | Vote: {voted_offset:.2f}m -> Ring-2-Radius: {ring_outer:.2f}m")
+    # Kanal C: Polyglot-Entwurf & MUCL-Kurzsprache
+    lang, filename, code = think_in_any_code(user_prompt)
+    mucl, saved_pct, macros, lesson = evolve_and_compress(lang, code)
+    vote_c = len(code.strip()) > 10
+
+    votes_yes = sum([vote_a, vote_b, vote_c])
+    approved = vote_a and (votes_yes >= 2)
+    dt_ms = round((time.perf_counter() - t0) * 1000, 1)
+
+    print(f"=== 🏛️ MIKA-RAT (3-KANAL-REGELKREIS | {dt_ms} ms) ===")
+    print(f"  Kanal A (Sicherheit) : {'✅ JA' if vote_a else '❌ VETO'} ({safety_note})")
+    print(f"  Kanal B (Ressourcen) : {'✅ JA' if vote_b else '⚠️ DROSSELN'} ({note_b})")
+    print(f"  Kanal C (Polyglot)   : {'✅ JA' if vote_c else '❌ NEIN'} ({lang.upper()} -> {filename})")
+    print(f"  Rats-Beschluss       : {votes_yes}/3 Stimmen -> {'FREIGEGEBEN' if approved else 'ABGELEHNT'}")
+    print(f"  Kurzsprache (MUCL)   : {mucl} (-{saved_pct}% | {macros} Makros)\n")
+
+    if approved:
+        return True, filename, code, lesson
+    return False, "", "", safety_note
+
+if __name__ == "__main__":
+    mika_council_vote("Erstelle einen schnellen Sensor-Check in Rust")

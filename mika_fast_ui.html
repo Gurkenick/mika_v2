@@ -1,23 +1,88 @@
 <!DOCTYPE html>
-<html>
-<body style="background:#111; color:#0f0; font-family:monospace; margin:0; padding:10px;">
-<canvas id="term" width="1000" height="600"></canvas>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKA-Rat &amp; Terminal</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#05070c;color:#e6edf3;font-family:system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+  header{padding:12px 18px;background:#0b101b;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center}
+  #log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:85%;padding:10px 14px;border-radius:10px;white-space:pre-wrap;font-size:13.5px;line-height:1.45}
+  .user{align-self:flex-end;background:#1d4ed8;color:#fff}
+  .mika{align-self:flex-start;background:#0f172a;border:1px solid #1e293b;font-family:ui-monospace,monospace}
+  .box{background:#020617;border:1px solid #334155;border-radius:8px;margin-top:8px;padding:10px}
+  pre{margin:6px 0;overflow-x:auto;color:#7dd3fc}
+  .out{color:#4ade80;border-top:1px solid #1e293b;padding-top:6px;display:none}
+  .bar{padding:8px 18px;background:#090d16;border-top:1px solid #1e293b;display:flex;gap:8px;flex-wrap:wrap}
+  button{background:#162033;color:#93c5fd;border:1px solid #26354f;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12.5px}
+  button.run{background:#15803d;color:#fff;border-color:#22c55e;font-weight:600}
+  form{display:flex;gap:8px;padding:12px 18px;background:#0b101b;border-top:1px solid #1e293b}
+  input{flex:1;background:#05070c;border:1px solid #334155;color:#fff;padding:10px;border-radius:8px}
+</style></head><body>
+<header>
+  <div><strong>🏛️ MIKA-Rat (3-Kanal-Regelkreis)</strong></div>
+  <div><button id="micBtn" onclick="toggleVoice()">🎙️ Sprache: AUS</button></div>
+</header>
+<div id="log"></div>
+<div class="bar">
+  <button onclick="sendQuick('MIKA hilf mir')">🛟 MIKA hilf mir</button>
+  <button onclick="sendQuick('MIKA statisch')">🔒 Statischer Anker</button>
+  <button onclick="sendQuick('MIKA Wörterbuch')">📖 MUCL-Sprache</button>
+  <button onclick="sendQuick('Erstelle einen Eco-Timer in Python')">⚡ Test: Python-Timer</button>
+</div>
+<form onsubmit="submitForm(event)">
+  <input id="inp" placeholder="Aufgabe an den MIKA-Rat stellen..." autocomplete="off" required>
+  <button type="submit" style="background:#2563eb;color:#fff;border:none">Senden</button>
+</form>
 <script>
-  const ctx = document.getElementById('term').getContext('2d');
-  ctx.font = '16px monospace';
-  const lines = [];
-  
-  function render(newLine) {
-    lines.push(newLine);
-    if (lines.length > 30) lines.shift(); // Alte Zeilen sofort wegwerfen!
-    ctx.fillStyle = '#111';
-    ctx.fillRect(0, 0, 1000, 600);
-    ctx.fillStyle = '#0f0';
-    lines.forEach((line, i) => ctx.fillText(line, 10, 25 + i * 20));
+const log=document.getElementById('log');
+function addMsg(who, text, codeObj){
+  const d=document.createElement('div');
+  d.className='msg '+(who==='DU'?'user':'mika');
+  d.textContent=text;
+  if(codeObj && codeObj.code){
+    const b=document.createElement('div');b.className='box';
+    const pre=document.createElement('pre');pre.textContent=codeObj.code;
+    const out=document.createElement('pre');out.className='out';
+    const btn=document.createElement('button');btn.className='run';btn.textContent='▶️ Bestätigen & Ausführen ('+codeObj.filename+')';
+    btn.onclick=async()=>{
+      btn.textContent='⏳ Läuft...';out.style.display='block';
+      const r=await fetch('/exec',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(codeObj)});
+      const res=await r.json();
+      out.style.color=res.ok?'#4ade80':'#f87171';out.textContent=res.output;
+      btn.textContent=res.ok?'✅ Ausgeführt':'⚠️ Fehler';
+      speak(res.ok?'Ausführung erfolgreich abgeschlossen.':'Es gab einen Fehler.');
+    };
+    b.append(btn, pre, out);d.appendChild(b);
   }
-
-  // Test: 1000 Updates pro Sekunde ohne 1% CPU-Last
-  setInterval(() => render("MIKA λ-Stream: " + (0.95 + Math.random()*0.1).toFixed(3)), 10);
-</script>
-</body>
-</html>
+  log.appendChild(d);log.scrollTop=log.scrollHeight;
+}
+function speak(txt){
+  if(!('speechSynthesis' in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt.slice(0,220));
+  u.lang='de-DE';u.rate=0.92;u.pitch=1.04;
+  window.speechSynthesis.speak(u);
+}
+async function submitForm(e){
+  e.preventDefault();
+  const inp=document.getElementById('inp');const q=inp.value.trim();if(!q)return;inp.value='';
+  addMsg('DU', q);
+  const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});
+  const d=await r.json();
+  addMsg('MIKA-RAT', d.reply, d.code_obj);
+  speak(d.spoken);
+}
+function sendQuick(t){document.getElementById('inp').value=t;submitForm(new Event('submit'));}
+let rec=null, listening=false;
+function toggleVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+  listening=!listening;
+  document.getElementById('micBtn').textContent=listening?'🔴 Hört zu...':'🎙️ Sprache: AUS';
+  if(listening){
+    if(!rec){rec=new SR();rec.lang='de-DE';rec.onresult=e=>{document.getElementById('inp').value=e.results[0][0].transcript;submitForm(new Event('submit'));};rec.onend=()=>{if(listening)try{rec.start();}catch(e){}};}
+    try{rec.start();}catch(e){}
+  }else if(rec){try{rec.stop();}catch(e){}}
+}
+addMsg('MIKA-RAT', 'MIKA-Rat bereit (3 Kanäle aktiv). Stelle deine Aufgabe!');
+</script></body></html>
