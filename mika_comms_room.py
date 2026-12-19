@@ -69,7 +69,9 @@ function render(items){
   items.forEach(m=>{
     const d=document.createElement('div');
     d.className='msg '+(m.sender==='DU'?'user':'mika');
-    d.innerHTML=`<div class="meta">${m.sender} • ${m.ts} • ${m.msl||''}</div>${m.text.replace(/</g,'&lt;')}`;
+    let safe=m.text.replace(/</g,'&lt;');
+    safe=safe.replace(/```(?:bash|python)?\n([\s\(\S\)]*?)```/g,(_,code)=>`<pre style="background:#020617;border:1px solid #334155;padding:10px;border-radius:8px;overflow-x:auto;color:#7dd3fc;margin:8px 0"><code>${code}</code></pre><button type="button" class="chip" onclick="navigator.clipboard.writeText(this.previousElementSibling.innerText);this.textContent='✓ Kopiert!'">📋 Code kopieren</button>`);
+    d.innerHTML=`<div class="meta">${m.sender} • ${m.ts} • ${m.msl||''}</div>${safe}`;
     logEl.appendChild(d);
   });
   logEl.scrollTop=logEl.scrollHeight;
