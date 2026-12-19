@@ -28,74 +28,87 @@ async function sync(){
     soc=d.soc;charging=d.charging;temp=d.temp;mv=d.mv;
     savedW=d.saved_w;oldW=d.old_w;nowW=d.now_w;
     topEl.textContent=`⚡ -${savedW.toFixed(1)} W GESPART (${nowW.toFixed(1)} W statt ${oldW.toFixed(0)} W)`;
-    const mode=soc>=80?'• 80% ECO-SCHWEBE AKTIV':(charging?'• +/- WELLEN-LADUNG':'• LEBENDIG-SCHWEBE');
+    const mode=soc>=80?'• 80% ECO-SCHWEBE':(charging?'• +/- SINUS-LADUNG':'• HOMOGEN-SCHWEBE');
     info.textContent=`${soc}% • ${mv} mV • ${temp}°C ${mode}`;
   }catch(e){}
 }
 setInterval(sync,2500);sync();
 
+// Homogene Interpolation zwischen Rot (255, 59, 48) und Blau (41, 151, 255) ohne Grün-Stich
+function mixRedBlue(factor, alpha){
+  const f=Math.max(0,Math.min(1,factor));
+  const r=Math.round(255*(1-f)+41*f);
+  const g=Math.round(59*(1-f)+151*f);
+  const b=Math.round(48*(1-f)+255*f);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
 function draw(){
-  // Lebendige +/- Schwingungsfrequenz (passt sich an Laden & Ersparnis an)
-  t+=charging?0.06:0.032;
-  ctx.fillStyle='rgba(0,0,0,0.25)';
+  t+=charging?0.045:0.028;
+  // Weiches Nachleuchten auf tiefschwarzem AMOLED-Hintergrund
+  ctx.fillStyle='rgba(0,0,0,0.22)';
   ctx.fillRect(0,0,w,h);
 
   const cx=w/2,cy=h/2;
-  const maxR=Math.min(w,h)*0.36;
+  const maxR=Math.min(w,h)*0.32;
   const minR=Math.min(w,h)*0.08;
 
-  // 80%-Eco-Schwelle als feiner Ziel-Ring
+  // 80%-Eco-Schwelle als feiner Ziel-Horizont in der Mitte
   const r80=minR+(maxR-minR)*0.80;
   ctx.beginPath();
   ctx.arc(cx,cy,r80,0,Math.PI*2);
-  ctx.strokeStyle=soc>=80?'rgba(41,151,255,0.55)':'rgba(255,255,255,0.16)';
-  ctx.setLineDash([5,5]);
+  ctx.strokeStyle=soc>=80?'rgba(41,151,255,0.42)':'rgba(255,255,255,0.14)';
+  ctx.setLineDash([4,6]);
   ctx.lineWidth=1.5;
   ctx.stroke();
   ctx.setLineDash([]);
 
-  // Basis-Radius + lebendige +/- Sinus-Schwingung (immer im + / - Bereich)
-  const baseR=minR+(maxR-minR)*(soc/100);
-  const amp=charging?14.0:8.5;
-  const bioSine=(Math.sin(t)*amp)+(Math.sin(t*2.17)*(amp*0.35)); // schwingt weich + und -
-  const r=Math.max(18,baseR+bioSine);
+  // Homogene +/- Sinus-Schwingung hin und her (links Rot-Pol <-> rechts Blau-Pol)
+  const s=Math.sin(t);
+  const swingAmp=Math.min(w*0.24,95);
+  const orbX=cx+s*swingAmp;
+  const orbY=cy+Math.sin(t*2.0)*6; // minimaler sanfter Schwebe-Bogen
 
-  // Farbe: Rot (leer) -> Violett/Türkis (mittel) -> Tiefblau (>=80% Eco-Schwelle)
-  const hue=soc>=80?215:Math.round((soc/80)*215);
-  const sat=92,light=54;
+  // Basis-Größe aus Ladestand + sanftes +/- Atmen
+  const baseR=minR+(maxR-minR)*(Math.min(100,soc)/100);
+  const r=Math.max(20,baseR+s*7.5);
 
-  // Pulsierende +/- Wellenringe (nach außen & innen)
-  const ringCount=charging?3:2;
-  for(let i=0;i<ringCount;i++){
-    const waveOffset=Math.sin(t-i*1.1)*18;
-    const wr=Math.max(12,r+14+waveOffset);
+  // Homogener Farb-Faktor: kombiniert Ladestand (0..80%+) mit der aktuellen +/- Sinus-Auslenkung
+  const socNorm=Math.min(1,soc/80);
+  const waveShift=(s+1)*0.5; // 0.0 links (Rot) -> 1.0 rechts (Blau)
+  const colorMix=socNorm*0.65+waveShift*0.35;
+
+  // Harmonische +/- Wellenringe um die schwingende Kugel
+  for(let i=0;i<2;i++){
+    const wr=r+14+Math.sin(t-i*1.2)*12;
     ctx.beginPath();
-    ctx.arc(cx,cy,wr,0,Math.PI*2);
-    ctx.strokeStyle=`hsla(${hue},${sat}%,${light}%,${0.28-i*0.07})`;
+    ctx.arc(orbX,orbY,Math.max(14,wr),0,Math.PI*2);
+    ctx.strokeStyle=mixRedBlue(colorMix,0.28-i*0.1);
     ctx.lineWidth=2;
     ctx.stroke();
   }
 
-  // Lebendige 3D-Kugel
-  const g=ctx.createRadialGradient(cx-r*0.28,cy-r*0.28,r*0.08,cx,cy,r);
-  g.addColorStop(0,`hsla(${hue},${sat}%,80%,0.98)`);
-  g.addColorStop(0.55,`hsla(${hue},${sat}%,${light}%,0.92)`);
-  g.addColorStop(1,`hsla(${hue},${sat}%,20%,0.18)`);
+  // Lebendige 3D-Kugel mit homogenem Rot-Blau-Verlauf
+  const grad=ctx.createRadialGradient(orbX-r*0.28,orbY-r*0.28,r*0.08,orbX,orbY,r);
+  grad.addColorStop(0,'rgba(255,255,255,0.92)');
+  grad.addColorStop(0.25,mixRedBlue(Math.min(1,colorMix+0.15),0.96));
+  grad.addColorStop(0.75,mixRedBlue(colorMix,0.92));
+  grad.addColorStop(1,mixRedBlue(Math.max(0,colorMix-0.15),0.15));
 
   ctx.beginPath();
-  ctx.arc(cx,cy,r,0,Math.PI*2);
-  ctx.fillStyle=g;
+  ctx.arc(orbX,orbY,r,0,Math.PI*2);
+  ctx.fillStyle=grad;
   ctx.fill();
 
-  // Anzeige in der Kugel: Prozent + aktueller +/- Sinus-Hub
-  const deltaSign=bioSine>=0?'+':'';
-  ctx.fillStyle='rgba(255,255,255,0.92)';
+  // Prozent & +/- Sinus-Auslenkung direkt in der Kugel
+  const sign=s>=0?'+':'';
+  ctx.fillStyle='rgba(255,255,255,0.94)';
   ctx.font=`700 ${Math.max(15,Math.round(r*0.27))}px sans-serif`;
   ctx.textAlign='center';ctx.textBaseline='middle';
-  ctx.fillText(`${soc}%`,cx,cy-6);
+  ctx.fillText(`${soc}%`,orbX,orbY-6);
   ctx.font=`400 ${Math.max(11,Math.round(r*0.14))}px sans-serif`;
-  ctx.fillStyle='rgba(255,255,255,0.65)';
-  ctx.fillText(`${deltaSign}${bioSine.toFixed(1)} Hz/Δ`,cx,cy+14);
+  ctx.fillStyle='rgba(255,255,255,0.72)';
+  ctx.fillText(`${sign}${s.toFixed(2)} sin`,orbX,orbY+14);
 
   requestAnimationFrame(draw);
 }
@@ -103,7 +116,6 @@ draw();
 </script></body></html>"""
 
 def get_live_telemetry():
-    # 1. Handy-Akku über ADB
     soc, mv, temp, charging = 50, 3850, 26.0, True
     try:
         raw = subprocess.check_output(["adb", "shell", "dumpsys", "battery"], stderr=subprocess.DEVNULL, encoding="utf-8", timeout=1.0)
@@ -115,7 +127,6 @@ def get_live_telemetry():
     except Exception:
         pass
 
-    # 2. Live-Watt-Ersparnis (Aktueller PC-Verbrauch vs. alter 115W-Basiswert)
     old_w = 115.0
     try:
         gpu_w = float(subprocess.check_output(["nvidia-smi", "--query-gpu=power.draw", "--format=csv,noheader,nounits"], encoding="utf-8", timeout=1.0).strip())
