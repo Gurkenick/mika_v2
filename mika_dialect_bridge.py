@@ -47,7 +47,7 @@ def detect_and_bridge_dialect(text, speak=False):
 
     print(res)
     if speak and matches:
-        speak_mika_character(
+        speak_mika_character(tempo=0.96, text=
             f"Ich erkenne hier den Klang von {matches[0][0].split('(')[0].strip()}. "
             "Dialekte sind gelebte Heimat und verbinden Menschen miteinander."
         )

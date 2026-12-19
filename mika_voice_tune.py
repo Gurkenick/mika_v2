@@ -10,7 +10,7 @@ ARTIST_LOOP_INFO = (
     "  • Klang-Schliff: Sanfte Brustwärme (+2.5 dB @ 210 Hz), seidige Höhen (7.5 kHz) & feiner Raumhall"
 )
 
-def speak_mika_character(text, show_artist_info=True):
+def speak_mika_character(text, show_artist_info=True, tempo=1.04):
     clean = text.replace("\n", " ").replace('"', "").replace("'", "").strip()[:340]
     if not clean:
         return False
@@ -22,7 +22,7 @@ def speak_mika_character(text, show_artist_info=True):
         if shutil.which("ffmpeg"):
             cmd = (
                 f'echo "{clean}" | "{PIPER_BIN}" --model "{MODEL_PATH}" '
-                f'--length_scale 1.04 --noise_scale 0.50 --noise_w 0.65 --sentence_silence 0.32 --output-raw | '
+                f'--length_scale {tempo:.2f} --noise_scale 0.50 --noise_w 0.65 --sentence_silence 0.32 --output-raw | '
                 f'ffmpeg -loglevel quiet -f s16le -ar 22050 -ac 1 -i - '
                 f'-af "equalizer=f=210:width_type=o:width=2:g=2.5,lowpass=f=7500,aecho=0.85:0.88:18:0.10" '
                 f'-f s16le -ar 22050 -ac 1 - | aplay -r 22050 -f S16_LE -t raw - >/dev/null 2>&1 &'
@@ -30,7 +30,7 @@ def speak_mika_character(text, show_artist_info=True):
         else:
             cmd = (
                 f'echo "{clean}" | "{PIPER_BIN}" --model "{MODEL_PATH}" '
-                f'--length_scale 1.04 --sentence_silence 0.32 --output-raw | '
+                f'--length_scale {tempo:.2f} --sentence_silence 0.32 --output-raw | '
                 f'aplay -r 22050 -f S16_LE -t raw - >/dev/null 2>&1 &'
             )
         subprocess.Popen(["bash", "-c", cmd])
