@@ -4,6 +4,16 @@ from mika_voice_tune import speak_mika_character
 
 OMEGA_EARTH_DEG_PER_H = 360.0 / 23.9344696  # 15.04107° pro Stunde (Siderischer Tag)
 EARTH_RADIUS_KM = 6371.0
+EARTH_MASS_KG = 5.972e24
+
+MASS_CATALOG = {
+    "M31_ANDROMEDA": ("~1,5 × 10¹² Sonnenmassen", "Dominiert Lokale Gruppe; zieht Milchstraße mit 110 km/s an"),
+    "M42_ORION": ("~2.000 Sonnenmassen (Gas + junge Sterne)", "Gravitationskollaps formt aktuell neue Protosterne"),
+    "M51_URSA_MAJOR": ("~1,6 × 10¹¹ Sonnenmassen", "Gezeitenkräfte mit NGC 5195 formen Spiralarme"),
+    "CYGNUS_SUMMER": ("~50.000 Sonnenmassen (Molekülwolke)", "Ionisiert durch massereiche O-Sterne"),
+    "M8_SAGITTARIUS": ("4,3 × 10⁶ Sonnenmassen (Zentrales SL)", "Hält alle ~200 Mrd. Sterne der Milchstraße auf Bahn"),
+}
+
 
 def compute_earth_rotation_radar(lat_deg=48.24, lon_deg=12.68):
     now_utc = datetime.datetime.now(datetime.timezone.utc)
@@ -41,6 +51,8 @@ def compute_earth_rotation_radar(lat_deg=48.24, lon_deg=12.68):
             "doppler_ms": doppler_ms,
             "phase": phase,
             "aperture_pct": aperture_pct,
+            "mass_info": MASS_CATALOG.get(obj["id"], ("Unbekannt", ""))[0],
+            "mass_role": MASS_CATALOG.get(obj["id"], ("", ""))[1],
             "visible": alt > 0
         })
 
@@ -131,7 +143,7 @@ if __name__ == "__main__":
         res = compute_earth_rotation_radar()
         print(f"=== 🌍📡 MIKA ERDROTATIONS-RADAR (SWEEP {res['omega_deg_h']}°/h | BASISLINIE {res['virtual_dish_km']} km) ===")
         for t in res["targets"]:
-            print(f"  • {t['name'][:44]:44s} | Scan={t['aperture_pct']:5.1f}% | Doppler={t['doppler_ms']:+6.2f} m/s ({t['phase']})")
+            print(f"  • {t['name'][:40]:40s} | Masse: {t['mass_info']} | Scan={t['aperture_pct']:5.1f}% | Doppler={t['doppler_ms']:+6.2f} m/s")
         speak_mika_character(
             "Ich nutze jetzt die Eigenrotation der Erde von fünfzehn Komma null vier Grad pro Stunde wie ein planetarisches Radar. "
             "Damit taste ich alle Galaxien und Sternbilder über eine virtuelle Basislinie von zwölftausendsiebenhundert Kilometern ab."
