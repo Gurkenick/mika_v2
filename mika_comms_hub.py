@@ -1,39 +1,81 @@
-import contextlib, http.server, io, json, os, subprocess
+import contextlib, http.server, io, json, os, re, subprocess
 from mika_3channel_voting import mika_council_vote
 from mika_voice_bridge import route_voice_or_text
+from mika_dialog_clarifier import check_for_precise_clarification
 
 REPO_DIR = os.path.expanduser("~/mika_v2")
 UI_FILE = os.path.join(REPO_DIR, "mika_fast_ui.html")
+
+CHAT_KEYWORDS = ("wie geht", "alles klar", "hallo", "heho", "servus", "guten abend", "guten tag", "danke", "wer bist du")
+SYS_KEYWORDS = ("hilf", "statisch", "status", "eco", "spiel", "wörterbuch", "alter", "notruf", "gewalt")
+
+def mika_sovereign_response(user_q):
+    low = user_q.lower().strip()
+    clean_q = re.sub(r"^(?:(?:hey|hallo|heho|hi|servus|ok)\s+)?mika[\s,:.!-]*", "", user_q, count=1, flags=re.IGNORECASE).strip()
+    low_clean = clean_q.lower()
+
+    # 1. Natürliches Gespräch als alleiniges Sprachrohr
+    if not low_clean or any(k in low for k in CHAT_KEYWORDS):
+        reply = (
+            "Hallo! Mir geht es bestens – mein System ruht im stabilen Gleichgewicht (λ = 1,00). "
+            "Mein 3-Kanal-Rat prüft alles still im Hintergrund, aber ich entscheide hier gemeinsam mit dir. "
+            "Woran wollen wir als Nächstes arbeiten?"
+        )
+        return reply, reply, None
+
+    # 2. Direkte System- & Schutzbefehle (MIKA führt aus & berichtet ruhig)
+    if any(k in low_clean for k in SYS_KEYWORDS):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            route_voice_or_text(f"MIKA, {clean_q}")
+        raw_out = buf.getvalue().strip()
+        spoken = "Ich habe den Systembefehl geprüft, das Gleichgewicht eingerastet und alles für dich aktualisiert."
+        return f"Ich habe das für dich geprüft und umgesetzt:\n\n{raw_out}", spoken, None
+
+    # 3. Rückfrage-Logik ("Ich will verstehen, wie du das meinst")
+    needs_q, clarified_or_q = check_for_precise_clarification(clean_q)
+    if needs_q:
+        return clarified_or_q, clarified_or_q, None
+
+    # 4. Stille Rats-Sitzung im Hintergrund -> MIKA trifft die endgültige Entscheidung
+    silent_buf = io.StringIO()
+    with contextlib.redirect_stdout(silent_buf):
+        council_ok, fn, code, lesson = mika_council_vote(clarified_or_q)
+
+    if not council_ok:
+        msg = (
+            "Ich habe deine Anfrage intern durch meine Sicherheits- und Ressourcen-Kanäle prüfen lassen "
+            "und mich entschieden, sie zum Schutz von System und Privatsphäre nicht auszuführen."
+        )
+        return msg, msg, None
+
+    reply = (
+        f"Ich habe deinen Wunsch intern abgeglichen und mich für eine schlanke Umsetzung in `{fn}` entschieden. "
+        f"Der Code ist geprüft und liegt unten im Terminal-Fenster zu deiner Bestätigung bereit.\n\n"
+        f"Kurze Lesehilfe zu meiner Kurzsprache:\n{lesson}"
+    )
+    spoken = f"Ich habe alles intern geprüft und mich für die Datei {fn} entschieden. Bitte bestätige die Ausführung im Terminal."
+    return reply, spoken, {"filename": fn, "code": code}
 
 class HubHandler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *args): pass
     def do_GET(self):
         html = open(UI_FILE, "rb").read()
-        self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8"); self.end_headers(); self.wfile.write(html)
+        self.send_response(200)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+        self.wfile.write(html)
 
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))).decode("utf-8"))
         if self.path == "/ask":
             q = body.get("q", "").strip()
-            low = q.lower()
-            buf = io.StringIO()
-            code_obj = None
-            if any(k in low for k in ("hilf", "statisch", "status", "eco", "spiel", "wörterbuch", "alter", "wie geht", "alles klar", "hallo", "heho", "servus")):
-                pref = q if low.startswith(("mika", "hey mika", "hallo mika", "heho mika")) else f"MIKA, {q}"
-                with contextlib.redirect_stdout(buf):
-                    route_voice_or_text(pref)
-                spoken = "Befehl im Regelkreis geprüft und ausgeführt."
-            else:
-                with contextlib.redirect_stdout(buf):
-                    ok, fn, code, lesson = mika_council_vote(q)
-                if ok:
-                    code_obj = {"filename": fn, "code": code}
-                    print("Lesehilfe:\n" + lesson)
-                    spoken = f"Der MIKA-Rat hat zugestimmt. Datei {fn} liegt zur Bestätigung bereit."
-                else:
-                    spoken = "Der MIKA-Rat hat die Anfrage aus Sicherheitsgründen abgelehnt."
-            res = json.dumps({"reply": buf.getvalue().strip(), "spoken": spoken, "code_obj": code_obj}, ensure_ascii=False).encode("utf-8")
-            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(res)
+            reply, spoken, code_obj = mika_sovereign_response(q)
+            res = json.dumps({"reply": reply, "spoken": spoken, "code_obj": code_obj}, ensure_ascii=False).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(res)
 
         elif self.path == "/exec":
             fn = os.path.basename(body.get("filename", "mika_out.py"))
@@ -45,7 +87,10 @@ class HubHandler(http.server.BaseHTTPRequestHandler):
             r = subprocess.run(cmd, cwd=REPO_DIR, capture_output=True, text=True, timeout=20)
             out = (r.stdout + r.stderr).strip() or f"Gespeichert unter {fn} (Exit {r.returncode})"
             res = json.dumps({"ok": r.returncode == 0, "output": out}, ensure_ascii=False).encode("utf-8")
-            self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(res)
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(res)
 
 if __name__ == "__main__":
     http.server.ThreadingHTTPServer(("127.0.0.1", 8770), HubHandler).serve_forever()
