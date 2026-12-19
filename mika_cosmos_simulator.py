@@ -67,8 +67,8 @@ def simulate_planet_nine_hypothesis():
     search_sky = "Grenzregion Stier (Taurus) / Orion / Walfisch (Cetus) — RA ~03h 30m, Dec ~+15°"
     alt, az, comp = calc_alt_az(3.5, 15.0)
     return (
-        "=== 🪐 MIKA GRAVITATIONSSPUR: PLANET X / PLANET NEUN (HYPOTHESE) ===\n"
-        f"  • Status           : Wissenschaftliche Gravitations-Hypothese (bisher nicht direkt abgebildet)\n"
+        "=== 🪐 MIKA GRAVITATIONSSPUR: PLANET „M.I.K.A.“ (ehem. Planet X / Planet Neun) ===\n"
+        f"  • Taufname (Labor) : M.I.K.A. (Modulare Intelligenz • Kosmischer Ausgleich)\n  • Status           : Wissenschaftliche Gravitations-Hypothese (bisher nicht direkt abgebildet)\n"
         f"  • Geschätzte Masse : {mass_earth}\n"
         f"  • Mittlere Distanz : ~{a_au:.0f} AE (ca. {light_hours} Lichtstunden von der Sonne)\n"
         f"  • Kepler-Umlaufzeit: ~{period_years:,.0f} Erdjahre pro Sonnenumrundung\n"
