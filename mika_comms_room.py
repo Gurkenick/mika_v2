@@ -97,19 +97,37 @@ function quick(txt){
 }
 let voiceFlow=false, ttsEnabled=true, recognition=null;
 
+function pickGentleFemaleVoice(){
+  const voices=window.speechSynthesis.getVoices()||[];
+  const deVoices=voices.filter(v=>v.lang && v.lang.toLowerCase().startsWith('de'));
+  const femaleHints=['anna','katja','hedda','petra','marlene','vicki','female','woman','google deutsch'];
+  for(const hint of femaleHints){
+    const hit=deVoices.find(v=>v.name.toLowerCase().includes(hint));
+    if(hit) return hit;
+  }
+  return deVoices[0] || voices[0] || null;
+}
+
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged=()=>{ pickGentleFemaleVoice(); };
+}
+
 function speakNatural(rawText){
   if(!ttsEnabled || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
-  // Code-Blöcke und technische Siegel für natürliche Sprache glätten
   let spoken=rawText
-    .replace(/```[\s\(\S\)]*?```/g, ' Ich habe den geprüften Code-Block für dich im Fenster bereitgestellt. ')
+    .replace(/```[\s\(\S\)]*?```/g, ' Ich habe den geprüften Code-Block ruhig für dich vorbereitet. ')
     .replace(/\[.*?\]/g, '')
     .replace(/[#|=_*`]/g, ' ')
     .replace(/\s+/g, ' ').trim();
   if(!spoken) return;
   const u=new SpeechSynthesisUtterance(spoken);
+  const v=pickGentleFemaleVoice();
+  if(v) u.voice=v;
   u.lang='de-DE';
-  u.rate=1.03;
+  u.rate=0.92;   // Ruhiges, gelassenes Sprechtempo
+  u.pitch=1.04;  // Sanfte, warme weibliche Tonlage
+  u.volume=0.92; // Unaufdringliche Lautstärke
   u.onend=()=>{ if(voiceFlow && recognition){ try{recognition.start();}catch(e){} } };
   window.speechSynthesis.speak(u);
 }
