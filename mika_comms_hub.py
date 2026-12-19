@@ -1,3 +1,4 @@
+from mika_dialect_bridge import detect_and_bridge_dialect
 from mika_sign_language import translate_to_sign_language
 from mika_solar_system import analyze_full_solar_system
 from mika_cosmos_simulator import simulate_planet_nine_hypothesis
