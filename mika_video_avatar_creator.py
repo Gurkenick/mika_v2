@@ -7,25 +7,19 @@ PRIV_DIR = os.path.join(REPO_DIR, "private_mask")
 OUT_AVATAR = os.path.join(PRIV_DIR, "mika_user_avatar.png")
 
 VIDEO_EXTS = (".mp4", ".mkv", ".mov", ".webm", ".avi", ".m4v")
-IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".webp")
-
 SEARCH_DIRS = [
     os.path.expanduser("~/Bilder/V"),
     os.path.expanduser("~/Pictures/V"),
     "/bilder/V",
 ]
 
-def find_media_in_v():
-    videos, ref_images = [], []
+def find_video_in_v():
     for d in SEARCH_DIRS:
         if os.path.isdir(d):
             for f in sorted(glob.glob(os.path.join(d, "*")), key=os.path.getmtime, reverse=True):
-                low = f.lower()
-                if low.endswith(VIDEO_EXTS):
-                    videos.append(f)
-                elif low.endswith(IMAGE_EXTS):
-                    ref_images.append(f)
-    return videos, ref_images
+                if f.lower().endswith(VIDEO_EXTS):
+                    return f
+    return None
 
 def extract_best_flashfree_frame(video_path):
     if not shutil.which("ffmpeg"):
@@ -61,61 +55,57 @@ def extract_best_flashfree_frame(video_path):
     shutil.rmtree(tmp_dir, ignore_errors=True)
     return best_frame
 
-def wall_to_pure_black(im_rgba):
-    # Wandelt helle, ungesättigte weiße/graue Zimmerwand-Pixel in reines Tiefschwarz (0,0,0) um,
-    # bewahrt aber Person, Gurkenick-Shirt (Farbsättigung) und Planetarium-Sterne.
+def isolate_subject_on_pure_black(im_rgba):
     w, h = im_rgba.size
-    rgb = im_rgba.convert("RGB")
-    hsv = rgb.convert("HSV")
-    px_rgb = rgb.load()
+    hsv = im_rgba.convert("RGB").convert("HSV")
     px_hsv = hsv.load()
 
-    # Schutz-Oval in der Bildmitte für Gesicht & Oberkörper (Gurkenick-Shirt)
-    cx, cy = w * 0.50, h * 0.56
-    rx, ry = w * 0.27, h * 0.36
-
-    mask = Image.new("L", (w, h), 255)
+    # 1. Weiches Fokus-Oval für Kopf & Gurkenick-Shirt; alles außen verschmilzt ins reine Schwarz
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).ellipse(
+        [int(w * 0.22), int(h * 0.16), int(w * 0.78), int(h * 0.92)],
+        fill=255
+    )
+    # Randbereiche mit heller Wand oder schwachen Hintergrund-Sternen zusätzlich abdunkeln
     m_px = mask.load()
+    cx, cy = w * 0.50, h * 0.55
+    rx, ry = w * 0.24, h * 0.34
 
     for y in range(h):
         dy = (y - cy) / ry
         for x in range(w):
-            dx = (x - cx) / rx
-            in_person_core = (dx * dx + dy * dy) <= 1.0
-            if in_person_core:
+            if m_px[x, y] == 0:
                 continue
-            _, sat, val = px_hsv[x, y]
-            # Weiße/helle Wand = hohe Helligkeit (val > 105) + geringe Farbsättigung (sat < 42)
-            if val > 105 and sat < 42:
-                m_px[x, y] = 0
-            elif val > 85 and sat < 28:
-                m_px[x, y] = 40
+            dx = (x - cx) / rx
+            dist2 = dx * dx + dy * dy
+            if dist2 > 0.85:
+                _, sat, val = px_hsv[x, y]
+                # Helle Wand (sat < 45) oder dunkle Sterne (val < 95) am Rand komplett ins Schwarz ziehen
+                if sat < 45 or val < 95:
+                    m_px[x, y] = 0
 
-    soft_mask = mask.filter(ImageFilter.GaussianBlur(max(2, w // 140)))
+    soft_mask = mask.filter(ImageFilter.GaussianBlur(max(10, w // 32)))
     black_bg = Image.new("RGBA", (w, h), (0, 0, 0, 255))
     return Image.composite(im_rgba, black_bg, soft_mask)
 
 def create_user_avatar_from_video(size=340):
     os.makedirs(PRIV_DIR, exist_ok=True)
-    videos, ref_images = find_media_in_v()
-    if not videos:
+    vid_path = find_video_in_v()
+    if not vid_path:
         print("[INFO] Kein Video unter ~/Bilder/V gefunden.")
         return None
 
-    frame = extract_best_flashfree_frame(videos[0])
+    frame = extract_best_flashfree_frame(vid_path)
     if frame is None:
         return None
 
     ss = size * 3
-    av = ImageOps.fit(frame, (ss, ss), Image.Resampling.LANCZOS, centering=(0.5, 0.46))
+    av = ImageOps.fit(frame, (ss, ss), Image.Resampling.LANCZOS, centering=(0.5, 0.48))
+    av = isolate_subject_on_pure_black(av)
 
-    # Weiße Wand komplett auf tiefes Schwarz (0,0,0) setzen
-    av = wall_to_pure_black(av)
-
-    # Kontrast, Milchstraßen-Sterne & Gurkenick-Farben ruhig hervorheben
-    av = ImageEnhance.Contrast(av).enhance(1.22)
-    av = ImageEnhance.Color(av).enhance(1.24)
-    av = ImageEnhance.Sharpness(av).enhance(1.20)
+    av = ImageEnhance.Contrast(av).enhance(1.18)
+    av = ImageEnhance.Color(av).enhance(1.20)
+    av = ImageEnhance.Sharpness(av).enhance(1.18)
 
     canvas = Image.new("RGBA", (ss, ss), (0, 0, 0, 255))
     clip = Image.new("L", (ss, ss), 0)
@@ -124,11 +114,11 @@ def create_user_avatar_from_video(size=340):
 
     d = ImageDraw.Draw(canvas)
     d.ellipse([ss*0.03, ss*0.03, ss*0.97, ss*0.97], outline=(235, 180, 40, 255), width=int(ss*0.024))
-    d.ellipse([ss*0.065, ss*0.065, ss*0.935, ss*0.935], outline=(56, 189, 248, 210), width=int(ss*0.011))
+    d.ellipse([ss*0.065, ss*0.065, ss*0.935, ss*0.935], outline=(56, 189, 248, 200), width=int(ss*0.011))
 
     final_av = canvas.resize((size, size), Image.Resampling.LANCZOS)
     final_av.save(OUT_AVATAR, "PNG")
-    print(f"[BLACK WALL OK] Weiße Wand vollständig auf #000000 gesetzt -> {OUT_AVATAR}")
+    print(f"[PURE BLACK MERGE OK] Hintergrund inklusive Sterne komplett mit #000000 verschmolzen -> {OUT_AVATAR}")
     return OUT_AVATAR
 
 def show_avatar_window():
@@ -136,7 +126,7 @@ def show_avatar_window():
     if not path or not os.path.exists(path):
         return
     root = tk.Tk()
-    root.title("Gurkenick Avatar • Tiefschwarzer Weltraum")
+    root.title("Gurkenick Avatar • Tiefschwarz (#000000)")
     root.configure(bg="#000000")
     root.attributes("-topmost", True)
     photo = ImageTk.PhotoImage(Image.open(path))
