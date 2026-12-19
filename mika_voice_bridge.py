@@ -1,3 +1,4 @@
+from mika_dialog_clarifier import check_for_precise_clarification
 from mika_safety_shield import evaluate_safety_laws, set_age_tier, get_age_tier
 from mika_universal_slang import evolve_and_compress, print_mucl_lesson_book
 from mika_polyglot_brain import think_in_any_code
@@ -185,7 +186,11 @@ def route_voice_or_text(raw_input, confirm_pin=""):
         print("  [MIKA] Alles klar und im grünen Bereich (λ = 1.00)! Schreib mir einfach, welchen Code ich dir entwerfen und prüfen soll.")
     else:
         # Schriftliche Code-Erstellung: ohne PIN als geprüfter Code-Block im Chat, mit PIN direkt gespeichert & gepusht!
-        generate_mika_code_response(cmd, auto_apply=(confirm_pin == VOICE_PIN))
+        needs_q, clarified_or_q = check_for_precise_clarification(cmd)
+        if needs_q:
+            print(f"  [MIKA RÜCKFRAGE]\n{clarified_or_q}")
+        else:
+            generate_mika_code_response(clarified_or_q, auto_apply=(confirm_pin == VOICE_PIN))
 
 if __name__ == "__main__":
     route_voice_or_text("MIKA schreibe Code für einen Eco-Timer")

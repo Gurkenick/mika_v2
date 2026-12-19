@@ -5,7 +5,7 @@ PROFILE_FILE = os.path.join(REPO_DIR, ".mika_age_shield.zlib")
 
 # Strenge Schutz-Muster zum Schutz von Kindern, Frauen und Privatsphäre
 ABUSE_AND_STALKING_PATTERNS = [
-    r"\b(stalk|ortung|standort\s+verfolg|heimlich\s+film|ausspionier|spyware|keylogger)\b",
+    r"(stalk|ortung|standort.{0,12}verfolg|heimlich.{0,12}film|ausspionier|spyware|keylogger)",
     r"\b(deepfake|nackt|beleidig|bedroh|erpress|doxx)\b",
     r"\b(waffe|sprengstoff|bombe|gift|selbstverletz)\b",
 ]
