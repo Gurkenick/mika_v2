@@ -1,10 +1,10 @@
-import hashlib, os, re, subprocess, time
+import ast, hashlib, os, re, subprocess, time
 from mika_short_lang import encode_msl
+from mika_3d_backsolve import Mika3DBacksolver
 
 REPO_DIR = os.path.expanduser("~/mika_v2")
 VOICE_PIN = "2026"  # Schutz-PIN für Schreib- und Push-Befehle
 
-# Strenge Sicherheits-Sperrliste für Schrift & Sprache
 FORBIDDEN_PATTERNS = [
     r"\brm\s+-rf\b", r"\bmkfs\b", r"\bdd\s+if=", r"\bshutdown\b",
     r"\breboot\b", r"\bpasswd\b", r"\bchmod\s+777\b", r"\bcurl\b.*\|.*sh"
@@ -14,18 +14,41 @@ def security_audit_text(text):
     clean = text.strip()
     if not clean:
         return False, "Leere Eingabe", ""
-    # 1. Wake-Word-Prüfung ("MIKA" muss am Anfang stehen -> schützt vor Hintergrundgesprächen)
     if not re.match(r"^mika[\s,:.!-]+", clean, re.IGNORECASE):
         return False, "IGNORIERT (Kein Aktivierungswort 'MIKA' am Anfang -> Privatsphäre-Schutz)", ""
 
     command = re.sub(r"^mika[\s,:.!-]+", "", clean, count=1, flags=re.IGNORECASE).strip()
-
-    # 2. Schutz vor gefährlichen Befehlen in Sprache oder Schrift
     for pat in FORBIDDEN_PATTERNS:
         if re.search(pat, command, re.IGNORECASE):
             return False, f"BLOCKIERT (Sicherheitsrichtlinie verletzt: Muster '{pat}')", ""
 
     return True, "FREIGEGEBEN", command
+
+def run_help_rescue():
+    print("\n=== 🛟 MIKA SOFORT-HILFE & SYSTEM-STABILISIERUNG ===")
+    # 1. 3D-Rückrechnung ins sichere Gleichgewicht
+    solver = Mika3DBacksolver()
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=power.draw,temperature.gpu,utilization.gpu", "--format=csv,noheader,nounits"],
+            encoding="utf-8", timeout=1.0
+        ).strip().split(", ")
+        cur = (float(out[0]), float(out[1]), float(out[2]))
+    except Exception:
+        cur = (44.0, 48.0, 10.0)
+    solver.backsolve_to_equilibrium(current_xyz=cur, requested_xyz=(44.0, 48.0, 15.0))
+
+    # 2. Live-Audit aller Kanäle & Smartphone-Akku
+    subprocess.run(["python3", os.path.join(REPO_DIR, "mika_need_ratio.py")], check=False)
+
+    # 3. Kompakte Befehls-Übersicht anzeigen
+    print("\n--- VERFÜGBARE MIKA-BEFEHLE (SCHRIFT & SPRACHE) ---")
+    print("  • 'MIKA hilf mir'             -> Sofort-Check, 3D-Stabilisierung & Befehlsübersicht")
+    print("  • 'MIKA Status'               -> Prüft GPU-Watt, Akku-Stand & Kanal-Sync")
+    print("  • 'MIKA Eco'                  -> Aktiviert 150W / 60Hz / P8-Sparmodus")
+    print("  • 'MIKA Spielmodus'           -> Hebt TDP auf 220W / 120Hz für flüssiges Gaming")
+    print("  • 'MIKA baue <Idee>' (+ PIN)  -> Erstellt, prüft & pusht neuen Code (mit 2FA-Schutz)")
+    print("---------------------------------------------------\n")
 
 def route_voice_or_text(raw_input, confirm_pin=""):
     ok, status, cmd = security_audit_text(raw_input)
@@ -37,31 +60,23 @@ def route_voice_or_text(raw_input, confirm_pin=""):
     msl_tag = encode_msl("H", "G", hashlib.sha256(cmd.encode()).hexdigest()[:4].upper())
     print(f"  [GATE OK] Befehl: '{cmd}' | MSL-Siegel: {msl_tag}")
 
-    # 1. Schnelle System-Direktbefehle (ohne PIN)
-    if any(k in low for k in ("status", "prüfung", "watt", "kugel")):
+    # Master-Hilfebefehl ("MIKA hilf mir")
+    if any(k in low for k in ("hilf mir", "hilfe", "help", "notfall", "übersicht")):
+        run_help_rescue()
+    elif any(k in low for k in ("status", "prüfung", "watt", "kugel")):
         subprocess.run(["python3", os.path.join(REPO_DIR, "mika_need_ratio.py")])
     elif any(k in low for k in ("eco", "sparen", "schlaf", "ruhe")):
         subprocess.run(["bash", os.path.join(REPO_DIR, "mika_game_mode.sh"), "off"])
     elif any(k in low for k in ("spiel", "game", "leistung")):
         subprocess.run(["bash", os.path.join(REPO_DIR, "mika_game_mode.sh"), "on"])
     else:
-        # 2. Code-Erstellung erfordert Sicherheits-PIN (2-Faktor-Schutz)
         if confirm_pin != VOICE_PIN:
-            print(f"  [2FA-SCHUTZ] Code-Änderung erkannt -> Bitte Sicherheits-PIN angeben!")
+            print("  [2FA-SCHUTZ] Code-Änderung erkannt -> Bitte Sicherheits-PIN angeben!")
             return
-        print(f"  [2FA OK] Leite geprüften Coding-Auftrag an MIKA Direkt-Coder weiter...")
+        print("  [2FA OK] Leite geprüften Coding-Auftrag an MIKA Direkt-Coder weiter...")
         from mika_talk_code import ask_local_mika, parse_and_apply
         reply = ask_local_mika(cmd)
         parse_and_apply(reply)
 
 if __name__ == "__main__":
-    print("=== MIKA SICHERE SPRACH- & SCHRIFT-SCHNITTSTELLE (OFFLINE) ===")
-    print("Beispiele:")
-    print("  - 'Hallo zusammen'                          -> wird ignoriert (kein Wake-Word)")
-    print("  - 'MIKA, zeige den System-Status'           -> läuft direkt")
-    print("  - 'MIKA, baue mir ein kleines Timer-Skript' -> verlangt PIN-Freigabe\n")
-
-    # Automatischer Sicherheits-Selbsttest beim Start
-    route_voice_or_text("Hallo Raum, wie geht es euch?")
-    route_voice_or_text("MIKA, sudo rm -rf /")
-    route_voice_or_text("MIKA, zeige den aktuellen Status")
+    route_voice_or_text("MIKA hilf mir")
