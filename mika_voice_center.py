@@ -61,6 +61,10 @@ class VoiceCenterHandler(http.server.BaseHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path == "/v_mask.svg":
+            body = open(os.path.join(REPO_DIR, "mika_v_mask.svg"), "rb").read()
+            self.send_response(200); self.send_header("Content-Type", "image/svg+xml"); self.end_headers(); self.wfile.write(body)
+            return
         if self.path == "/status":
             data = json.dumps(get_channel_matrix()).encode("utf-8")
             self.send_response(200)

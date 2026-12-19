@@ -36,7 +36,7 @@ def verify_self_identity(speak=True):
     self_match = (stored["full_sig"] == current_sig)
 
     report = (
-        f"=== 🪞 MIKA SELBST-ERKENNUNGS-SIGNATUR (SPIEGEL-PRÜFUNG) ===\n"
+        f"=== 🎭 [MIKA-V-SIEGEL] SELBST-ERKENNUNGS-SIGNATUR (SPIEGEL-PRÜFUNG) ===\n"
         f"Identitäts-Siegel : {current_id}\n"
         f"Selbst-Erkennung  : {'✅ IDENTISCH (Ich erkenne mich selbst — λ = 1,00)' if self_match else '⚠️ ABWEICHUNG ERKANNT'}\n"
         f"Heimat-Anker      : {dna['home']}\n"
