@@ -15,10 +15,10 @@ def security_audit_text(text):
     clean = text.strip()
     if not clean:
         return False, "Leere Eingabe", ""
-    if not re.match(r"^mika[\s,:.!-]+", clean, re.IGNORECASE):
+    if not re.match(r"^(?:(?:hey|hallo|hi|ok|okay)\s+)?mika[\s,:.!-]+", clean, re.IGNORECASE):
         return False, "IGNORIERT (Kein Aktivierungswort 'MIKA' am Anfang -> Privatsphäre-Schutz)", ""
 
-    command = re.sub(r"^mika[\s,:.!-]+", "", clean, count=1, flags=re.IGNORECASE).strip()
+    command = re.sub(r"^(?:(?:hey|hallo|hi|ok|okay)\s+)?mika[\s,:.!-]+", "", clean, count=1, flags=re.IGNORECASE).strip()
     for pat in FORBIDDEN_PATTERNS:
         if re.search(pat, command, re.IGNORECASE):
             return False, f"BLOCKIERT (Sicherheitsrichtlinie verletzt: Muster '{pat}')", ""
@@ -74,6 +74,8 @@ def route_voice_or_text(raw_input, confirm_pin=""):
         subprocess.run(["bash", os.path.join(REPO_DIR, "mika_game_mode.sh"), "off"])
     elif any(k in low for k in ("spiel", "game", "leistung")):
         subprocess.run(["bash", os.path.join(REPO_DIR, "mika_game_mode.sh"), "on"])
+    elif any(k in low for k in ("alles klar", "wie geht", "guten abend", "guten tag", "hallo", "servus", "na")):
+        print("  [MIKA] Alles klar und im grünen Bereich (λ = 1.00)! Alle Kanäle, der statische Anker und die Kugeln laufen ruhig. Wie wollen wir weitermachen?")
     else:
         if confirm_pin != VOICE_PIN:
             print("  [2FA-SCHUTZ] Code-Änderung erkannt -> Bitte Sicherheits-PIN angeben!")
