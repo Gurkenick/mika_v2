@@ -56,6 +56,7 @@ HTML_ROOM = """<!DOCTYPE html>
   <button class="chip" onclick="quick('MIKA Status')">📊 Status &amp; Audit</button>
   <button class="chip" onclick="quick('MIKA Eco')">🌿 Eco-Modus</button>
   <button class="chip" onclick="quick('MIKA Spielmodus')">🎮 Spielmodus</button>
+  <button class="chip" onclick="quick('MIKA Wörterbuch')">📖 MUCL-Sprache lernen</button>
   <button id="micBtn" class="chip" style="border-color:#38bdf8;color:#fff" onclick="toggleVoiceFlow()">🎙️ Sprach-Dialog: AUS</button>
   <button id="ttsBtn" class="chip" onclick="toggleTTS()">🔊 Stimme: AN</button>
 </div>

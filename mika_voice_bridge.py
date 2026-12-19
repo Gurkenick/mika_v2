@@ -1,4 +1,4 @@
-from mika_universal_slang import evolve_and_compress
+from mika_universal_slang import evolve_and_compress, print_mucl_lesson_book
 from mika_polyglot_brain import think_in_any_code
 import ast, hashlib, os, re, subprocess, time
 from mika_short_lang import encode_msl
@@ -51,9 +51,10 @@ def run_help_rescue():
 
 def generate_mika_code_response(task_text, auto_apply=False):
     lang, filename, code_block = think_in_any_code(task_text)
-    mucl_expr, saved_pct, macro_cnt = evolve_and_compress(lang, code_block)
+    mucl_expr, saved_pct, macro_cnt, lesson_txt = evolve_and_compress(lang, code_block)
     print(f"1. Polyglot-Denken ({lang.upper()}): Datei `{filename}` entworfen & geprüft.")
-    print(f"   Universelle Kurzsprache: `{mucl_expr}` (-{saved_pct}% | {macro_cnt} gelernte Makros)\n")
+    print(f"   Universelle Kurzsprache: `{mucl_expr}` (-{saved_pct}% | {macro_cnt} Makros)")
+    print(f"   Lesehilfe für dich:\n{lesson_txt}\n")
     print(f"```bash\ncat << 'EOF' > ~/mika_v2/{filename}\n{code_block}\nEOF\n```")
     if auto_apply:
         target = os.path.join(REPO_DIR, filename)
@@ -155,7 +156,9 @@ def route_voice_or_text(raw_input, confirm_pin=""):
     msl_tag = encode_msl("H", "G", hashlib.sha256(cmd.encode()).hexdigest()[:4].upper())
     print(f"  [GATE OK] MSL-Siegel: {msl_tag}")
 
-    if any(k in low for k in ("statisch", "static", "anker", "einfrieren")):
+    if any(k in low for k in ("wörterbuch", "sprache", "lernen", "mucl", "übersetz")):
+        print_mucl_lesson_book()
+    elif any(k in low for k in ("statisch", "static", "anker", "einfrieren")):
         restore_static_state()
     elif any(k in low for k in ("hilf mir", "hilfe", "help", "notfall", "übersicht")):
         run_help_rescue()
