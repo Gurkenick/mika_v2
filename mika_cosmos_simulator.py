@@ -57,6 +57,25 @@ def compute_3d_galactic_coords(ra_h, dec_d, dist_ly):
     z = round(dist_ly * math.sin(dec), 1)
     return (x, y, z)
 
+
+def simulate_planet_nine_hypothesis():
+    # Berechnet die hypothetischen Bahn- & Gravitationsdaten von Planet Neun (Planet X)
+    a_au = 480.0  # Mittlere Sonnenentfernung in Astronomischen Einheiten (AE)
+    period_years = round(a_au ** 1.5, 1)  # 3. Keplersches Gesetz: T^2 = a^3
+    light_hours = round((a_au * 499.0) / 3600.0, 1)  # 1 AE = ~499 Lichtsekunden
+    mass_earth = "5 bis 10 Erdmassen (Super-Erde / Mini-Neptun)"
+    search_sky = "Grenzregion Stier (Taurus) / Orion / Walfisch (Cetus) — RA ~03h 30m, Dec ~+15°"
+    alt, az, comp = calc_alt_az(3.5, 15.0)
+    return (
+        "=== 🪐 MIKA GRAVITATIONSSPUR: PLANET X / PLANET NEUN (HYPOTHESE) ===\n"
+        f"  • Status           : Wissenschaftliche Gravitations-Hypothese (bisher nicht direkt abgebildet)\n"
+        f"  • Geschätzte Masse : {mass_earth}\n"
+        f"  • Mittlere Distanz : ~{a_au:.0f} AE (ca. {light_hours} Lichtstunden von der Sonne)\n"
+        f"  • Kepler-Umlaufzeit: ~{period_years:,.0f} Erdjahre pro Sonnenumrundung\n"
+        f"  • Such-Himmelsfeld : {search_sky} (Aktuell über Mitteleuropa: {alt}° Höhe, {comp})\n"
+        "  • MIKAs Einordnung : Kein Grund zur Panik (Regel 1) — kein Kollisionskurs, sondern ruhige Außenbahn."
+    )
+
 def simulate_and_research_cosmos(speak=True):
     db = load_cosmos_db()
     now_str = datetime.datetime.now().strftime("%d.%m.%Y %H:%M Uhr")
@@ -117,6 +136,7 @@ def simulate_and_research_cosmos(speak=True):
     lines.append("--- 🌀 4 KOSMISCHE PARADOXA (MASSE, LICHT & BEOBACHTER) ---")
     for title, desc in COSMIC_PARADOXES:
         lines.append(f"  • {title}: {desc}")
+    lines.append(simulate_planet_nine_hypothesis())
     save_cosmos_db(db)
     report = "\n".join(lines)
     print(report)

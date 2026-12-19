@@ -1,3 +1,4 @@
+from mika_cosmos_simulator import simulate_planet_nine_hypothesis
 from mika_cosmos_simulator import simulate_and_research_cosmos
 from mika_observatory_live import enrich_with_live_observatories
 import io, contextlib
