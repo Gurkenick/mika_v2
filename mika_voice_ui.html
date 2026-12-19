@@ -112,5 +112,28 @@ function toggleMic(){
     try{rec.start();}catch(e){}
   }else if(rec){try{rec.stop();}catch(e){}}
 }
-loadStatus();setInterval(loadStatus,5000);
+let lastHwMic=null;
+async function pollTeufelButton(){
+  try{
+    const r=await fetch('/status');const d=await r.json();
+    const btn=document.getElementById('micBtn');
+    if(typeof d.hw_mic_on==='boolean'){
+      if(lastHwMic!==null && d.hw_mic_on!==lastHwMic){
+        // Teufel-Hardware-Knopf wurde gedrückt!
+        if(d.hw_mic_on && !micOn) toggleMic();
+        if(!d.hw_mic_on && micOn) toggleMic();
+      }
+      lastHwMic=d.hw_mic_on;
+      if(!d.hw_mic_on){
+        btn.textContent='🔇 Teufel-Mic: STUMM (Hardware)';
+        btn.style.borderColor='#ef4444';
+      }else if(!micOn){
+        btn.textContent='🎧 Teufel-Mic: BEREIT (Knopf AN)';
+        btn.style.borderColor='#4ade80';
+      }
+    }
+  }catch(e){}
+}
+setInterval(pollTeufelButton, 450);
+loadStatus();setInterval(loadStatus,4000);
 </script></body></html>

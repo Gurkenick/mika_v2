@@ -1,4 +1,4 @@
-from mika_mic_link import shape_artistic_expression, check_mic_hardware, ARTISTIC_STYLES
+from mika_mic_link import shape_artistic_expression, check_mic_hardware, get_hardware_mic_state, ARTISTIC_STYLES
 import http.server
 import json
 import os
@@ -50,6 +50,8 @@ def get_channel_matrix():
         "2x-ESC Schnellruf (X11)": subprocess.run(["pgrep", "-f", "mika_esc_double.py"], capture_output=True).returncode == 0,
         "Handy-Brücke (ADB)": b"device\n" in subprocess.run(["adb", "devices"], capture_output=True).stdout,
         "Mikrofon-Hardware": check_mic_hardware()[0],
+        "hw_mic_on": get_hardware_mic_state()[0],
+        "hw_mic_label": get_hardware_mic_state()[1],
         "profile": CURRENT_PROFILE["name"],
         "profile_label": PROFILES[CURRENT_PROFILE["name"]]["label"]
     }
