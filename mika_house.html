@@ -19,6 +19,7 @@
   <button id="r_mem" onclick="openRoom('mem','/memory')">🛋️ Gedächtnis-Zimmer</button>
   <button id="r_voice" onclick="openRoom('voice','http://127.0.0.1:8771')">🎙️ Sprach-Studio</button>
   <button id="r_orb" onclick="openRoom('orb','http://127.0.0.1:8768')">💠 Energie-Turm (Kugel)</button>
+  <button id="r_mob" onclick="openRoom('mob','http://127.0.0.1:8773')">📱 Handy-Dimension (D5)</button>
   <button id="r_ledger" onclick="openRoom('ledger','http://127.0.0.1:8766')">🛡️ Tresor &amp; Ledger</button>
   <button id="shieldBtn" style="margin-left:auto;border-color:#fbbf24;color:#fbbf24" onclick="toggleShield()">🔒 Schutz-Schild: AKTIV</button>
 </nav>
@@ -28,7 +29,7 @@
 <script>
 function openRoom(id, url){
   document.getElementById('frame').src=url;
-  ['term','mem','voice','orb','ledger'].forEach(k=>{
+  ['term','mem','voice','orb','mob','ledger'].forEach(k=>{
     document.getElementById('r_'+k).classList.toggle('active', k===id);
   });
 }
