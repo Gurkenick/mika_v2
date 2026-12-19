@@ -1,3 +1,4 @@
+from mika_universal_slang import evolve_and_compress
 from mika_polyglot_brain import think_in_any_code
 import ast, hashlib, os, re, subprocess, time
 from mika_short_lang import encode_msl
@@ -50,7 +51,9 @@ def run_help_rescue():
 
 def generate_mika_code_response(task_text, auto_apply=False):
     lang, filename, code_block = think_in_any_code(task_text)
-    print(f"1. Polyglot-Denken ({lang.upper()}): Datei `{filename}` entworfen & geprüft.\n")
+    mucl_expr, saved_pct, macro_cnt = evolve_and_compress(lang, code_block)
+    print(f"1. Polyglot-Denken ({lang.upper()}): Datei `{filename}` entworfen & geprüft.")
+    print(f"   Universelle Kurzsprache: `{mucl_expr}` (-{saved_pct}% | {macro_cnt} gelernte Makros)\n")
     print(f"```bash\ncat << 'EOF' > ~/mika_v2/{filename}\n{code_block}\nEOF\n```")
     if auto_apply:
         target = os.path.join(REPO_DIR, filename)
