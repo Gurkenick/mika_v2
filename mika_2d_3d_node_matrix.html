@@ -21,6 +21,7 @@
   <h1>🌌 MIKA 2D ↔ 3D-Knoten-Matrix (Projektion, Coriolis &amp; Gravitations-Masse)</h1>
   <div class="controls">
     <label>3D-Kippwinkel (Inklination): <input id="tilt" type="range" min="0" max="85" value="58"> <span id="tiltVal">58°</span></label>
+    <label>Auflösung / Zoom: <input id="zoom" type="range" min="0.6" max="2.4" step="0.1" value="1.0"> <span id="zoomVal">1.0x</span></label>
     <label>Masse-Trichter: <input id="massDepth" type="range" min="0" max="120" value="65"> <span id="massVal">65</span></label>
     <button onclick="flipSpin()">🔄 Spin / Halbkugel spiegeln (<span id="spinLbl">Nord / Links</span>)</button>
     <button onclick="location.href='http://127.0.0.1:8772'">🏠 MIKA-Haus</button>
@@ -70,7 +71,7 @@ function proj3D(x, y, z, tiltRad){
   // 3D-Rotation um X-Achse (Inklination) -> 2D-Bildschirmprojektion
   const y3 = y * Math.cos(tiltRad) - z * Math.sin(tiltRad);
   const z3 = y * Math.sin(tiltRad) + z * Math.cos(tiltRad);
-  const scale = 680 / (680 + z3);
+  const zm = parseFloat(document.getElementById('zoom').value); document.getElementById('zoomVal').textContent = zm.toFixed(1)+'x'; const scale = (680 / (680 + z3)) * zm;
   return { sx: W/2 + x * scale, sy: H/2 + y3 * scale, sc: scale };
 }
 
