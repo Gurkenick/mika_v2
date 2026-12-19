@@ -1,3 +1,4 @@
+from mika_mask_perspective_fusion import compose_perspective_seal
 import os
 import tkinter as tk
 from PIL import Image, ImageDraw, ImageFilter, ImageTk
@@ -67,7 +68,7 @@ def render_static_emotionless_face(size=240):
     return PNG_FACE
 
 def show_static_face_window():
-    path = render_static_emotionless_face(240)
+    path = compose_perspective_seal(260) or render_static_emotionless_face(240)
     root = tk.Tk()
     root.title("MIKA")
     root.configure(bg="#020408")
