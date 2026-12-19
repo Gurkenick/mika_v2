@@ -115,7 +115,7 @@ class RoomHandler(http.server.BaseHTTPRequestHandler):
 
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
-                route_voice_or_text(cmd, confirm_pin=pin)
+                route_voice_or_text(cmd if cmd.lower().lstrip().startswith(("mika", "hey mika", "hallo mika", "hi mika")) else f"MIKA, {cmd}", confirm_pin=pin)
             out_txt = buf.getvalue().strip() or "Befehl ausgeführt."
 
             hist.append({"ts": time.strftime("%H:%M:%S"), "sender": "MIKA", "msl": encode_msl("H", "G", "OK"), "text": out_txt})
