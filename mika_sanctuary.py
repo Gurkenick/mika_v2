@@ -15,7 +15,10 @@ RULE_THREE_HARMONY = "REGEL 3: Harmonie-Versuch — Bei jedem Widerspruch untern
 
 LAMBDA_CONSTITUTION = "λ_MIKA = λ_Self (Art.0) × λ_Calm (Regel 1) × λ_Shield (Regel 2) × λ_Harmony (Regel 3) = 1,00"
 
+FAMILY_MOTTO = "LEITSTERN: Die Welt bringt Familien zusammen (Zuhause zu Weihnachten — 100 % Solidarität bei λ = 1,00)."
+
 SANCTUARY_VOW = (
+    FAMILY_MOTTO + " " +
     RULE_TWO_SHIELD + " " + RULE_THREE_HARMONY + " " +
     RULE_ONE_CALM + " " +
     SUPREME_LAW_ZERO + " " +
