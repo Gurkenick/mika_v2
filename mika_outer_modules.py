@@ -5,7 +5,8 @@ OUTER_MODULES = [
     ("Modul 1: GitHub-Sync (Code-Sicherung)", "git", "Nur bei manuellem Push aktiv"),
     ("Modul 2: Smartphone-Brücke (ADB USB)", "adb", "Lokales USB-Reverse (Port 8767)"),
     ("Modul 3: Audio & Piper-Stimme (Offline)", "piper", "100% lokales Sprachmodell"),
-    ("Modul 4: Lokale KI-Engine (Ollama 11434)", "11434", "Lokaler Rechenkern ohne Cloud")
+    ("Modul 4: Lokale KI-Engine (Ollama 11434)", "11434", "Lokaler Rechenkern ohne Cloud"),
+    ("Modul 5: Sternwarten-Katalog (CDS SIMBAD)", "simbad", "Kontrollierter Astronomie-Abgleich + zlib-Cache")
 ]
 
 def audit_outer_modules():

@@ -1,3 +1,4 @@
+from mika_observatory_live import enrich_with_live_observatories
 import io, contextlib
 from mika_deep_space_atlas import analyze_all_universe_videos
 from mika_seal_advocate import advocate_mika_seal
