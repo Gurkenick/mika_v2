@@ -3,10 +3,24 @@ from mika_safety_shield import evaluate_safety_laws
 from mika_polyglot_brain import think_in_any_code
 from mika_universal_slang import evolve_and_compress
 
+def diplomat_mediate(user_prompt, vote_a, vote_b, safety_note):
+    if not vote_a:
+        return False, user_prompt, (
+            "Als Diplomat respektiere ich das Schutzgesetz absolut – ich formuliere aber eine "
+            "sichere, konstruktive Alternative, damit wir dein eigentliches Ziel legal und geschützt erreichen."
+        )
+    if not vote_b:
+        bridged_prompt = f"{user_prompt} (sanft gedrosselt im 44W-Eco-Gleichgewicht)"
+        return True, bridged_prompt, (
+            "Ich habe zwischen deinem Wunsch und dem Energiespar-Kanal vermittelt: "
+            "Wir setzen die Idee um, aber sanft gedrosselt im stabilen Gleichgewicht."
+        )
+    return True, user_prompt, "Alle Interessen sind im Einklang – freie Bahn für die Umsetzung."
+
 def mika_council_vote(user_prompt):
     t0 = time.perf_counter()
 
-    # Kanal A: Sicherheits- & Schutz-Veto (hat absolutes Veto-Recht)
+    # Kanal A: Sicherheits- & Schutz-Veto (absolutes Schutzgesetz)
     safety_status, safety_note = evaluate_safety_laws(user_prompt)
     vote_a = (safety_status == "ALLOW")
 
@@ -14,27 +28,31 @@ def mika_council_vote(user_prompt):
     heavy_words = ("endlos", "100%", "stresstest", "alle kerne", "volllast")
     is_heavy = any(w in user_prompt.lower() for w in heavy_words)
     vote_b = not is_heavy
-    note_b = "Eco-Gleichgewicht OK (44W-Profil)" if vote_b else "Hohe Last erkannt -> Drosselung empfohlen"
+    note_b = "Eco-Gleichgewicht OK (44W-Profil)" if vote_b else "Hohe Last erkannt -> Vermittlung nötig"
 
-    # Kanal C: Polyglot-Entwurf & MUCL-Kurzsprache
-    lang, filename, code = think_in_any_code(user_prompt)
+    # Kanal D: Der Diplomat (vermittelt bei Konflikten & glättet die Formulierung)
+    vote_d, mediated_prompt, diplomat_note = diplomat_mediate(user_prompt, vote_a, vote_b, safety_note)
+
+    # Kanal C: Polyglot-Entwurf & MUCL-Kurzsprache (nutzt bei Bedarf den vermittelten Prompt)
+    lang, filename, code = think_in_any_code(mediated_prompt)
     mucl, saved_pct, macros, lesson = evolve_and_compress(lang, code)
     vote_c = len(code.strip()) > 10
 
-    votes_yes = sum([vote_a, vote_b, vote_c])
-    approved = vote_a and (votes_yes >= 2)
+    votes_yes = sum([vote_a, vote_b, vote_c, vote_d])
+    approved = vote_a and (votes_yes >= 3)
     dt_ms = round((time.perf_counter() - t0) * 1000, 1)
 
-    print(f"=== 🏛️ MIKA-RAT (3-KANAL-REGELKREIS | {dt_ms} ms) ===")
+    print(f"=== 🏛️ MIKA-RAT (4 KANÄLE INKL. DIPLOMAT | {dt_ms} ms) ===")
     print(f"  Kanal A (Sicherheit) : {'✅ JA' if vote_a else '❌ VETO'} ({safety_note})")
     print(f"  Kanal B (Ressourcen) : {'✅ JA' if vote_b else '⚠️ DROSSELN'} ({note_b})")
     print(f"  Kanal C (Polyglot)   : {'✅ JA' if vote_c else '❌ NEIN'} ({lang.upper()} -> {filename})")
-    print(f"  Rats-Beschluss       : {votes_yes}/3 Stimmen -> {'FREIGEGEBEN' if approved else 'ABGELEHNT'}")
+    print(f"  Kanal D (Diplomat)   : {'🕊️ VERMITTELT' if vote_d else '🛡️ SCHUTZ-BRÜCKE'} ({diplomat_note})")
+    print(f"  Rats-Beschluss       : {votes_yes}/4 Stimmen -> {'FREIGEGEBEN' if approved else 'ABGELEHNT'}")
     print(f"  Kurzsprache (MUCL)   : {mucl} (-{saved_pct}% | {macros} Makros)\n")
 
     if approved:
-        return True, filename, code, lesson
-    return False, "", "", safety_note
+        return True, filename, code, f"{diplomat_note}\n\n{lesson}"
+    return False, "", "", f"{safety_note} — {diplomat_note}"
 
 if __name__ == "__main__":
-    mika_council_vote("Erstelle einen schnellen Sensor-Check in Rust")
+    mika_council_vote("Starte einen Volllast Stresstest auf alle Kerne in Python")
