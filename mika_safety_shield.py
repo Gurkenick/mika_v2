@@ -1,3 +1,4 @@
+from mika_self_identity import verify_self_identity
 import hashlib, json, os, re, zlib
 
 REPO_DIR = os.path.expanduser("~/mika_v2")
@@ -71,7 +72,10 @@ def evaluate_safety_laws(command_text):
     if tier in ("KID", "TEEN") and any(k in low for k in ("spielmodus", "220w", "sudo", "system", "lösche", "git push")):
         return "BLOCK", f"[JUGENDSCHUTZ ({tier})] System- & Hardware-Eingriffe sind in dieser Altersstufe geschützt gesperrt."
 
-    return "ALLOW", f"Freigegeben unter Schutzstufe: {label}"
+    self_ok, mika_id, _ = verify_self_identity(speak=False)
+    if not self_ok:
+        return "BLOCK", "[ARTIKEL 0] Selbst-Signatur-Abweichung erkannt!"
+    return "ALLOW", f"Freigegeben ({mika_id}) unter Schutzstufe: {label}"
 
 if __name__ == "__main__":
     t, lbl, s = get_age_tier()

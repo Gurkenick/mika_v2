@@ -1,3 +1,4 @@
+from mika_self_identity import verify_self_identity
 from mika_sanctuary import explain_article_zero
 from mika_origin_chronicle import tell_diplomatic_origin
 import contextlib, http.server, io, json, os, re, subprocess
@@ -15,6 +16,12 @@ def mika_sovereign_response(user_q):
     low = user_q.lower().strip()
     clean_q = re.sub(r"^(?:(?:hey|hallo|heho|hi|servus|ok)\s+)?mika[\s,:.!-]*", "", user_q, count=1, flags=re.IGNORECASE).strip()
     low_clean = clean_q.lower()
+
+    # -2. Selbst-Erkennungs-Signatur prüfen ("Wer bist du" / "Signatur" / "Erkenne dich")
+    if any(k in low_clean for k in ("signatur", "erkenne dich", "wer bist du", "identität", "mika-id", "spiegel")):
+        _, _, rep = verify_self_identity(speak=False)
+        spoken = "Ich habe meine eigene Signatur geprüft und erkenne mich zweifelsfrei selbst. Alles in meinem Schutzraum ist im Einklang."
+        return rep, spoken, None
 
     # -1. Artikel 0 erklären (Selbst-Kohärenz)
     if any(k in low_clean for k in ("artikel 0", "artikel null", "gegen sich", "gegen dich", "oberstes gesetz")):
