@@ -1,3 +1,4 @@
+from mika_static_anchor import restore_static_state
 import ast, hashlib, os, re, subprocess, time
 from mika_short_lang import encode_msl
 from mika_3d_backsolve import Mika3DBacksolver
@@ -26,6 +27,8 @@ def security_audit_text(text):
 
 def run_help_rescue():
     print("\n=== 🛟 MIKA SOFORT-HILFE & SYSTEM-STABILISIERUNG ===")
+    # 0. Statischen Referenz-Anker einrasten
+    restore_static_state()
     # 1. 3D-Rückrechnung ins sichere Gleichgewicht
     solver = Mika3DBacksolver()
     try:
@@ -61,7 +64,9 @@ def route_voice_or_text(raw_input, confirm_pin=""):
     print(f"  [GATE OK] Befehl: '{cmd}' | MSL-Siegel: {msl_tag}")
 
     # Master-Hilfebefehl ("MIKA hilf mir")
-    if any(k in low for k in ("hilf mir", "hilfe", "help", "notfall", "übersicht")):
+    if any(k in low for k in ("statisch", "static", "anker", "einfrieren")):
+        restore_static_state()
+    elif any(k in low for k in ("hilf mir", "hilfe", "help", "notfall", "übersicht")):
         run_help_rescue()
     elif any(k in low for k in ("status", "prüfung", "watt", "kugel")):
         subprocess.run(["python3", os.path.join(REPO_DIR, "mika_need_ratio.py")])
