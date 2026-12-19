@@ -56,6 +56,8 @@ HTML_ROOM = """<!DOCTYPE html>
   <button class="chip" onclick="quick('MIKA Status')">📊 Status &amp; Audit</button>
   <button class="chip" onclick="quick('MIKA Eco')">🌿 Eco-Modus</button>
   <button class="chip" onclick="quick('MIKA Spielmodus')">🎮 Spielmodus</button>
+  <button id="micBtn" class="chip" style="border-color:#38bdf8;color:#fff" onclick="toggleVoiceFlow()">🎙️ Sprach-Dialog: AUS</button>
+  <button id="ttsBtn" class="chip" onclick="toggleTTS()">🔊 Stimme: AN</button>
 </div>
 <form onsubmit="sendMsg(event)">
   <input id="cmd" type="text" placeholder="Schreibe 'MIKA ...' (z. B. MIKA hilf mir oder MIKA baue ...)" autocomplete="off" required>
@@ -92,6 +94,85 @@ function quick(txt){
   document.getElementById('cmd').value=txt;
   sendMsg(new Event('submit'));
 }
+let voiceFlow=false, ttsEnabled=true, recognition=null;
+
+function speakNatural(rawText){
+  if(!ttsEnabled || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  // Code-Blöcke und technische Siegel für natürliche Sprache glätten
+  let spoken=rawText
+    .replace(/```[\s\(\S\)]*?```/g, ' Ich habe den geprüften Code-Block für dich im Fenster bereitgestellt. ')
+    .replace(/\[.*?\]/g, '')
+    .replace(/[#|=_*`]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  if(!spoken) return;
+  const u=new SpeechSynthesisUtterance(spoken);
+  u.lang='de-DE';
+  u.rate=1.03;
+  u.onend=()=>{ if(voiceFlow && recognition){ try{recognition.start();}catch(e){} } };
+  window.speechSynthesis.speak(u);
+}
+
+function toggleTTS(){
+  ttsEnabled=!ttsEnabled;
+  document.getElementById('ttsBtn').textContent=ttsEnabled?'🔊 Stimme: AN':'🔇 Stimme: AUS';
+  if(!ttsEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+function toggleVoiceFlow(){
+  const SR=window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){
+    alert('Spracherkennung wird in diesem Browser nicht unterstützt (bitte Chromium / Chrome / Edge nutzen).');
+    return;
+  }
+  voiceFlow=!voiceFlow;
+  const btn=document.getElementById('micBtn');
+  if(voiceFlow){
+    btn.textContent='🔴 Hört zu (Fließend)...';
+    btn.style.background='#991b1b';
+    if(!recognition){
+      recognition=new SR();
+      recognition.lang='de-DE';
+      recognition.interimResults=false;
+      recognition.continuous=false;
+      recognition.onresult=async (ev)=>{
+        const transcript=ev.results[0][0].transcript.trim();
+        if(transcript){
+          document.getElementById('cmd').value=transcript;
+          await sendMsg(new Event('submit'), true);
+        }
+      };
+      recognition.onend=()=>{
+        if(voiceFlow && (!('speechSynthesis' in window) || !window.speechSynthesis.speaking)){
+          try{recognition.start();}catch(e){}
+        }
+      };
+    }
+    try{recognition.start();}catch(e){}
+  }else{
+    btn.textContent='🎙️ Sprach-Dialog: AUS';
+    btn.style.background='#162033';
+    if(recognition) try{recognition.stop();}catch(e){}
+    if('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+}
+
+const origSendMsg=sendMsg;
+sendMsg=async function(e, fromVoice=false){
+  e.preventDefault();
+  const cmd=document.getElementById('cmd').value.trim();
+  const pin=document.getElementById('pin').value.trim();
+  if(!cmd)return;
+  document.getElementById('cmd').value='';
+  const r=await fetch('/api/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd,pin})});
+  const hist=await r.json();
+  render(hist);
+  if(hist.length>0){
+    const last=hist[hist.length-1];
+    if(last.sender==='MIKA') speakNatural(last.text);
+  }
+};
+
 refresh();
 </script></body></html>"""
 
