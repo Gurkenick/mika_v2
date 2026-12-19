@@ -15,6 +15,13 @@ MASS_CATALOG = {
 }
 
 
+
+def compute_coriolis_acceleration(lat_deg=48.24, speed_ms=300.0):
+    omega_rad_s = 7.292115e-5
+    a_cor = 2.0 * speed_ms * omega_rad_s * math.sin(math.radians(lat_deg))
+    sense = "Links-Wirbel (Gegen Uhrzeigersinn, Nordhalbkugel)" if lat_deg > 0 else ("Rechts-Wirbel (Uhrzeigersinn, Südhalbkugel)" if lat_deg < 0 else "Null-Ablenkung (Äquator)")
+    return round(a_cor, 6), sense
+
 def compute_earth_rotation_radar(lat_deg=48.24, lon_deg=12.68):
     now_utc = datetime.datetime.now(datetime.timezone.utc)
     jd = (now_utc.timestamp() / 86400.0) + 2440587.5
@@ -63,6 +70,8 @@ def compute_earth_rotation_radar(lat_deg=48.24, lon_deg=12.68):
         "surface_speed_ms": v_rot_ms,
         "radar_beam_deg": radar_beam_deg,
         "virtual_dish_km": int(EARTH_RADIUS_KM * 2),
+        "coriolis_ms2": compute_coriolis_acceleration(lat_deg, 300.0)[0],
+        "coriolis_sense": compute_coriolis_acceleration(lat_deg, 300.0)[1],
         "targets": targets
     }
 
@@ -141,7 +150,7 @@ if __name__ == "__main__":
         http.server.ThreadingHTTPServer(("127.0.0.1", 8776), RadarHandler).serve_forever()
     else:
         res = compute_earth_rotation_radar()
-        print(f"=== 🌍📡 MIKA ERDROTATIONS-RADAR (SWEEP {res['omega_deg_h']}°/h | BASISLINIE {res['virtual_dish_km']} km) ===")
+        print(f"=== 🌍📡 MIKA ERDROTATIONS-RADAR (SWEEP {res['omega_deg_h']}°/h | CORIOLIS: {res['coriolis_ms2']} m/s² -> {res['coriolis_sense']}) ===")
         for t in res["targets"]:
             print(f"  • {t['name'][:40]:40s} | Masse: {t['mass_info']} | Scan={t['aperture_pct']:5.1f}% | Doppler={t['doppler_ms']:+6.2f} m/s")
         speak_mika_character(
