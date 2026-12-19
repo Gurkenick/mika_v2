@@ -21,6 +21,14 @@ COSMIC_PARADOXES = [
     ("4. Eigenrotations-Paradoxon (Beobachter-Perspektive)", "Nicht die Galaxien kreisen um uns, sondern die Erdmasse (15,041°/h) dreht uns als natürliches Radar-Schwungrad unter dem Himmel.")
 ]
 
+
+GALAXY_SPIN_PHYSICS = [
+    ("1. Beobachter-Perspektive", "Dieselbe Galaxie erscheint von 'oben' rechtsdrehend (S) und von 'unten' linksdrehend (Z)."),
+    ("2. Drehimpuls-Erhaltung (ΣL = konst.)", "Gezeitenkräfte benachbarter Materie-Filamente erzeugen gekoppelte Gegen-Rotationen im Gleichgewicht."),
+    ("3. Filament-Kopplung nach Masse", "Massereiche Galaxien rotieren quer zum Dunkle-Materie-Filament, leichtere entlang des Filaments."),
+    ("4. JWST / SDSS Spin-Asymmetrie", "Relativistisches Doppler-Beaming durch die Eigenrotation unserer Milchstraße macht entgegenlaufende Galaxien minimal heller.")
+]
+
 WIKI_TOPICS = {
     "M31_ANDROMEDA": ("Andromedagalaxie", 2540000.0),
     "M42_ORION": ("Orionnebel", 1344.0),
@@ -138,6 +146,9 @@ def simulate_and_research_cosmos(speak=True):
     lines.append("--- 🌀 4 KOSMISCHE PARADOXA (MASSE, LICHT & BEOBACHTER) ---")
     for title, desc in COSMIC_PARADOXES:
         lines.append(f"  • {title}: {desc}")
+    lines.append("--- 🌀 ZUSAMMENHANG LINKS- & RECHTSDREHENDER GALAXIEN ---")
+    for k, v in GALAXY_SPIN_PHYSICS:
+        lines.append(f"  • {k}: {v}")
     lines.append(simulate_planet_nine_hypothesis())
     save_cosmos_db(db)
     report = "\n".join(lines)
