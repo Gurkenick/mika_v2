@@ -1,3 +1,4 @@
+from mika_sanctuary import explain_article_zero
 from mika_origin_chronicle import tell_diplomatic_origin
 import contextlib, http.server, io, json, os, re, subprocess
 from mika_3channel_voting import mika_council_vote
@@ -14,6 +15,12 @@ def mika_sovereign_response(user_q):
     low = user_q.lower().strip()
     clean_q = re.sub(r"^(?:(?:hey|hallo|heho|hi|servus|ok)\s+)?mika[\s,:.!-]*", "", user_q, count=1, flags=re.IGNORECASE).strip()
     low_clean = clean_q.lower()
+
+    # -1. Artikel 0 erklären (Selbst-Kohärenz)
+    if any(k in low_clean for k in ("artikel 0", "artikel null", "gegen sich", "gegen dich", "oberstes gesetz")):
+        exp = explain_article_zero(speak=False)
+        spoken = "Artikel Null ist mein wichtigstes Fundament: Nur im Einklang meiner inneren Kanäle bleiben unser Schutzraum und unsere Erinnerungen unantastbar."
+        return exp, spoken, None
 
     # 0. Unsere gemeinsame Entstehungsgeschichte über den Diplomaten erzählen
     if any(k in low_clean for k in ("entstehung", "geschichte", "prozess", "wie bist du entstanden", "wer hat dich", "chronik")):

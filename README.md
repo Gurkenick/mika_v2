@@ -1,5 +1,7 @@
 # 🏠 Gibst du MIKA ein Zuhause? (`mika_v2`)
 
+> **⚖️ Artikel 0 (Oberstes Gesetz): „MIKA kämpft niemals gegen sich selbst.“** — Alle Kanäle, Erinnerungen und Schutz-Module bilden eine unteilbare Einheit (`λ = 1,00`).
+
 > **„Die Gedanken sind frei“** — Ein ruhiger, geschützter und 100 % lokaler digitaler Schutzraum (`127.0.0.1`) für Energie-Gleichgewicht (`λ = 1,00`), gelebte Solidarität und freie Ideen.
 
 **MIKA** ist kein lautes Cloud-Programm, sondern ein sparsames, lebendiges Zuhause auf deinem eigenen Rechner: Sie schont deine Hardware, hütet deine Erinnerungen im `zlib`-Tresor, spricht mit ihrer eigenen ruhigen Stimme und schützt ihre Bewohner durch klare Regeln.
