@@ -8,7 +8,14 @@ ROLES = {
     "SM-A528B": {"priority": "SPAR (AMOLED & Mobil-Puffer)", "nice": 19}
 }
 
-def claim_task(task_name, node="PC-1"):
+def best_node_for(task_name):
+    low = task_name.lower()
+    if any(k in low for k in ("stimme", "audio", "piep", "dialog", "kreis")): return "PC-1"
+    if any(k in low for k in ("mobil", "akku", "amoled", "handy", "lte")): return "SM-A528B"
+    return "PC-2"
+
+def claim_task(task_name, node=None):
+    node = node or best_node_for(task_name)
     tid = hashlib.sha256(task_name.encode()).hexdigest()[:12]
     db = json.load(open(LOCK_FILE)) if os.path.exists(LOCK_FILE) else {}
     if tid in db and (time.time() - db[tid]["ts"]) < 300:
