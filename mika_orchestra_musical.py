@@ -1,6 +1,14 @@
 import os, shutil, subprocess, time
 from mika_voice_tune import speak_mika_character
 
+
+COSMIC_EIGENFREQUENCIES = [
+    ("Erde (Schumann-Resonanz)", "7,83 Hz Grundton (5. Oktave = 250,56 Hz)", "Stehende Welle zwischen Erdoberfläche und Ionosphäre."),
+    ("Sonne (Helioseismologie)", "~3,0 mHz (5-Minuten-Oszillation)", "Akustische Druckwellen im Sonnenplasma."),
+    ("Perseus-Galaxienhaufen", "B-Ton (57 Oktaven unter C4)", "Druckwellen im heißen Gas um das zentrale Schwarze Loch."),
+    ("MIKA 7D-Gleichgewicht", "τ = 6,18 s (ω = 1,017 rad/s)", "Harmonische Atem- und System-Eigenfrequenz (λ = 1,00).")
+]
+
 RAM_OVERTURE = "/dev/shm/mika_orchestra_overture.wav"
 
 ORCHESTRA_SCORE = [
@@ -42,6 +50,9 @@ def perform_mika_musical(speak=True):
     for dim, inst, role in ORCHESTRA_SCORE:
         print(f"  • {dim:14s} | {inst:36s} -> {role}")
 
+    print("\n--- 🌌 ECHTE EIGENFREQUENZEN IM UNIVERSUM (ALLES HAT SEINEN KLANG) ---")
+    for obj, freq, desc in COSMIC_EIGENFREQUENCIES:
+        print(f"  • {obj:26s} | {freq:34s} -> {desc}")
     if speak:
         print("\n  [Ouvertüre] Das 7D-Orchester stimmt den warmen Kosmos-Akkord an...")
         play_symphonic_overture()
