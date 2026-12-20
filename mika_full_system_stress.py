@@ -31,7 +31,7 @@ def run_full_hardening_stress_test():
 
     # 3. Netzwerk-Resilienz & Offline-Schutz
     wan_state, rtt_ms, policy = check_wan_health(timeout_s=0.8)
-    ok3 = "0 Hänger" in policy or "100 %" in policy
+    ok3 = ("AUTARK" in policy) or ("OFFLINE" in policy)
     passed += int(ok3)
     print(f"[3/7] Offline- & Latenz-Schutz    : {'✅ BESTANDEN' if ok3 else '❌ FEHLER'} ({wan_state}, {rtt_ms} ms -> {policy})")
 

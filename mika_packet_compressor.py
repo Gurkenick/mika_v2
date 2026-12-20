@@ -56,6 +56,9 @@ def precompute_local_thinking(speak=True):
         open(cos_p, "w", encoding="utf-8").write(ct)
 
     calc_ms = round((time.perf_counter() - t0) * 1000, 1)
+    bundle_raw = json.dumps(topics_raw, ensure_ascii=False).encode("utf-8")
+    bundle_packed = zlib.compress(bundle_raw, level=9)
+    total_raw, total_packed = len(bundle_raw), len(bundle_packed)
     saved_total = round((1.0 - (total_packed / max(1, total_raw))) * 100.0, 1)
 
     lines = [
