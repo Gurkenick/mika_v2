@@ -1,3 +1,4 @@
+from mika_r2_beeps import play_r2_signal
 import io, contextlib
 from mika_packet_compressor import precompute_local_thinking
 import io, contextlib

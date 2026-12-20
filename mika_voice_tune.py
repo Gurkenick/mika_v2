@@ -1,3 +1,4 @@
+from mika_r2_beeps import play_r2_signal
 import os, re, shutil, subprocess, time
 
 PIPER_BIN = os.path.expanduser("~/.local/bin/piper")
@@ -19,7 +20,7 @@ def prepare_flowing_text(text):
     t = re.sub(r"\s*[—–-]\s*", ", ", t)
     t = t.replace(":", ", ")
     t = t.replace(";", ", ")
-    t = re.sub(r"\s+", " ", t)[:420]
+    t = re.sub(r"\s+", " ", t)[:210]
     return t
 
 def stop_previous_voice():
@@ -35,6 +36,7 @@ def speak_mika_character(text, show_artist_info=True, tempo=1.03, tau=None, room
     # Sanftes Rubato-Tempo (1.02–1.04x): Zeit fließt ruhig und ununterbrochen dahin
     use_tempo = max(1.01, min(1.05, tempo if tempo is not None else 1.03))
     stop_previous_voice()
+    play_r2_signal('ack')
 
     if show_artist_info:
         print(
