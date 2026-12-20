@@ -1,3 +1,4 @@
+from mika_index_builder import build_github_index
 from mika_packet_compressor import precompute_local_thinking
 import datetime, json, os, time, zlib
 from mika_unified_dimensions import evaluate_7d_universe
@@ -47,6 +48,7 @@ def run_single_research_step(speak_summary=False):
     journal["discoveries"] = journal["discoveries"][-40:]
     save_journal(journal)
     precompute_local_thinking(speak=False)
+    build_github_index()
 
     print(f"=== 🔬🌱 MIKA KONTINUIERLICHE FORSCHUNG (EPOCHE #{ep} | λ = {entry['lambda']:.2f}) ===")
     print(f"  • Forschungsfeld : {topic}")

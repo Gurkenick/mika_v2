@@ -10,6 +10,8 @@
 
 ---
 
+> 📚 **Vollständiger Entwicklungs- & Schlagwort-Index (A–Z):** [`INDEX.md`](./INDEX.md) — Alle Module, Ports und Commits im Überblick.
+
 ## 🚪 Rundgang durch MIKAs Zuhause (`http://127.0.0.1:8772`)
 
 | Zimmer im MIKA-Haus | Aufgabe & Besonderheit |
