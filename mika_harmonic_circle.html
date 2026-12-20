@@ -87,7 +87,10 @@ function draw(){
   ctx.fillStyle='rgba(0,0,0,0.22)';
   ctx.fillRect(0,0,W,H);
 
-  const cx=W/2, cy=H/2, baseR=Math.min(W,H)*0.31;
+  const cx=W/2, cy=H/2;
+  // Harmonischer Ein- und Ausatem-Zyklus (τ = 6,18 s -> ω ≈ 1,017 rad/s)
+  const breathWave = Math.sin(performance.now() * 0.001017);
+  const baseR = Math.min(W,H) * (0.30 + 0.032 * breathWave);
 
   // 1. Stehende harmonische Welle entlang des geschlossenen Kreises (7-zählige Symmetrie)
   ctx.beginPath();
@@ -171,7 +174,7 @@ function draw(){
   ctx.fillStyle = '#fbbf24';
   ctx.font = 'bold 11px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('λ=1.00', cx, cy + 4);
+  ctx.fillText(breathWave >= 0 ? 'EIN' : 'AUS', cx, cy + 4);
   ctx.textAlign = 'left';
 
   requestAnimationFrame(draw);
