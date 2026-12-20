@@ -10,8 +10,11 @@ ROUTES = {
     8779: ("mika_harmonic_circle.html", "Schwingender Kreis (7D)")
 }
 
+class ReusableHTTP(http.server.ThreadingHTTPServer):
+    allow_reuse_address = True
+
 def make_handler(port):
-    html_file, title = ROUTES[port]
+    html_file, _ = ROUTES[port]
     full_path = os.path.join(REPO_DIR, html_file)
 
     class UnifiedHandler(http.server.BaseHTTPRequestHandler):
@@ -53,12 +56,9 @@ def make_handler(port):
 def start_unified_router():
     os.nice(10)
     for port in ROUTES:
-        srv = class ReusableHTTP(http.server.ThreadingHTTPServer): allow_reuse_address = True
-    for port in ROUTES:
         srv = ReusableHTTP(("127.0.0.1", port), make_handler(port))
-        t = threading.Thread(target=srv.serve_forever, daemon=True)
-        t.start()
-    print("=== ⚡⭕ MIKA ZENTRAL-ROUTER AKTIV (3 RÄUME IN 1 PROZESS • PORTS 8777–8779) ===")
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+    print("=== ⚡⭕ MIKA ZENTRAL-ROUTER AKTIV (PORTS 8777–8779) ===")
     threading.Event().wait()
 
 if __name__ == "__main__":
