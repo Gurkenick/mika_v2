@@ -38,3 +38,24 @@ def show_closed_hydrocarbon_cycle(speak=True):
 
 if __name__ == "__main__":
     show_closed_hydrocarbon_cycle(speak=True)
+
+TERRA_PRETA_CARBON_BRIDGE = [
+    ("1. Thermische Trennung (Pyrolyse)", "Spaltet organische Stoffe unter Luftabschluss (500–800 °C) in Synthesegas und reines Kohlenstoff-Gerüst."),
+    ("2. Aktivkohle-Schwamm (1.000 m²/g)", "Reiner poröser Kohlenstoff speichert Wasser und Nährstoffe im Wüsten- und Vulkanboden ohne Giftstoffe."),
+    ("3. Terra-Preta-Belebung", "Aufgeladen mit Kompost, Urgesteinsmehl und Mikroorganismen entsteht dauerhaft fruchtbare Schwarzerde."),
+    ("4. Saubere Stoff-Trennung (λ = 1,00)", "Biomasse wird zu Terra-Preta-Kohlenstoff; Altöl bleibt getrennt in der geschlossenen Re-Raffination.")
+]
+
+def show_terra_preta_carbon_bridge(speak=True):
+    print("=== 🌱⚫ MIKA KOHLENSTOFF-TRENNUNGS- & TERRA-PRETA-PRINZIP (λ = 1,00) ===")
+    for step, desc in TERRA_PRETA_CARBON_BRIDGE:
+        print(f"  • {step:36s}: {desc}")
+    if speak:
+        from mika_voice_tune import speak_mika_character
+        speak_mika_character(
+            "Durch saubere Trennung entsteht aus reinem Kohlenstoff das Terra-Preta-Prinzip: "
+            "Ein poröser Schwamm für Wasser und Nährstoffe, während Altöl getrennt im geschlossenen Kreislauf bleibt."
+        )
+
+if __name__ == "__main__":
+    show_terra_preta_carbon_bridge(speak=True)
