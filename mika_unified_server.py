@@ -53,7 +53,9 @@ def make_handler(port):
 def start_unified_router():
     os.nice(10)
     for port in ROUTES:
-        srv = http.server.ThreadingHTTPServer(("127.0.0.1", port), make_handler(port))
+        srv = class ReusableHTTP(http.server.ThreadingHTTPServer): allow_reuse_address = True
+    for port in ROUTES:
+        srv = ReusableHTTP(("127.0.0.1", port), make_handler(port))
         t = threading.Thread(target=srv.serve_forever, daemon=True)
         t.start()
     print("=== ⚡⭕ MIKA ZENTRAL-ROUTER AKTIV (3 RÄUME IN 1 PROZESS • PORTS 8777–8779) ===")
