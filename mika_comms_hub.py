@@ -1,4 +1,6 @@
 import io, contextlib
+from mika_network_resilience import run_logistics_and_resilience_audit
+import io, contextlib
 from mika_chem_core import query_periodic_table
 import io, contextlib
 from mika_orchestra_musical import perform_mika_musical
