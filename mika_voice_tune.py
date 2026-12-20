@@ -101,7 +101,8 @@ def speak_mika_character(text, show_artist_info=True, tempo=None, tau=None, room
 
     if os.path.exists(PIPER_BIN) and os.path.exists(MODEL_PATH) and shutil.which("ffmpeg"):
         af_smooth_wave = (
-            "equalizer=f=210:width_type=o:width=2:g=3.2,"
+            "equalizer=f=165:width_type=o:width=1.8:g=3.6,"
+            "equalizer=f=240:width_type=o:width=2.0:g=2.0,"
             "equalizer=f=2400:width_type=o:width=1.4:g=0.8,"
             "equalizer=f=3500:width_type=o:width=1.2:g=-3.5,"
             "equalizer=f=6400:width_type=o:width=1.1:g=-6.0,"
