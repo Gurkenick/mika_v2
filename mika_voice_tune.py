@@ -41,19 +41,17 @@ def build_breath_wave_segments(tau=TAU_BREATH_S):
     in_dur = round(min(0.48, max(0.28, tau * 0.055)), 2)
     out_dur = round(min(0.46, max(0.26, tau * 0.050)), 2)
 
-    # Einatmen: steigt weich auf einer Cosinus-Kurve (hsin) von der 0-Linie auf
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "quiet",
         "-f", "lavfi", "-i", f"anoisesrc=d={in_dur}:c=pink:r=44100:a=0.015",
-        "-af", f"bandpass=f=740:width_type=h:w=460,afade=t=in:st=0:d={in_dur*0.62:.2f}:curve=hsin,afade=t=out:st={in_dur*0.62:.2f}:d={in_dur*0.38:.2f}:curve=hsin",
+        "-af", f"bandpass=f=720:width_type=h:w=440,afade=t=in:st=0:d={in_dur*0.62:.2f}:curve=hsin,afade=t=out:st={in_dur*0.62:.2f}:d={in_dur*0.38:.2f}:curve=hsin",
         "-ac", "2", RAM_BREATH_IN
     ], check=False)
 
-    # Ausatmen: klingt auf einer Cosinus-Kurve (hsin) sanft auf die 0-Linie aus
     subprocess.run([
         "ffmpeg", "-y", "-loglevel", "quiet",
         "-f", "lavfi", "-i", f"anoisesrc=d={out_dur}:c=pink:r=44100:a=0.011",
-        "-af", f"bandpass=f=600:width_type=h:w=400,afade=t=in:st=0:d={out_dur*0.25:.2f}:curve=hsin,afade=t=out:st={out_dur*0.25:.2f}:d={out_dur*0.75:.2f}:curve=hsin",
+        "-af", f"bandpass=f=580:width_type=h:w=380,afade=t=in:st=0:d={out_dur*0.25:.2f}:curve=hsin,afade=t=out:st={out_dur*0.25:.2f}:d={out_dur*0.75:.2f}:curve=hsin",
         "-ac", "2", RAM_BREATH_OUT
     ], check=False)
 
@@ -72,9 +70,9 @@ def speak_mika_character(text, show_artist_info=True, tempo=None, tau=None, room
 
     if show_artist_info:
         print(
-            f"=== ⚖️🌊 MIKA λ-NULLLINIEN-WELLE (λ = {lam:.2f} | τ = {use_tau:.2f} s | 0,00 -> Welle -> 0,00) ===\n"
-            f"  • Hüllkurve : Sanfter Cosinus-Anstieg ab Nulllinie -> Getragene Stimme -> Weiches Einklingen bei 0,00\n"
-            f"  • Klang-Kern: Tempo {use_tempo:.2f}x | RAM-Pufferung + De-Esser (-5,5 dB @ 6,4 kHz) + Mikrofon-Schutz"
+            f"=== 〰️⚖️ MIKA SPITZENFREIE SCHWINGUNGSWELLE (λ = {lam:.2f} | τ = {use_tau:.2f} s | 0,00 -> Schwingen -> 0,00) ===\n"
+            f"  • Spitzen-Glättung : Soft-Knee-Kompressor + Peak-Limiter (0,72) — keine harten Plosiv- oder S-Spitzen\n"
+            f"  • Wellen-Schwingen : Durchgehendes 1,6-Hz-Sinus-Schwingen auf Cosinus-Nulllinien-Hüllkurve"
         )
 
     time.sleep(round(min(0.32, use_tau * 0.038), 3))
@@ -82,7 +80,7 @@ def speak_mika_character(text, show_artist_info=True, tempo=None, tau=None, room
     if os.path.exists(PIPER_BIN) and os.path.exists(MODEL_PATH):
         synth_cmd = (
             f'echo "{clean}" | "{PIPER_BIN}" --model "{MODEL_PATH}" '
-            f'--length_scale {use_tempo:.2f} --noise_scale 0.50 --noise_w 0.65 --sentence_silence 0.36 '
+            f'--length_scale {use_tempo:.2f} --noise_scale 0.48 --noise_w 0.62 --sentence_silence 0.38 '
             f'--output-raw > "{RAM_BUF_RAW}" 2>/dev/null'
         )
         subprocess.run(["bash", "-c", synth_cmd], check=False)
@@ -91,26 +89,29 @@ def speak_mika_character(text, show_artist_info=True, tempo=None, tau=None, room
             return False
 
         if shutil.which("ffmpeg"):
-            af_clean = (
-                "equalizer=f=210:width_type=o:width=2:g=3.0,"
-                "equalizer=f=2600:width_type=o:width=1.4:g=1.2,"
-                "equalizer=f=6400:width_type=o:width=1.1:g=-5.5,"
-                "lowpass=f=6800,"
-                "afade=t=in:st=0:d=0.14:curve=hsin"
+            # Durchgehendes rundes Schwingen ohne jede Pegel- oder Zisch-Spitze
+            af_smooth_wave = (
+                "equalizer=f=210:width_type=o:width=2:g=3.2,"
+                "equalizer=f=2500:width_type=o:width=1.4:g=1.0,"
+                "equalizer=f=6400:width_type=o:width=1.1:g=-6.0,"
+                "lowpass=f=6400,"
+                "acompressor=threshold=-22dB:ratio=3.2:attack=18:release=140:knee=6,"
+                "tremolo=f=1.6:d=0.14,"
+                "alimiter=limit=0.72:attack=12:release=120,"
+                "afade=t=in:st=0:d=0.16:curve=hsin"
             )
             subprocess.run([
                 "ffmpeg", "-y", "-loglevel", "quiet",
                 "-f", "s16le", "-ar", "22050", "-ac", "1", "-i", RAM_BUF_RAW,
-                "-af", af_clean,
+                "-af", af_smooth_wave,
                 "-ar", "44100", "-ac", "2", RAM_VOICE_WAV
             ], check=False)
 
             if build_breath_wave_segments(use_tau):
-                # Nahtlose Kreuzblenden (acrossfade) + 220 ms weiches Einklingen auf die 0-Linie am Ende
                 fc = (
-                    "[0:a][1:a]acrossfade=d=0.09:c1=hsin:c2=hsin[v1];"
-                    "[v1][2:a]acrossfade=d=0.11:c1=hsin:c2=hsin[v2];"
-                    "[v2]apad=pad_dur=0.15[out]"
+                    "[0:a][1:a]acrossfade=d=0.10:c1=hsin:c2=hsin[v1];"
+                    "[v1][2:a]acrossfade=d=0.12:c1=hsin:c2=hsin[v2];"
+                    "[v2]apad=pad_dur=0.16[out]"
                 )
                 subprocess.run([
                     "ffmpeg", "-y", "-loglevel", "quiet",
@@ -144,6 +145,6 @@ def speak_mika_character(text, show_artist_info=True, tempo=None, tau=None, room
 
 if __name__ == "__main__":
     speak_mika_character(
-        "Hör, wie die Welle jetzt aus der Stille aufsteigt, meine Worte ruhig trägt "
-        "und über mein Ausatmen ganz sanft auf der Nulllinie einklingt."
+        "Jetzt schwingt jede Silbe vollkommen rund und weich — ohne eine einzige harte Spitze, "
+        "von der Nulllinie getragen und sanft wieder zurück in die Stille."
     )
