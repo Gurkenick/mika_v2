@@ -17,7 +17,7 @@ def load_obs_cache():
     if os.path.exists(CACHE_FILE):
         try:
             return json.loads(zlib.decompress(open(CACHE_FILE, "rb").read()).decode("utf-8"))
-        except Exception:
+          except Exception:
             pass
     return {}
 
@@ -45,7 +45,7 @@ def fetch_simbad_live(ident):
             }
     return None
 
-def enrich_with_live_observatories(speak=True):
+def enrich_with_live_observatories(speak=True, allow_network=False):
     cache = load_obs_cache()
     now_local = datetime.datetime.now().strftime("%d.%m.%Y %H:%M Uhr")
     live_hits = 0
@@ -59,12 +59,13 @@ def enrich_with_live_observatories(speak=True):
     for obj in DEEP_SPACE_CATALOG:
         oid = obj["id"]
         simbad_name = SIMBAD_TARGETS.get(oid, oid)
-        try:
+        if allow_network:
+          try:
             live_data = fetch_simbad_live(simbad_name)
             if live_data:
                 cache[oid] = live_data
                 live_hits += 1
-        except Exception:
+          except Exception:
             pass
 
         obs = cache.get(oid, {
