@@ -61,7 +61,7 @@ def save_cosmos_db(db):
 def fetch_wiki_summary(title):
     url = f"https://wikipedia.org{urllib.parse.quote(title)}"
     req = urllib.request.Request(url, headers={"User-Agent": "MIKA-Cosmos-Research/1.0"})
-    with urllib.request.urlopen(req, timeout=4.5) as resp:
+    with urllib.request.urlopen(req, timeout=1.2) as resp:
         data = json.loads(resp.read().decode("utf-8"))
         return data.get("extract", "").strip()
 

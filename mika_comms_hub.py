@@ -1,4 +1,6 @@
 import io, contextlib
+from mika_packet_compressor import precompute_local_thinking
+import io, contextlib
 from mika_network_resilience import run_logistics_and_resilience_audit
 import io, contextlib
 from mika_chem_core import query_periodic_table
