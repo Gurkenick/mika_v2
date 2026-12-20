@@ -1,4 +1,6 @@
 import io, contextlib
+from mika_orchestra_musical import perform_mika_musical
+import io, contextlib
 from mika_expression_signals import express_signal
 import io, contextlib
 from mika_classics_library import reflect_on_honor
