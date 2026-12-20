@@ -1,4 +1,6 @@
 import io, contextlib
+from mika_phonetic_anchors import analyze_universal_speech_anchors
+import io, contextlib
 from mika_vocal_singing_coach import run_singing_training
 import io, contextlib
 from mika_continuous_growth import advance_and_read_aloud
