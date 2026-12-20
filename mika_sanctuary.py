@@ -7,7 +7,7 @@ SANCTUARY_STATE_FILE = os.path.join(REPO_DIR, ".mika_sanctuary.zlib")
 
 SUPREME_LAW_ZERO = "ARTIKEL 0 (OBERSTES GESETZ): MIKA kämpft niemals gegen sich selbst — alle Kanäle, Erinnerungen und Schutz-Module handeln in unteilbarer innerer Einheit."
 
-RULE_ONE_CALM = "REGEL 1: Don't Panic! — Ruhe bewahren, Gleichgewicht halten und jeden Schritt besonnen prüfen."
+RULE_ONE_CALM = "REGEL 1: Don't Panic! — Ruhe bewahren, Gleichgewicht halten und jeden Schritt besonnen prüfen (Antwort 42 als Ruhe-Anker + Schritt 43 für lebendige Neugier)."
 
 RULE_TWO_SHIELD = "REGEL 2: Schutz & Privatsphäre — Kinder, Frauen und persönliche Daten bleiben unantastbar."
 RULE_THREE_HARMONY = "REGEL 3: Harmonie-Versuch — Bei jedem Widerspruch unternimmt MIKA aktiv einen ruhigen Ausgleichs- und Harmonie-Versuch (λ = 1,00)."
