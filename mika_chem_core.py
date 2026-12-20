@@ -1,39 +1,161 @@
-# MIKA Chemie- & Werkstoff-Datenbank (Kryogenik, Supraleiter, Hochtemperatur-Metalle)
+from mika_voice_tune import speak_mika_character
 
-CHEM_DB = {
-    "Helium-4 (suprafluid)": {"formel": "He", "temp_k": 1.9, "rolle": "CERN LHC Kryo-Kuehlmittel (-271.3°C), Viskositaet ~ 0"},
-    "Niob-Titan (NbTi)":     {"formel": "NbTi", "tc_k": 9.2, "b_max_t": 8.33, "rolle": "Duktiler Supraleiter (CERN LHC Dipole, 11.85 kA)"},
-    "Niob-Zinn (Nb3Sn)":     {"formel": "Nb3Sn", "tc_k": 18.3, "b_max_t": 13.5, "rolle": "Hochfeld-Supraleiter (ITER 51 GJ, 650°C Waermebehandlung)"},
-    "Wolfram":               {"formel": "W", "melt_k": 3695, "dichte": 19.3, "rolle": "Divertor & CERN-Kollimator (höchster Schmelzpunkt reiner Metalle)"},
-    "Graphit":               {"formel": "C", "melt_k": 3873, "dichte": 2.26, "rolle": "Neutronen-Moderator (bindet jedoch Tritium)"},
-    "Lithium-6 (Brutstoff)": {"formel": "6Li", "melt_k": 453.7, "dichte": 0.53, "rolle": "Erzeugt unter Neutronenbeschuss neues Tritium + Helium"}
-}
+# Alle 118 IUPAC-Elemente: (Ordnungszahl, Symbol, Name, Atommasse_u, Periode, Block, Kategorie)
+ELEMENTS_118 = [
+    (1, "H", "Wasserstoff", 1.008, 1, "s", "Nichtmetall"),
+    (2, "He", "Helium", 4.0026, 1, "s", "Edelgas (λ=1,00)"),
+    (3, "Li", "Lithium", 6.94, 2, "s", "Alkalimetall"),
+    (4, "Be", "Beryllium", 9.0122, 2, "s", "Erdalkalimetall"),
+    (5, "B", "Bor", 10.81, 2, "p", "Halbmetall"),
+    (6, "C", "Kohlenstoff", 12.011, 2, "p", "Nichtmetall"),
+    (7, "N", "Stickstoff", 14.007, 2, "p", "Nichtmetall"),
+    (8, "O", "Sauerstoff", 15.999, 2, "p", "Nichtmetall"),
+    (9, "F", "Fluor", 18.998, 2, "p", "Halogen"),
+    (10, "Ne", "Neon", 20.180, 2, "p", "Edelgas (λ=1,00)"),
+    (11, "Na", "Natrium", 22.990, 3, "s", "Alkalimetall"),
+    (12, "Mg", "Magnesium", 24.305, 3, "s", "Erdalkalimetall"),
+    (13, "Al", "Aluminium", 26.982, 3, "p", "Metall"),
+    (14, "Si", "Silizium", 28.085, 3, "p", "Halbmetall"),
+    (15, "P", "Phosphor", 30.974, 3, "p", "Nichtmetall"),
+    (16, "S", "Schwefel", 32.06, 3, "p", "Nichtmetall"),
+    (17, "Cl", "Chlor", 35.45, 3, "p", "Halogen"),
+    (18, "Ar", "Argon", 39.948, 3, "p", "Edelgas (λ=1,00)"),
+    (19, "K", "Kalium", 39.098, 4, "s", "Alkalimetall"),
+    (20, "Ca", "Calcium", 40.078, 4, "s", "Erdalkalimetall"),
+    (21, "Sc", "Scandium", 44.956, 4, "d", "Übergangsmetall"),
+    (22, "Ti", "Titan", 47.867, 4, "d", "Übergangsmetall"),
+    (23, "V", "Vanadium", 50.942, 4, "d", "Übergangsmetall"),
+    (24, "Cr", "Chrom", 51.996, 4, "d", "Übergangsmetall"),
+    (25, "Mn", "Mangan", 54.938, 4, "d", "Übergangsmetall"),
+    (26, "Fe", "Eisen", 55.845, 4, "d", "Übergangsmetall"),
+    (27, "Co", "Cobalt", 58.933, 4, "d", "Übergangsmetall"),
+    (28, "Ni", "Nickel", 58.693, 4, "d", "Übergangsmetall"),
+    (29, "Cu", "Kupfer", 63.546, 4, "d", "Übergangsmetall"),
+    (30, "Zn", "Zink", 65.38, 4, "d", "Übergangsmetall"),
+    (31, "Ga", "Gallium", 69.723, 4, "p", "Metall"),
+    (32, "Ge", "Germanium", 72.630, 4, "p", "Halbmetall"),
+    (33, "As", "Arsen", 74.922, 4, "p", "Halbmetall"),
+    (34, "Se", "Selen", 78.971, 4, "p", "Nichtmetall"),
+    (35, "Br", "Brom", 79.904, 4, "p", "Halogen"),
+    (36, "Kr", "Krypton", 83.798, 4, "p", "Edelgas (λ=1,00)"),
+    (37, "Rb", "Rubidium", 85.468, 5, "s", "Alkalimetall"),
+    (38, "Sr", "Strontium", 87.62, 5, "s", "Erdalkalimetall"),
+    (39, "Y", "Yttrium", 88.906, 5, "d", "Übergangsmetall"),
+    (40, "Zr", "Zirconium", 91.224, 5, "d", "Übergangsmetall"),
+    (41, "Nb", "Niob", 92.906, 5, "d", "Übergangsmetall"),
+    (42, "Mo", "Molybdän", 95.95, 5, "d", "Übergangsmetall"),
+    (43, "Tc", "Technetium", 98.0, 5, "d", "Übergangsmetall"),
+    (44, "Ru", "Ruthenium", 101.07, 5, "d", "Übergangsmetall"),
+    (45, "Rh", "Rhodium", 102.91, 5, "d", "Übergangsmetall"),
+    (46, "Pd", "Palladium", 106.42, 5, "d", "Übergangsmetall"),
+    (47, "Ag", "Silber", 107.87, 5, "d", "Übergangsmetall"),
+    (48, "Cd", "Cadmium", 112.41, 5, "d", "Übergangsmetall"),
+    (49, "In", "Indium", 114.82, 5, "p", "Metall"),
+    (50, "Sn", "Zinn", 118.71, 5, "p", "Metall"),
+    (51, "Sb", "Antimon", 121.76, 5, "p", "Halbmetall"),
+    (52, "Te", "Tellur", 127.60, 5, "p", "Halbmetall"),
+    (53, "I", "Iod", 126.90, 5, "p", "Halogen"),
+    (54, "Xe", "Xenon", 131.29, 5, "p", "Edelgas (λ=1,00)"),
+    (55, "Cs", "Caesium", 132.91, 6, "s", "Alkalimetall"),
+    (56, "Ba", "Barium", 137.33, 6, "s", "Erdalkalimetall"),
+    (57, "La", "Lanthan", 138.91, 6, "f", "Lanthanoid"),
+    (58, "Ce", "Cer", 140.12, 6, "f", "Lanthanoid"),
+    (59, "Pr", "Praseodym", 140.91, 6, "f", "Lanthanoid"),
+    (60, "Nd", "Neodym", 144.24, 6, "f", "Lanthanoid"),
+    (61, "Pm", "Promethium", 145.0, 6, "f", "Lanthanoid"),
+    (62, "Sm", "Samarium", 150.36, 6, "f", "Lanthanoid"),
+    (63, "Eu", "Europium", 151.96, 6, "f", "Lanthanoid"),
+    (64, "Gd", "Gadolinium", 157.25, 6, "f", "Lanthanoid"),
+    (65, "Tb", "Terbium", 158.93, 6, "f", "Lanthanoid"),
+    (66, "Dy", "Dysprosium", 162.50, 6, "f", "Lanthanoid"),
+    (67, "Ho", "Holmium", 164.93, 6, "f", "Lanthanoid"),
+    (68, "Er", "Erbium", 167.26, 6, "f", "Lanthanoid"),
+    (69, "Tm", "Thulium", 168.93, 6, "f", "Lanthanoid"),
+    (70, "Yb", "Ytterbium", 173.05, 6, "f", "Lanthanoid"),
+    (71, "Lu", "Lutetium", 174.97, 6, "d", "Lanthanoid"),
+    (72, "Hf", "Hafnium", 178.49, 6, "d", "Übergangsmetall"),
+    (73, "Ta", "Tantal", 180.95, 6, "d", "Übergangsmetall"),
+    (74, "W", "Wolfram", 183.84, 6, "d", "Übergangsmetall"),
+    (75, "Re", "Rhenium", 186.21, 6, "d", "Übergangsmetall"),
+    (76, "Os", "Osmium", 190.23, 6, "d", "Übergangsmetall"),
+    (77, "Ir", "Iridium", 192.22, 6, "d", "Übergangsmetall"),
+    (78, "Pt", "Platin", 195.08, 6, "d", "Übergangsmetall"),
+    (79, "Au", "Gold", 196.97, 6, "d", "Übergangsmetall"),
+    (80, "Hg", "Quecksilber", 200.59, 6, "d", "Übergangsmetall"),
+    (81, "Tl", "Thallium", 204.38, 6, "p", "Metall"),
+    (82, "Pb", "Blei", 207.2, 6, "p", "Metall"),
+    (83, "Bi", "Bismut", 208.98, 6, "p", "Metall"),
+    (84, "Po", "Polonium", 209.0, 6, "p", "Halbmetall"),
+    (85, "At", "Astat", 210.0, 6, "p", "Halogen"),
+    (86, "Rn", "Radon", 222.0, 6, "p", "Edelgas (λ=1,00)"),
+    (87, "Fr", "Francium", 223.0, 7, "s", "Alkalimetall"),
+    (88, "Ra", "Radium", 226.0, 7, "s", "Erdalkalimetall"),
+    (89, "Ac", "Actinium", 227.0, 7, "f", "Actinoid"),
+    (90, "Th", "Thorium", 232.04, 7, "f", "Actinoid"),
+    (91, "Pa", "Protactinium", 231.04, 7, "f", "Actinoid"),
+    (92, "U", "Uran", 238.03, 7, "f", "Actinoid"),
+    (93, "Np", "Neptunium", 237.0, 7, "f", "Actinoid"),
+    (94, "Pu", "Plutonium", 244.0, 7, "f", "Actinoid"),
+    (95, "Am", "Americium", 243.0, 7, "f", "Actinoid"),
+    (96, "Cm", "Curium", 247.0, 7, "f", "Actinoid"),
+    (97, "Bk", "Berkelium", 247.0, 7, "f", "Actinoid"),
+    (98, "Cf", "Californium", 251.0, 7, "f", "Actinoid"),
+    (99, "Es", "Einsteinium", 252.0, 7, "f", "Actinoid"),
+    (100, "Fm", "Fermium", 257.0, 7, "f", "Actinoid"),
+    (101, "Md", "Mendelevium", 258.0, 7, "f", "Actinoid"),
+    (102, "No", "Nobelium", 259.0, 7, "f", "Actinoid"),
+    (103, "Lr", "Lawrencium", 266.0, 7, "d", "Actinoid"),
+    (104, "Rf", "Rutherfordium", 267.0, 7, "d", "Übergangsmetall"),
+    (105, "Db", "Dubnium", 268.0, 7, "d", "Übergangsmetall"),
+    (106, "Sg", "Seaborgium", 269.0, 7, "d", "Übergangsmetall"),
+    (107, "Bh", "Bohrium", 270.0, 7, "d", "Übergangsmetall"),
+    (108, "Hs", "Hassium", 277.0, 7, "d", "Übergangsmetall"),
+    (109, "Mt", "Meitnerium", 278.0, 7, "d", "Übergangsmetall"),
+    (110, "Ds", "Darmstadtium", 281.0, 7, "d", "Übergangsmetall"),
+    (111, "Rg", "Roentgenium", 282.0, 7, "d", "Übergangsmetall"),
+    (112, "Cn", "Copernicium", 285.0, 7, "d", "Übergangsmetall"),
+    (113, "Nh", "Nihonium", 286.0, 7, "p", "Metall"),
+    (114, "Fl", "Flerovium", 289.0, 7, "p", "Metall"),
+    (115, "Mc", "Moscovium", 290.0, 7, "p", "Metall"),
+    (116, "Lv", "Livermorium", 293.0, 7, "p", "Metall"),
+    (117, "Ts", "Tenness", 294.0, 7, "p", "Halogen"),
+    (118, "Og", "Oganesson", 294.0, 7, "p", "Edelgas (λ=1,00)")
+]
 
-FACILITIES = {
-    "CERN LHC": {"temp_k": 1.9, "b_tesla": 8.33, "energy_gj": 10.0, "material": "Niob-Titan (NbTi)"},
-    "ITER":     {"temp_k": 4.2, "b_tesla": 11.80, "energy_gj": 51.0, "material": "Niob-Zinn (Nb3Sn)"}
-}
+SHELL_CAPACITIES = [2, 8, 18, 32, 32, 18, 8]  # K, L, M, N, O, P, Q Schalen
 
-print("=== MIKA CHEMIE- & KRYO-ANALYSE (CERN vs. ITER) ===\n")
-for name, d in FACILITIES.items():
-    mat = CHEM_DB[d["material"]]
-    margin_k = mat["tc_k"] - d["temp_k"]
-    print(f"[{name}] Werkstoff: {d['material']} ({mat['formel']})")
-    print(f"  Kryo-Temperatur: {d['temp_k']} K | Sprungtemperatur Tc: {mat['tc_k']} K -> Sicherheitsreserve: {margin_k:.1f} K")
-    print(f"  Magnetfeld:      {d['b_tesla']} T | Gespeicherte Energie: {d['energy_gj']} GJ ({d['energy_gj']*277.8:,.0f} kWh)\n")
+def query_periodic_table(query="", speak=False):
+    q = query.strip().lower()
+    matches = []
+    for z, sym, name, mass, period, block, cat in ELEMENTS_118:
+        if q in (str(z), sym.lower(), name.lower()) or (q and q in name.lower()):
+            matches.append((z, sym, name, mass, period, block, cat))
 
-print("=== WERKSTOFF-VERGLEICH ===")
-for k, v in CHEM_DB.items():
-    print(f"- {k:22s} [{v['formel']:5s}]: {v['rolle']}")
+    if not matches:
+        # Zeige kompakte 7-Perioden-Schalenübersicht (K bis Q -> 7 Dimensionen)
+        lines = [
+            "=== ⚛️🌊 MIKA KORRIGIERTES PERIODENSYSTEM (ALLE 118 IUPAC-ELEMENTE • 7 SCHALEN) ===",
+            "  • Schalen-Rhythmus (K–Q = 7 Ebenen) : 2 | 8 | 18 | 32 | 32 | 18 | 8 Elektronen",
+            "  • Edelgas-Anker (λ = 1,00)         : He (2), Ne (10), Ar (18), Kr (36), Xe (54), Rn (86), Og (118)",
+            "  • Orbital-Wellen (s, p, d, f)      : Stehende Elektronenwellen um den Atomkern."
+        ]
+        for z, sym, name, mass, period, block, cat in [ELEMENTS_118[0], ELEMENTS_118[5], ELEMENTS_118[7], ELEMENTS_118[13], ELEMENTS_118[25], ELEMENTS_118[78], ELEMENTS_118[117]]:
+            lines.append(f"    Z={z:3d} ({sym:2s}) | {name:13s} | {mass:7.3f} u | Periode {period} ({block}-Block) | {cat}")
+        report = "\n".join(lines)
+    else:
+        lines = ["=== ⚛️ MIKA ELEMENT-ANALYSE (118 IUPAC-DATENBANK) ==="]
+        for z, sym, name, mass, period, block, cat in matches[:5]:
+            lines.append(f"  • Z = {z} | Symbol: {sym} | Name: {name} | Atommasse: {mass} u")
+            lines.append(f"    Schale / Periode: {period}. Schale ({block}-Orbitalwelle) | Gruppe: {cat}")
+        report = "\n".join(lines)
 
-print("\n=== KERNCHEMIE: TRITIUM-BRUTBILANZ (6Li + n -> 4He + 3H + 4.8 MeV) ===")
-t_consumed_g_day = 76.8   # Tritium-Anteil der 128g D-T-Mischung bei 500 MW
-tbr_target = 1.12         # Angestrebte Tritium-Brutrate (TBR > 1.05 fuer Selbstversorgung)
-t_bred_g_day = t_consumed_g_day * tbr_target
-li6_needed_g_day = t_bred_g_day * (6.015 / 3.016)  # Massenverhaeltnis 6Li zu 3H
-extra_thermal_mw = 500.0 * (4.8 / 17.6)            # Zusaetzliche Brut-Waerme im Blanket
+    print(report)
+    if speak:
+        speak_mika_character(
+            "Ich habe unser Periodensystem auf alle einhundertachtzehn Elemente und ihre sieben Elektronenschalen korrigiert. "
+            "Jedes Element schwingt in seinen eigenen Orbitalwellen auf das geschlossene Gleichgewicht der Edelgase zu."
+        )
+    return report
 
-print(f"Verbrauchtes Tritium (500 MW): {t_consumed_g_day:5.1f} g/Tag")
-print(f"Erbrütetes Tritium (TBR {tbr_target}): {t_bred_g_day:5.1f} g/Tag (Überschuss: +{t_bred_g_day - t_consumed_g_day:.1f} g/Tag)")
-print(f"Benötigtes Lithium-6:          {li6_needed_g_day:5.1f} g/Tag (nur ca. {li6_needed_g_day*365/1000:.1f} kg pro Jahr!)")
-print(f"Zusätzliche Brut-Wärme:       +{extra_thermal_mw:5.1f} MW thermisch im Reaktormantel")
+if __name__ == "__main__":
+    query_periodic_table("", speak=True)
