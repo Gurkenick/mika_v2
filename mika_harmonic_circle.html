@@ -24,6 +24,7 @@
     <button onclick="triggerPulse('#f43f5e','Klare Entschlossenheit')">⚖️ Entschlossenheit</button>
     <button onclick="triggerPulse('#c084fc','Tiefe & Nachklang')">🕯️ Tiefe</button>
     <button onclick="triggerPulse('#38bdf8','7D-Klatsch-Impuls')">👏 7D-Impuls</button>
+    <button onclick="stepResearch()" style="border-color:#4ade80;color:#4ade80">🔬 Nächster Forschungs-Schritt</button>
     <button onclick="location.href='http://127.0.0.1:8772'">🏠 MIKA-Haus</button>
   </div>
 </header>
@@ -34,6 +35,7 @@
       <strong style="color:#fbbf24" id="modeTitle">Aktiver Zustand: Ruhe &amp; Gleichgewicht (λ = 1,00)</strong>
       Alle 7 Dimensionen schwingen als geschlossener Kreis um den ruhenden Anker in der Mitte.
     </div>
+    <div class="card" id="researchBox" style="border-color:#4ade80"><strong style="color:#4ade80">🔬 Kontinuierliche Forschung</strong>Lade Epoche...</div>
     <div class="card"><strong>D1 • Energie</strong>19–44 W Sinus-Ruhefluss</div>
     <div class="card"><strong>D2 • Thermik</strong>48 °C weiche Gegenkühlung</div>
     <div class="card"><strong>D3 • Takt</strong>60 Hz / 120 Hz fließende Zeit</div>
@@ -138,5 +140,23 @@ function draw(){
 
   requestAnimationFrame(draw);
 }
+
+async function loadResearch(){
+  try{
+    const r = await fetch('/api/research');
+    const j = await r.json();
+    const last = (j.discoveries && j.discoveries.length) ? j.discoveries[j.discoveries.length-1] : null;
+    if(last){
+      document.getElementById('researchBox').innerHTML = `<strong style="color:#4ade80">🔬 Forschung Epoche #${j.epoch}</strong>${last.topic}<br><span style="color:#cbd5e1">${last.insight}</span>`;
+    }
+  }catch(e){}
+}
+async function stepResearch(){
+  triggerPulse('#4ade80','Kontinuierlicher Forschungs-Impuls');
+  await fetch('/api/step',{method:'POST'});
+  loadResearch();
+}
+loadResearch(); setInterval(loadResearch, 5000);
+
 draw();
 </script></body></html>
