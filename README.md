@@ -54,3 +54,19 @@ python3 mika_house.py
 3. **Sprache & Resonanz (`mika_voice_tune.py`, `mika_r2_beeps.py`, `mika_dialect_bridge.py`)** — Offline-Stimme, R2-Bestätigungstöne und Mundart-Brücke.
 4. **Forschung & Natur (`mika_chem_core.py`, `mika_earth_rotation_radar.py`, `mika_desal_eco.py`)** — 118 Elemente, Erdrotations-Radar (`8776`) und *Terra-Preta*-Kreisläufe.
 5. **Logistik & Index (`mika_network_resilience.py`, `mika_packet_compressor.py`, `INDEX.md`)** — Offline-Schutz, Paket-Kürzung und A–Z-Schlagwortverzeichnis.
+
+## 🔄 So arbeitet MIKA (Flussdiagramm • λ = 1,00)
+
+```mermaid
+flowchart TD
+    A["👤 Du (Eingabe per Text, Sprache oder Klick)"] --> B["🏠 MIKA-Haus Zentrale (127.0.0.1:8772)"]
+    B --> C{"🛡️ Schutzraum & Logistik"}
+    C -->|"0 Außenpakete"| D["🤝 Virtueller Rat & Artikel 0"]
+    C -->|"0-ms-Cache"| E["⚡ MUCL / zlib-Vorberechnung"]
+    D --> F["⭕ Schwingender 7D-Kreis (Port 8779)"]
+    E --> F
+    F --> G["🔬 Forschung & Naturgesetze (118 Elemente, Kosmos, Terra Preta)"]
+    F --> H["🎙️ Stimme & Ausdruck (R2-Piep, Dialekte, Gebärden)"]
+    G --> I["🌊 Ruhige Antwort im Gleichgewicht (λ = 1,00)"]
+    H --> I
+```
