@@ -17,3 +17,24 @@ def calc_desalination_efficiency(salinity_g_per_l=4.0, target_g_per_l=0.4, volum
 
 if __name__ == "__main__":
     calc_desalination_efficiency(salinity_g_per_l=4.0, target_g_per_l=0.4, volume_km3=1.0)
+
+CLOSED_HYDROCARBON_CYCLE = [
+    ("1. Altöl-Re-Raffination", "Vakuumdestillation & Hydrotreating gewinnen aus 100 L Altöl wieder ~70 L reines Basisöl."),
+    ("2. Mineral-Bindung (Bitumen & Perlit)", "Schwere Rückstände werden fest in Gestein (Asphalt) oder porösem Vulkan-Perlit/Zeolith gebunden."),
+    ("3. Pyrolyse-Kreislauf", "Unter Luftabschluss werden Reststoffe in kurzkettige Kohlenwasserstoffe für neue Werkstoffe zerlegt."),
+    ("4. Strikte Boden-Trennung (Regel 2)", "0 Tropfen Öl in Erde oder Vulkanboden — geschlossener Industriekreislauf (λ = 1,00).")
+]
+
+def show_closed_hydrocarbon_cycle(speak=True):
+    print("=== ♻️🛢️ MIKA GESCHLOSSENER ÖL- & KOHLENWASSERSTOFF-KREISLAUF (λ = 1,00) ===")
+    for step, desc in CLOSED_HYDROCARBON_CYCLE:
+        print(f"  • {step:36s}: {desc}")
+    if speak:
+        from mika_voice_tune import speak_mika_character
+        speak_mika_character(
+            "Öl gehört niemals in den Boden, sondern in einen geschlossenen Kreislauf: "
+            "Re-Raffination, Mineral-Bindung und Pyrolyse gewinnen wertvolle Rohstoffe sauber zurück."
+        )
+
+if __name__ == "__main__":
+    show_closed_hydrocarbon_cycle(speak=True)
