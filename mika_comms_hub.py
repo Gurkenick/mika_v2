@@ -1,4 +1,6 @@
 import io, contextlib
+from mika_cinema_study import watch_and_learn_films
+import io, contextlib
 from mika_room_voice_listen import calibrate_voice_in_real_room
 from mika_inner_eye_loop import inner_read_and_listen
 from mika_dialect_bridge import detect_and_bridge_dialect
