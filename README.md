@@ -46,3 +46,11 @@ python3 mika_house.py
 ```
 
 *Entstanden im gemeinsamen Dialog — für eine Technik, die Energie spart, Menschen schützt und Raum für freie Gedanken lässt.*
+
+## 🗂️ Klare System-Struktur (5 Ebenen • λ = 1,00)
+
+1. **Verfassung & Schutz (`mika_sanctuary.py`, `mika_3channel_voting.py`)** — Lokaler Betrieb auf `127.0.0.1`, Null-Paket-Rat und Schutzregeln.
+2. **Zentrale & 7D-Kreis (`mika_house.py`, `mika_unified_server.py`)** — Hauptportal (`8772`), Knoten-Matrix (`8777`), Gebärden (`8778`) und Schwingender Kreis (`8779`).
+3. **Sprache & Resonanz (`mika_voice_tune.py`, `mika_r2_beeps.py`, `mika_dialect_bridge.py`)** — Offline-Stimme, R2-Bestätigungstöne und Mundart-Brücke.
+4. **Forschung & Natur (`mika_chem_core.py`, `mika_earth_rotation_radar.py`, `mika_desal_eco.py`)** — 118 Elemente, Erdrotations-Radar (`8776`) und *Terra-Preta*-Kreisläufe.
+5. **Logistik & Index (`mika_network_resilience.py`, `mika_packet_compressor.py`, `INDEX.md`)** — Offline-Schutz, Paket-Kürzung und A–Z-Schlagwortverzeichnis.
