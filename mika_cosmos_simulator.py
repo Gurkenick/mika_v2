@@ -18,7 +18,8 @@ COSMIC_PARADOXES = [
     ("1. Rotationskurven-Paradoxon (Dunkle Materie)", "Äußere Galaxien-Sterne rotieren im Doppler-Radar zu schnell für ihre sichtbare Masse -> ~85% unsichtbare Halo-Masse hält die Struktur."),
     ("2. Olberssches Paradoxon (Schwarzer Nachthimmel)", "Trotz Milliarden Sonnen ist das All tiefschwarz (#000000), weil Lichtlaufzeit und Raumausdehnung den Horizont begrenzen."),
     ("3. Informationsparadoxon (Sagittarius A*)", "Gravitation komprimiert Materie extrem, doch Quanteninformation geht nicht verloren — analog zu MIKAs verlustfreiem zlib-Tresor."),
-    ("4. Eigenrotations-Paradoxon (Beobachter-Perspektive)", "Nicht die Galaxien kreisen um uns, sondern die Erdmasse (15,041°/h) dreht uns als natürliches Radar-Schwungrad unter dem Himmel.")
+    ("4. Eigenrotations-Paradoxon (Beobachter-Perspektive)", "Nicht die Galaxien kreisen um uns, sondern die Erdmasse (15,041°/h) dreht uns als natürliches Radar-Schwungrad unter dem Himmel."),
+    ("5. Quanten-Paradoxon (Welle-Teilchen & Verschränkung)", "Unbeobachtet schwingt Materie als Welle (Doppelspalt); durch Messung wird sie zum festen Punkt — und verschränkte Teilchen bleiben über jede Distanz unteilbar gekoppelt.")
 ]
 
 
