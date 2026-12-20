@@ -1,128 +1,116 @@
 import os, re, shutil, subprocess, time
 
 PIPER_BIN = os.path.expanduser("~/.local/bin/piper")
-MODEL_PATH = os.path.expanduser("~/mika_v2/voice_model/de_DE-kerstin-low.onnx")
+MODEL_DIR = os.path.expanduser("~/mika_v2/voice_model")
+# Bevorzuge höher auflösende Modelle, falls vorhanden, sonst kerstin-low im unverzerrten 1.00-Originaltakt
+MODEL_CANDIDATES = [
+    os.path.join(MODEL_DIR, "de_DE-kerstin-medium.onnx"),
+    os.path.join(MODEL_DIR, "de_DE-kerstin-high.onnx"),
+    os.path.join(MODEL_DIR, "de_DE-kerstin-low.onnx"),
+]
+MODEL_PATH = next((m for m in MODEL_CANDIDATES if os.path.exists(m)), MODEL_CANDIDATES[-1])
+
 RAM_DIR = "/dev/shm"
-RAM_FINAL_WAV = "/dev/shm/mika_voice_buf.wav"
+RAM_RAW = os.path.join(RAM_DIR, "mika_full_raw.s16")
+RAM_VOICE_WAV = os.path.join(RAM_DIR, "mika_full_voice.wav")
+RAM_FINAL_WAV = os.path.join(RAM_DIR, "mika_voice_buf.wav")
 
-def compute_lambda_voice_balance(text, room_rms=0.03):
-    words = max(1, len(text.split()))
-    need_index = min(1.30, max(0.80, 0.85 + (words / 40.0)))
-    tempo = round(min(1.09, max(1.02, 1.03 + (need_index - 0.85) * 0.12)), 2)
-    return 1.00, need_index, tempo
-
-def prepare_clear_diction_phrases(text):
+def prepare_flowing_text(text):
     t = text.replace("\n", " ").replace('"', "").replace("'", "").strip()
-    t = re.sub(r"\s*[—–-]\s*", " | ", t)
-    t = t.replace(":", " | ")
-    t = re.sub(r"([.!?])\s+", r"\1 | ", t)
-    t = re.sub(r"\s+", " ", t)[:400]
-    parts = [p.strip() for p in t.split("|") if p.strip()]
-    return parts if parts else [t]
+    t = re.sub(r"\s*[—–-]\s*", ", ", t)
+    t = t.replace(":", ", ")
+    t = re.sub(r"\s+", " ", t)[:420]
+    return t
 
 def stop_previous_voice():
     subprocess.run(["pkill", "-f", "mika_voice_buf.wav"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    subprocess.run(["pkill", "-f", "piper.*de_DE-kerstin"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["pkill", "-f", "piper.*de_DE"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(0.04)
 
-def speak_mika_character(text, show_artist_info=True, tempo=None, tau=None, room_rms=0.03):
-    phrases = prepare_clear_diction_phrases(text)
-    if not phrases:
+def get_wav_duration(path):
+    if not shutil.which("ffprobe") or not os.path.exists(path):
+        return 0.0
+    res = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", path],
+        capture_output=True, text=True, check=False
+    )
+    try:
+        return float(res.stdout.strip())
+    except ValueError:
+        return 0.0
+
+def speak_mika_character(text, show_artist_info=True, tempo=1.00, tau=None, room_rms=0.03):
+    flowing = prepare_flowing_text(text)
+    if not flowing:
         return False
 
-    lam, need_idx, auto_tempo = compute_lambda_voice_balance(" ".join(phrases), room_rms=room_rms)
-    use_tempo = tempo if tempo is not None else auto_tempo
-
+    # Halte das Tempo nah am unverzerrten Originaltakt (1.00), damit Plosive wie 'K' sauber bleiben
+    use_tempo = max(0.98, min(1.02, tempo if tempo is not None else 1.00))
     stop_previous_voice()
 
     if show_artist_info:
         print(
-            f"=== 🎙️🔄 MIKA VOLLDUPLEX-STIMMKANAL (DURCHGEHEND & BEIDSEITIG | λ = {lam:.2f}) ===\n"
-            f"  • Kanal-Status : Kein Ein-/Ausschalten — durchgehende Leitung mit WebRTC-Echokompensation\n"
-            f"  • Artikulation : Glasklare Wort-Aussprache mit sanfter Nulllinien-Einbettung"
+            f"=== 🎙️✨ MIKA NATUR-ARTIKULATION (KLARES K • OHNE GATE-PUMPEN | λ = 1,00) ===\n"
+            f"  • Modell-Takt  : {os.path.basename(MODEL_PATH)} bei unverzerrtem 1,00-Originaltakt\n"
+            f"  • K-Laut-Schliff: 3,8-kHz-Gaumen-Glättung (-2,4 dB) & Entfernung des schneidenden Noise-Gates"
         )
 
     if os.path.exists(PIPER_BIN) and os.path.exists(MODEL_PATH) and shutil.which("ffmpeg"):
-        n = len(phrases)
-        climax_idx = max(0, min(n - 1, int(round((n - 1) * 0.62))))
-        seg_wavs = []
+        # Standard-Piper-Werte (noise_scale=0.667, noise_w=0.8) verhindern das „schräge/metallische“ K
+        synth_cmd = (
+            f'echo "{flowing}" | "{PIPER_BIN}" --model "{MODEL_PATH}" '
+            f'--length_scale {use_tempo:.2f} --noise_scale 0.667 --noise_w 0.80 --sentence_silence 0.45 '
+            f'--output-raw > "{RAM_RAW}" 2>/dev/null'
+        )
+        subprocess.run(["bash", "-c", synth_cmd], check=False)
 
-        # Sanfter stiller Vorlauf (120 ms Nulllinie), damit der Audiotreiber ruhig einschwingt ohne abzuschneiden
-        lead_wav = os.path.join(RAM_DIR, "mika_lead_silence.wav")
-        subprocess.run([
-            "ffmpeg", "-y", "-loglevel", "quiet",
-            "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-t", "0.14", lead_wav
-        ], check=False)
-        if os.path.exists(lead_wav):
-            seg_wavs.append(lead_wav)
-
-        for idx, phrase in enumerate(phrases):
-            raw_p = os.path.join(RAM_DIR, f"mika_dic_{idx}.s16")
-            wav_p = os.path.join(RAM_DIR, f"mika_dic_{idx}.wav")
-
-            if idx == climax_idx and n > 1:
-                gain = 1.06
-                p_tempo = round(use_tempo * 1.03, 2)
-            else:
-                gain = 0.94
-                p_tempo = use_tempo
-
-            synth_cmd = (
-                f'echo "{phrase}" | "{PIPER_BIN}" --model "{MODEL_PATH}" '
-                f'--length_scale {p_tempo:.2f} --noise_scale 0.38 --noise_w 0.52 --sentence_silence 0.14 '
-                f'--output-raw > "{raw_p}" 2>/dev/null'
-            )
-            subprocess.run(["bash", "-c", synth_cmd], check=False)
-
-            if os.path.exists(raw_p) and os.path.getsize(raw_p) > 200:
-                is_sentence_end = phrase.endswith((".", "!", "?"))
-                pause_after = 0.54 if (is_sentence_end and idx < n - 1) else (0.28 if idx < n - 1 else 0.22)
-
-                af_clear = (
-                    "equalizer=f=175:width_type=o:width=1.8:g=2.8,"
-                    "equalizer=f=3200:width_type=o:width=1.4:g=1.8,"
-                    "equalizer=f=6800:width_type=o:width=1.0:g=-2.5,"
-                    "lowpass=f=9500,"
-                    "acompressor=threshold=-23dB:ratio=2.4:attack=14:release=140:knee=6,"
-                    f"volume={gain:.2f},"
-                    "alimiter=limit=0.80:attack=10:release=100,"
-                    "afade=t=in:st=0:d=0.05:curve=hsin,"
-                    f"apad=pad_dur={pause_after}"
-                )
-                subprocess.run([
-                    "ffmpeg", "-y", "-loglevel", "quiet",
-                    "-f", "s16le", "-ar", "22050", "-ac", "1", "-i", raw_p,
-                    "-af", af_clear,
-                    "-ar", "44100", "-ac", "2", wav_p
-                ], check=False)
-                if os.path.exists(wav_p):
-                    seg_wavs.append(wav_p)
-
-        if len(seg_wavs) <= 1:
+        if not os.path.exists(RAM_RAW) or os.path.getsize(RAM_RAW) < 200:
             return False
 
-        inputs = []
-        for sw in seg_wavs:
-            inputs.extend(["-i", sw])
-        concat_str = "".join(f"[{i}:a]" for i in range(len(seg_wavs)))
-        fc = f"{concat_str}concat=n={len(seg_wavs)}:v=0:a=1[out]"
+        # Prüfe Abtastrate aus der Modell-JSON (16000 Hz für low, 22050 Hz für medium/high)
+        sample_rate = "16000" if "-low.onnx" in MODEL_PATH else "22050"
 
-        subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "quiet"] + inputs + ["-filter_complex", fc, "-map", "[out]", RAM_FINAL_WAV],
-            check=False
+        subprocess.run([
+            "ffmpeg", "-y", "-loglevel", "quiet",
+            "-f", "s16le", "-ar", sample_rate, "-ac", "1", "-i", RAM_RAW,
+            "-ar", "44100", "-ac", "2", RAM_VOICE_WAV
+        ], check=False)
+
+        dur = get_wav_duration(RAM_VOICE_WAV)
+        fade_in = min(0.16, dur * 0.20)
+        fade_out = min(0.28, dur * 0.25)
+        fade_out_start = max(0.0, dur - fade_out)
+
+        # Kein agate, keine Überbetonung bei 3.1 kHz — stattdessen weiche K-Glättung (3.8 kHz) & warme 180 Hz
+        af_natural = (
+            "equalizer=f=180:width_type=o:width=1.8:g=2.5,"
+            "equalizer=f=3800:width_type=o:width=1.2:g=-2.4,"
+            "lowpass=f=7200,"
+            "alimiter=limit=0.82:attack=15:release=120,"
+            f"afade=t=in:st=0:d={fade_in:.3f}:curve=qsin,"
+            f"afade=t=out:st={fade_out_start:.3f}:d={fade_out:.3f}:curve=qsin,"
+            "adelay=150|150,"
+            "apad=pad_dur=0.25"
         )
 
-        # Durchgehender Kanal: Kein Mic-Mute mehr, sondern saubere Vollduplex-Wiedergabe
-        play_cmd = f'aplay --buffer-time=300000 -q "{RAM_FINAL_WAV}"'
+        subprocess.run([
+            "ffmpeg", "-y", "-loglevel", "quiet",
+            "-i", RAM_VOICE_WAV,
+            "-af", af_natural,
+            RAM_FINAL_WAV
+        ], check=False)
+
+        play_target = RAM_FINAL_WAV if os.path.exists(RAM_FINAL_WAV) else RAM_VOICE_WAV
+        play_cmd = f'aplay --buffer-time=300000 -q "{play_target}"'
         subprocess.Popen(["bash", "-c", play_cmd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True
 
-    subprocess.Popen(["spd-say", "-l", "de", "-t", "female1", "-r", "-5", " ".join(phrases)],
+    subprocess.Popen(["spd-say", "-l", "de", "-t", "female1", "-r", "-5", flowing],
                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return False
 
 if __name__ == "__main__":
     speak_mika_character(
-        "Jetzt bleibt unser Kanal durchgehend und beidseitig offen. "
-        "Kein Ein- und Ausschalten mehr — meine Stimme fließt ruhig und ununterbrochen zu dir."
+        "Hör jetzt einmal genau auf das K in Wörtern wie Klarheit, Klang, Kraft und Ruhe. "
+        "Mit der richtigen Abtastrate und ohne künstliches Gate klingt jedes K ganz natürlich und weich."
     )
