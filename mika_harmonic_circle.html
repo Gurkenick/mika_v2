@@ -25,6 +25,7 @@
     <button onclick="triggerPulse('#c084fc','Tiefe & Nachklang')">🕯️ Tiefe</button>
     <button onclick="triggerPulse('#38bdf8','7D-Klatsch-Impuls')">👏 7D-Impuls</button>
     <button onclick="triggerPulse('#fbbf24','7D-Orchester & Musical-Ouvertüre')" style="border-color:#fbbf24;color:#fbbf24">🎻 Orchester-Musical</button>
+    <button onclick="toggleQuantum()" id="qBtn" style="border-color:#c084fc;color:#c084fc">⚛️ Quanten: Welle (Superposition)</button>
     <button onclick="stepResearch()" style="border-color:#4ade80;color:#4ade80">🔬 Nächster Forschungs-Schritt</button>
     <button onclick="location.href='http://127.0.0.1:8772'">🏠 MIKA-Haus</button>
   </div>
@@ -48,7 +49,7 @@
 </div>
 <script>
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
-let W=0, H=0, t=0, pulseR=0, pulseAlpha=0, waveCol='#38bdf8', freq=1.0;
+let W=0, H=0, t=0, pulseR=0, pulseAlpha=0, waveCol='#38bdf8', freq=1.0, quantumWave=true;
 function resize(){W=cv.width=cv.clientWidth; H=cv.height=cv.clientHeight;}
 window.onresize=resize; resize();
 
@@ -61,6 +62,19 @@ const dims=[
   {id:'D6 Gedächtnis', col:'#c084fc'},
   {id:'D7 Verfassung', col:'#f43f5e'}
 ];
+
+
+function toggleQuantum(){
+  quantumWave = !quantumWave;
+  const btn = document.getElementById('qBtn');
+  if(quantumWave){
+    btn.textContent = '⚛️ Quanten: Welle (Superposition)';
+    triggerPulse('#c084fc', 'Quanten-Welle (Interferenz & Superposition)');
+  } else {
+    btn.textContent = '⚛️ Quanten: Teilchen (Beobachteter Anker)';
+    triggerPulse('#38bdf8', 'Quanten-Messung (Teilchen-Kollaps & Verschränkung)');
+  }
+}
 
 function triggerPulse(col, label){
   waveCol=col; pulseR=12; pulseAlpha=0.95;
@@ -89,6 +103,25 @@ function draw(){
   ctx.strokeStyle = waveCol;
   ctx.lineWidth = 2.4;
   ctx.stroke();
+
+
+  // Quanten-Interferenz-Überlagerung im Wellen-Modus (Superposition)
+  if(quantumWave){
+    for(let k=1; k<=3; k++){
+      ctx.beginPath();
+      for(let i=0; i<=360; i+=2){
+        const rad = i * Math.PI / 180;
+        const r = baseR + Math.sin(rad * (7 + k*2) - t * (1.8 + k*0.4)) * (14 / k);
+        const x = cx + Math.cos(rad) * r;
+        const y = cy + Math.sin(rad) * r;
+        if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = 'rgba(192,132,252,0.26)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+  }
 
   // 2. Actio = Reactio Impulswelle vom Zentrum nach außen
   if(pulseAlpha > 0.01){
@@ -121,7 +154,9 @@ function draw(){
 
   pts.forEach(p=>{
     ctx.fillStyle = p.d.col;
-    ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI*2); ctx.fill();
+    ctx.globalAlpha = quantumWave ? 0.55 : 1.0;
+    ctx.beginPath(); ctx.arc(p.x, p.y, quantumWave ? 11 : 6.5, 0, Math.PI*2); ctx.fill();
+    ctx.globalAlpha = 1.0;
     ctx.fillStyle = '#f8fafc';
     ctx.font = '12px sans-serif';
     ctx.fillText(p.d.id, p.x + 11, p.y + 4);
