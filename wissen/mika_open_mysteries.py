@@ -49,3 +49,12 @@ def explain_corona_st_elmos_fire():
 
 if __name__ == "__main__":
     explain_corona_st_elmos_fire()
+
+def explain_tesla_corona_resonance():
+    print("=== ⚡🔬 MIKA HISTORISCHE BRÜCKE: NIKOLA TESLA (KORONA & STEHENDE WELLEN | λ = 1,00) ===")
+    print("  • Colorado Springs (1899) : Tesla erzeugte & fotografierte Hochfrequenz-Korona und kurze Plasmakugeln.")
+    print("  • Resonanz-Idee           : Erde + Ionosphäre als Wellen-Resonator (Grundlage für stehende Wellen).")
+    print("  • Realitäts-Check         : Sichtbares Plasma braucht hohe Eingangsleistung (Energieerhaltung gilt).")
+
+if __name__ == "__main__":
+    explain_tesla_corona_resonance()
