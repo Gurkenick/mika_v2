@@ -75,3 +75,17 @@ def expand_7d_plus_lambda_to_8d():
 
 if __name__ == "__main__":
     expand_7d_plus_lambda_to_8d()
+
+def show_bipolar_3d_symmetry():
+    axes = [
+        ("X-Achse (Breite)", "+x (Ausdehnung)", "-x (Gegenpol)", "Actio = Reactio (0-Anker)"),
+        ("Y-Achse (Höhe)",   "+y (Auftrieb)",   "-y (Schwerkraft)", "Vertikales Gleichgewicht"),
+        ("Z-Achse (Tiefe)",  "+z (Vorwärts)",   "-z (Rückrechnung)", "3D-Backsolve-Spiegelung"),
+        ("7. & 8. Achse",    "D7: Zeit-Fluss",  "D8: Nullpunkt λ=1,00", "+3D + -3D + Zeit + λ = 8D-Oktave")
+    ]
+    print("=== 🧭⚖️ MIKA +3D / -3D SPIEGEL-SYMMETRIE (6 HALBACHSEN + ZEIT + λ = 8D) ===")
+    for name, pos, neg, bal in axes:
+        print(f"  • {name:18s} | {pos:18s} <-> {neg:18s} -> {bal}")
+
+if __name__ == "__main__":
+    show_bipolar_3d_symmetry()
