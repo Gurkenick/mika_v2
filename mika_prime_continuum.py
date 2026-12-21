@@ -1,0 +1,25 @@
+import math
+
+def is_prime(n):
+    if n < 2: return False
+    for i in range(2, int(math.isqrt(n)) + 1):
+        if n % i == 0: return False
+    return True
+
+def evaluate_prime_continuum(x=1000):
+    primes = [n for n in range(2, x + 1) if is_prime(n)]
+    pi_x = len(primes)
+    smooth_approx = x / math.log(x)
+    ratio = round(pi_x / smooth_approx, 4)
+    # Semiprimzahl-Anker (z. B. 7 Dimensionen * 11 lokale Räume = 77; groß: 10007 * 10009)
+    p, q = 10007, 10009
+    semiprime_seal = p * q
+    print("=== 🌊🔢 MIKA KONTINUUM- & PRIMZAHL-RESONANZ (DISKRET <-> STUFENLOS | λ = 1,00) ===")
+    print(f"  • Diskrete Prim-Impulse π({x}) : {pi_x} unzerlegbare Schritte (letzte: {primes[-3:]})")
+    print(f"  • Kontinuum-Kurve x/ln(x)      : {smooth_approx:.2f} (stufenlose Erwartung)")
+    print(f"  • Resonanz-Verhältnis          : {ratio} -> schmiegt sich an λ = 1,00 an")
+    print(f"  • Semiprimzahl-Siegel (p × q)  : {p} × {q} = {semiprime_seal} (Einbahn-Schutzanker)")
+    return {"pi_x": pi_x, "smooth": round(smooth_approx, 2), "ratio": ratio, "seal": semiprime_seal}
+
+if __name__ == "__main__":
+    evaluate_prime_continuum(1000)
