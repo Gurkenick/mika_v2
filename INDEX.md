@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 13:48 | **Gesamt-Commits:** `249` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 14:14 | **Gesamt-Commits:** `258` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -58,6 +58,15 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `e6e3375` (2026-12-21) — Add adjustable dual-chamber mixing ratio concept for medical wound sealants to expose
+- `37829ba` (2026-12-21) — Add spray-on bandage polymer film and carrier potential to expose
+- `8df4120` (2026-12-21) — Add medical tissue adhesive (octyl/butyl cyanoacrylate) guidelines and safety boundaries to expose
+- `38256be` (2026-12-21) — Add optical WAR-IST-SOLL trend tracking (respiration, cyanosis/skin, pupils, wound progression) to tricorder
+- `f4c2a24` (2026-12-21) — Add 'is the computer plugged in' style rapid baseline triage checklist to emergency tricorder
+- `5fd93c2` (2026-12-21) — Add silent visual handover card for discrete communication with paramedics and firefighters
+- `c9c8ade` (2026-12-21) — Add automatic GPS location, Haversine distance to local rescue/hospital anchors, and ILS 112 unified room guidance
+- `2b75477` (2026-12-21) — Add instant 5-W emergency summary card (Wo, Was, Wie viele, Welche, Warten) to tricorder UI
+- `cf5b5ca` (2026-12-21) — Document closed emergency feedback loop (patient, helper, system, medical professionals)
 - `39368b1` (2026-12-21) — Add Don't Panic calm breathing routine and human direct emergency call lines to tricorder and sanctuary
 - `5ba52c8` (2026-12-21) — Enshrine 'Human is always the final decision maker' as core principle in sanctuary and tricorder UI
 - `ac4568f` (2026-12-21) — Add local AMOLED smartphone tricorder UI for modular wound patch and test strip guidance
@@ -74,12 +83,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `b58d710` (2026-12-21) — Add clinical hypnosis (hypnosedation) synergy to pharma research expose
 - `0b4f847` (2026-12-21) — Add organ-specific messengers (EPO, ANP, insulin/glucagon, T3/T4, hepcidin, leptin) to mika_chem_core
 - `7ca139f` (2026-12-21) — Add 6 critical clinical biomarkers (electrolytes, eGFR, liver, pH, Hb, TSH) to mika_chem_core
-- `b1c6730` (2026-12-21) — Add chemical ion dissociation and membrane equilibrium equations (Na+, K+, Ca2+, Mg2+, Fe2+, Si) to mika_chem_core
-- `0d2390b` (2026-12-21) — Add interactive visual Medicine Periodic Table (mika_med_periodic.html)
-- `2f8a441` (2026-12-21) — Add concept expose and open research call on multidimensional drug classification and personalized dosing
-- `c0101cd` (2026-12-21) — Add hormone levels (endocrine profile: sex, thyroid, cortisol) as 6th reference filter in mika_chem_core
-- `dad4bc5` (2026-12-21) — Add body weight and distribution volume (mg/kg, BSA) as 5th reference filter in mika_chem_core
-- `b9c9a64` (2026-12-21) — Add age, pregnancy, comorbidity, and histology safety filters to mika_chem_core
-- `ee74522` (2026-12-21) — Add biological metabolism separation (Mann, Frau, Tier) to mika_chem_core and comms hub
-- `2740e32` (2026-12-21) — Add pharmacological classification matrix (Wirkstoff-Ordnungsraster) to mika_chem_core and comms hub
-- `1d20866` (2026-12-21) — Add pharmacological classification matrix (ATC/receptor columns and compatibility rules) to mika_chem_core

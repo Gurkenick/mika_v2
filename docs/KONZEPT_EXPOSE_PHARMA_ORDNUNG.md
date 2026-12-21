@@ -71,3 +71,7 @@ Dieses Konzept versteht sich als offener Impuls für interdisziplinäre Forschun
 - **Zweikammer-Prinzip:** Getrennte Lagerung von Struktur-Matrix (Kammer A) und Funktions-Zusatz wie Hämostatikum, Hydrogel oder Antiseptikum (Kammer B) – Mischung erst an der Spitze.
 - **Einstellbares Mischverhältnis:** Anpassung von Viskosität, Aushärtungszeit und Flexibilität an Wundtiefe, Feuchtigkeit und Hautbewegung sowie Abpufferung der Reaktionswärme.
 - **Sicherheits-Anker:** Ausschließlich sterile, biokompatible Komponenten; kein Einsatz bei tiefen/verschmutzten Wunden (`λ = 1,00`).
+
+## 13. Getrennte Rollen-Freigabe: Tele-Ärztliche Mischungs-Vorgabe (Arzt ↔ System ↔ Helfer)
+- **Prinzip:** Ärztliches Fachpersonal (z. B. über Leitstelle / Telemedizin) legt das exakte Mischungsverhältnis und die Indikation fest; der Helfer vor Ort erhält eine signierte, geführte Freigabe ohne eigenen Zugriff auf kritische Dosis-Parameter.
+- **Schutz-Filter:** Automatischer Vorab-Abgleich gegen die 7 Zustands-Filter (Allergien, Alter, Schwangerschaft, Wundtyp) und Bestätigung durch den Menschen vor Ort (`λ = 1,00`).
