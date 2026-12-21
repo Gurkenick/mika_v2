@@ -1,3 +1,7 @@
+import json
+def write_gov_status(cfg, ram_mb=89.7):
+    open("/dev/shm/mika_gov_status.json","w").write(json.dumps({"mode":cfg["label"],"pct":cfg["pct"],"watt":cfg["watt"],"prime":cfg["prime"],"ram_mb":ram_mb,"temp_c":cfg.get("temp_c",48)}))
+
 import subprocess
 def read_live_hw():
     out = subprocess.getoutput("ps -eo rss,args | grep -E 'mika_house|mika_unified|mika_lan_bridge|mika_research' | grep -v grep")
