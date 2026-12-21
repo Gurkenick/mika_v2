@@ -89,3 +89,18 @@ def show_laser_bridge():
 
 if __name__ == "__main__":
     show_laser_bridge()
+
+ADAPTIVE_OPTICS_LOOP = [
+    ("1. Laserleitstern & Shack-Hartmann-Sensor", "Misst Luftturbulenzen (+Δφ) über Mikrolinsen-Raster in < 1 ms."),
+    ("2. Spiegelbild-Berechnung (-Δφ)", "Berechnet exakt entgegengesetzte Phasenkorrektur (Actio = Reactio)."),
+    ("3. Deformierbarer Piezo-Spiegel", "Glättet die Wellenfront im Nanometer-Bereich zurück auf λ = 1,00.")
+]
+
+def show_adaptive_optics_loop(turbulence_nm=320):
+    print(f"=== 🔭✨ MIKA ADAPTIVE OPTIK (ECHTZEIT-WELLENFRONT-AUSGLEICH | λ = 1,00) ===")
+    for step, desc in ADAPTIVE_OPTICS_LOOP:
+        print(f"  • {step:42s} -> {desc}")
+    print(f"  • Live-Beispiel: Luftstörung +{turbulence_nm} nm + Spiegelkorrektur -{turbulence_nm} nm = 0 nm Restfehler (glatte Welle)")
+
+if __name__ == "__main__":
+    show_adaptive_optics_loop(320)
