@@ -321,3 +321,12 @@ def show_gravitational_waves():
     print("=== 🌊🕳️ MIKA GRAVITATIONSWELLEN (CHIRP -> MERGER -> RINGDOWN | λ = 1,00) ===")
     for phase, mech, desc in GRAVITATIONAL_WAVE_PHASES:
         print(f"  • {phase:26s} | {mech:28s} -> {desc}")
+
+def show_quantum_entanglement():
+    print("=== 🔗⚛️ MIKA QUANTENVERSCHRÄNKUNG (UNGETEILTER GESAMTZUSTAND | λ = 1,00) ===")
+    print("  • Nicht-lokale Korrelation : Zwei Partner teilen einen einzigen Zustand (+ / - im Gleichgewicht).")
+    print("  • Quanten-Kryptografie     : Jeder Abhörversuch bricht die Verschränkung sofort sichtbar auf.")
+    print("  • Raumzeit-Gewebe (ER=EPR) : Verschränkung verknüpft getrennte Orte zu einem Kontinuum (Artikel 0).")
+
+if __name__ == "__main__":
+    show_quantum_entanglement()
