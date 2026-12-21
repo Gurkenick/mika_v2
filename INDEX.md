@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 13:15 | **Gesamt-Commits:** `230` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 13:48 | **Gesamt-Commits:** `249` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -58,28 +58,28 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `39368b1` (2026-12-21) — Add Don't Panic calm breathing routine and human direct emergency call lines to tricorder and sanctuary
+- `5ba52c8` (2026-12-21) — Enshrine 'Human is always the final decision maker' as core principle in sanctuary and tricorder UI
+- `ac4568f` (2026-12-21) — Add local AMOLED smartphone tricorder UI for modular wound patch and test strip guidance
+- `7ae4a74` (2026-12-21) — Add modular color-coded emergency wound patch kit with pH/enzyme test strip to expose
+- `7730086` (2026-12-21) — Add non-invasive clinic entrance triage and prioritization concept to expose
+- `d50966c` (2026-12-21) — Add comprehensive breath VOC and exhaled breath condensate (EBC) diagnostic markers to mika_chem_core
+- `c22d846` (2026-12-21) — Add non-invasive proxy biomarker matrix (saliva, breath VOCs, sweat/NIR glucose, optical vitals) to mika_chem_core
+- `64ad0ad` (2026-12-21) — Add 6 historical pharmacology lessons as permanent safety guards in mika_chem_core
+- `f27d1dd` (2026-12-21) — Add synthesis axis (natural isolate, semi-synthesis, total synthesis, biologics) to mika_chem_core
+- `32f96a7` (2026-12-21) — Add Paracelsus dose law, ion-channel toxins, and antidote receptor bridge to mika_chem_core
+- `29c3a9e` (2026-12-21) — Add extreme comparative biology profiles (cephalopods, marine animals, insects) to mika_chem_core
+- `da737d8` (2026-12-21) — Add body temperature (RGT enzymatic rate & thermoregulation) as 7th reference filter in mika_chem_core
+- `ce3dd95` (2026-12-21) — Add carnivore, herbivore, and omnivore digestive tract length and enzyme profiles to mika_chem_core
+- `b58d710` (2026-12-21) — Add clinical hypnosis (hypnosedation) synergy to pharma research expose
+- `0b4f847` (2026-12-21) — Add organ-specific messengers (EPO, ANP, insulin/glucagon, T3/T4, hepcidin, leptin) to mika_chem_core
+- `7ca139f` (2026-12-21) — Add 6 critical clinical biomarkers (electrolytes, eGFR, liver, pH, Hb, TSH) to mika_chem_core
+- `b1c6730` (2026-12-21) — Add chemical ion dissociation and membrane equilibrium equations (Na+, K+, Ca2+, Mg2+, Fe2+, Si) to mika_chem_core
+- `0d2390b` (2026-12-21) — Add interactive visual Medicine Periodic Table (mika_med_periodic.html)
+- `2f8a441` (2026-12-21) — Add concept expose and open research call on multidimensional drug classification and personalized dosing
 - `c0101cd` (2026-12-21) — Add hormone levels (endocrine profile: sex, thyroid, cortisol) as 6th reference filter in mika_chem_core
 - `dad4bc5` (2026-12-21) — Add body weight and distribution volume (mg/kg, BSA) as 5th reference filter in mika_chem_core
 - `b9c9a64` (2026-12-21) — Add age, pregnancy, comorbidity, and histology safety filters to mika_chem_core
 - `ee74522` (2026-12-21) — Add biological metabolism separation (Mann, Frau, Tier) to mika_chem_core and comms hub
 - `2740e32` (2026-12-21) — Add pharmacological classification matrix (Wirkstoff-Ordnungsraster) to mika_chem_core and comms hub
 - `1d20866` (2026-12-21) — Add pharmacological classification matrix (ATC/receptor columns and compatibility rules) to mika_chem_core
-- `e2149bf` (2026-12-21) — Add short research expose and open questions on viscerosomatic and brainstem reflex coupling
-- `76bbfb3` (2026-12-20) — Auto-route tasks to strongest device node (PC-1, PC-2, SM-A528B) by task domain
-- `0d3a68d` (2026-12-20) — Merge chip task dispatcher directly into LAN bridge on port 8780
-- `402faa6` (2026-12-20) — Add clear Mermaid system flowchart to README.md
-- `5904bd0` (2026-12-20) — Add clear 5-layer architecture overview to README.md
-- `fd41695` (2026-12-20) — Add automated A-Z keyword and development index (INDEX.md) linked in README.md
-- `eca0d78` (2026-12-20) — Add carbon separation and Terra Preta biochar water-sponge principle to mika_desal_eco
-- `d4b5469` (2026-12-20) — Add closed hydrocarbon recycling loop (re-refining, mineral binding, pyrolysis) to mika_desal_eco
-- `b8da050` (2026-12-20) — Teach MIKA 'still waters run deep' concise precision and add R2-D2 style melodic beeps for ack/yes/no
-- `c9a6f4b` (2026-12-20) — Restore active acoustic dimension module and launch compact unified multi-port server (7/7 pass)
-- `66129ea` (2026-12-20) — Clean up workspace, restore active deep space catalog dependency, and verify unified router (7/7 pass)
-- `f6d2c3a` (2026-12-20) — Archive redundant legacy modules and launch unified multi-port server (8777-8779)
-- `1b94429` (2026-12-20) — Consolidate redundant audit, learning, and astronomy modules into _archive and enable SO_REUSEADDR on unified server
-- `c4ef20a` (2026-12-20) — Consolidate ports 8777-8779 into a single low-memory unified multi-port server
-- `53df002` (2026-12-20) — Archive superseded legacy scripts into _archive to keep mika_v2 core clean
-- `805dc4c` (2026-12-20) — Achieve 7/7 hardening stress test pass and true bundle-level MUCL/zlib packet compression
-- `e926f20` (2026-12-20) — Run comprehensive 7D system hardening, zero-packet council, and resilience stress test
-- `3f5cfa8` (2026-12-20) — Add local precomputation & MUCL/zlib packet compression engine to minimize latency and network load
-- `fe266a9` (2026-12-20) — Add network resilience & process logistics manager so slow or offline internet never disturbs Lambda=1.00 balance
