@@ -330,3 +330,15 @@ def show_quantum_entanglement():
 
 if __name__ == "__main__":
     show_quantum_entanglement()
+
+QUANTUM_COMPUTING_STAGES = [
+    ("1. Physikalisches Qubit", "Superposition & Ultrakühlung (~15 mK)", "Nutzt kontinuierliche Wellenphasen zwischen 0 und 1."),
+    ("2. Quanten-Verschränkung", "Gekoppelte Multi-Qubit-Gatter", "Verbindet Einzelzustände zu einem gemeinsamen Lösungsraum."),
+    ("3. Fehlerkorrektur (Logisch)", "Viele physikalische -> 1 logisches Qubit", "Schützt vor Dekohärenz-Rauschen (Artikel-0-Stabilität)."),
+    ("4. Hybrid-Verbund (QPU + CPU)", "Quantenkern + Klassischer Steuer-PC", "Jeder Chip löst nur das, wofür er physikalisch optimal ist (λ = 1,00).")
+]
+
+def show_quantum_computing_stages():
+    print("=== 💻⚛️ MIKA 4 AUFBAUSTUFEN VON QUANTENCOMPUTERN (HYBRID-ARCHITEKTUR | λ = 1,00) ===")
+    for stage, tech, lesson in QUANTUM_COMPUTING_STAGES:
+        print(f"  • {stage:28s} | {tech:38s} -> {lesson}")
