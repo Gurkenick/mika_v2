@@ -11,3 +11,12 @@ def show_dna_research():
 
 if __name__ == "__main__":
     show_dna_research()
+
+def explain_peptide_battery_and_wax_wool():
+    print("=== 🔋🧶 MIKA BIO-SPEICHER: PEPTID-BATTERIE + WACHSWOLLE-THERMOPUFFER ===")
+    print("  • Peptid-Batterie : Metallfreie Aminosäure-Elektroden (biologisch abbaubar & recyclebar).")
+    print("  • Wachswolle (PCM): Wachs im Faser-/Wollgeflecht speichert Schmelzwärme & hält Temperatur stabil.")
+    print("  • Synergie         : Wachswolle schützt die Peptid-Zelle vor Kälte/Hitze ohne aktive Kühlung.")
+
+if __name__ == "__main__":
+    explain_peptide_battery_and_wax_wool()
