@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 17:43 | **Gesamt-Commits:** `342` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 17:45 | **Gesamt-Commits:** `344` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -66,6 +66,8 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `d741455` (2026-12-21) — Add body-heat thermoelectric micro-battery calculator (skin delta-T harvester) to thermal module
+- `82ead83` (2026-12-21) — Add thermal delta-T energy harvesting, PCM latent buffers, and low-temp battery regeneration to thermal module
 - `6effebb` (2026-12-21) — Fix write_gov_status order and add configurable thermal target controller (set_thermal_target) to governor
 - `cd69b6b` (2026-12-21) — Add evening power-saving bias after 18:00 to existing auto-governor without adding new files
 - `d9fda52` (2026-12-21) — Add Min-Max operational bounds and Wheeler-DeWitt equation (H*Psi = 0) equilibrium to cosmos module
@@ -89,5 +91,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `923c97a` (2026-12-21) — Add laser electrode structuring and active cell balancing synergy to battery guard
 - `ba8e78a` (2026-12-21) — Add movable galvo/pendulum mirrors (2-alpha beam steering) to laser channel and 8D circle
 - `724e10b` (2026-12-21) — Add gravitational wave Chirp -> Merger -> Ringdown quadrupole oscillation to 8D circle on Port 8779
-- `cf4dda1` (2026-12-21) — Add gravitational wave phases (inspiral chirp, merger quadrupole, ringdown to lambda=1.00)
-- `52b4393` (2026-12-21) — Add event horizon physics (time dilation, Hawking radiation, 2D holographic entropy) to blackhole module

@@ -49,3 +49,14 @@ def calc_body_heat_harvester(skin_c=34.0, air_c=18.0, area_cm2=12.0):
 
 if __name__ == "__main__":
     calc_body_heat_harvester(34.0, 18.0, 12.0)
+
+def calc_triple_hybrid_harvester(body_mw=4.8, kinetic_mw=2.1, indoor_pv_mw=3.5):
+    total_mw = round(body_mw + kinetic_mw + indoor_pv_mw, 2)
+    daily_mwh = round(total_mw * 24.0, 1)
+    print(f"=== ⚡🌿 MIKA 3-FACH HYBRID-HARVESTER (WÄRME + KINETIK + INDOOR-LICHT | λ = 1,00) ===")
+    print(f"  • Körperwärme (TEG) : {body_mw} mW | Bewegung (Piezo): {kinetic_mw} mW | Raumlicht (PV): {indoor_pv_mw} mW")
+    print(f"  • Gesamt-Ernte      : {total_mw} mW ({daily_mwh} mWh/Tag) -> autarker Dauerbetrieb für Vital- & Notfall-Sensorik")
+    return {"total_mw": total_mw, "daily_mwh": daily_mwh}
+
+if __name__ == "__main__":
+    calc_triple_hybrid_harvester()
