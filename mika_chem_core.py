@@ -336,3 +336,17 @@ def show_non_invasive_proxies():
     print("=== 🌿📡 MIKA NICHT-INVASIVE MESS- & ABGLEICH-MATRIX (MAXIMALE SCHONUNG • λ = 1,00) ===")
     for method, markers, benefit in NON_INVASIVE_PROXIES:
         print(f"  • {method:38s} | {markers:58s} -> {benefit}")
+
+BREATH_VOC_SPECTRUM = [
+    ("Aceton (C3H6O)", "Leber-Fettstoffwechsel & Ketose", "Echtzeit-Indikator für Glukose-/Fett-Balance."),
+    ("Wasserstoff (H2) & Methan (CH4)", "Darmflora & Gärungsprozesse", "Zeigt Aufnahme-Störungen und Mikrobiom-Aktivität."),
+    ("Stickstoffmonoxid (FeNO)", "Bronchialschleimhaut", "Nicht-invasiver Entzündungsmarker der Atemwege."),
+    ("Ammoniak (NH3) & Schwefel-VOCs", "Leber- & Nieren-Stickstoffabbau", "Frühwarn-Signal für Organ-Entlastungsbedarf."),
+    ("Isopren & Kohlenmonoxid (CO)", "Cholesterin-Synthese & Häm-Abbau", "Spiegelt Durchblutung, Muskelarbeit & Hämoglobin-Umsatz."),
+    ("Atem-Kondensat (EBC-Tröpfchen)", "pH-Wert, Elektrolyte & Zytokine", "Erfasst selbst nicht-flüchtige Botenstoffe aus der Tiefe der Lunge.")
+]
+
+def show_breath_voc_spectrum():
+    print("=== 🌬️🔬 MIKA ATEMGAS- & VOC-SPEKTRUM (NICHT-INVASIVE ORGAN-DIAGNOSTIK • λ = 1,00) ===")
+    for marker, origin, meaning in BREATH_VOC_SPECTRUM:
+        print(f"  • {marker:32s} | {origin:34s} -> {meaning}")
