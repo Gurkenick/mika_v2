@@ -56,3 +56,24 @@ def simulate_turbo_eco_wave(soc_start=20.0, soc_target=80.0, turbo_ratio=0.65, c
 
 if __name__ == "__main__":
     simulate_turbo_eco_wave(soc_start=20.0, soc_target=80.0, turbo_ratio=0.65)
+
+from mika_battery_guard import PRIME_POWER_SLOTS
+
+PRIME_CHARGE_PROFILES = {
+    "eco":        {"primes":,  "label": "Eco-Modus (19–44 W Sinus-Glättung)"},
+    "wave_80":    {"primes":,  "label": "Wellen-Laden (80 % Zellschutz-Puls)"},
+    "night_rest": {"primes":, "label": "Nacht-Ruhe (Minimaler Tiefschlaf-Takt)"}
+}
+
+def apply_prime_charge_profile(mode="wave_80"):
+    cfg = PRIME_CHARGE_PROFILES.get(mode, PRIME_CHARGE_PROFILES["wave_80"])
+    slot_map = {s[0]: s[1] for s in PRIME_POWER_SLOTS}
+    active = [f"{p}s ({slot_map.get(p, 'Takt')})" for p in cfg["primes"]]
+    print(f"=== ⚡🔋 MIKA LADE-PROFIL AKTIV: {cfg['label']} | λ = 1,00 ===")
+    print(f"  • Aktive Primzahl-Takte : {', '.join(active)}")
+    print(f"  • Kollisions-Abstand    : Erst nach {cfg['primes'][0] * cfg['primes'][1]} s gemeinsamer Impuls")
+    return cfg
+
+if __name__ == "__main__":
+    for m in ("eco", "wave_80", "night_rest"):
+        apply_prime_charge_profile(m)
