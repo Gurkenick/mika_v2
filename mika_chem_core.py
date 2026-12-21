@@ -271,3 +271,7 @@ def show_diet_tract_profiles():
     print("=== 🦁🌿🐷 MIKA ERNÄHRUNGSTYP- & VERDAUUNGSTRAKT-PROFILE (KARNIVORE • HERBIVORE • OMNIVORE) ===")
     for dtype, anatomy, rule in DIET_TRACT_PROFILES:
         print(f"  • {dtype:38s} | {anatomy:78s} -> {rule}")
+
+PATIENT_STATE_FILTERS.append(
+    ("7. Körpertemperatur (Thermik-Taktgeber • RGT-Regel)", "Steuert Enzymgeschwindigkeit (Fieber vs. Unterkühlung & Arten-Grundwärme 37 °C vs. 41 °C).", "Dosisanpassung bei Hypothermie/Narkose, Fieber & wechselwarmen/warmblütigen Arten (λ = 1,00).")
+)
