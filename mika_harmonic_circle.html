@@ -6,14 +6,16 @@
 <button onclick="forces=!forces">⚛ 4 Grundkräfte</button>
 <button onclick="dark=!dark">🕳️ Dunkle Schale ein/aus</button>
 <button onclick="focusMode=(focusMode+1)%3">🎯 Fokus-Strahl</button>
+<button onclick="attrOn=!attrOn">🌀 Seltsamer Attraktor</button>
 <script>
 const ctx=c.getContext('2d'),d=[['D1 Energie','#38bdf8'],['D2 Thermik','#fb923c'],['D3 Takt','#a78bfa'],['D4 Klang','#34d399'],['D5 Mobil','#f472b6'],['D6 Speicher','#facc15'],['D7 Verfassung','#2dd4bf']],f=['Gravitation','Elektromagnetismus','Starke Kraft','Schwache Kraft'];
-let imp=0,forces=true,dark=true,focusMode=1;(function loop(){const t=Date.now()*0.001,b=Math.sin(t*1.017);ctx.clearRect(0,0,500,500);
+let imp=0,forces=true,dark=true,focusMode=1,attrOn=true,ax=0.1,ay=0,az=0,pts=[];(function loop(){const t=Date.now()*0.001,b=Math.sin(t*1.017);ctx.clearRect(0,0,500,500);
 if(dark){ctx.setLineDash([5,5]);ctx.beginPath();ctx.arc(250,250,238+b*4,0,6.29);ctx.strokeStyle='#818cf8';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#a5b4fc';ctx.font='10px sans-serif';ctx.fillText('🌌 Äußere Kosmos-Schale: 27% Dunkle Materie • 68% Dunkle Energie • 5% Sichtbar',72,22);ctx.setLineDash([]);}
 for(let i=6;i>=0;i--){const r=44+i*26+b*3+imp*Math.sin(t*5+i)*Math.pow(-1,i)/(i+1.5)*22;ctx.beginPath();ctx.arc(250,250,r,0,6.29);ctx.strokeStyle=d[i][1];ctx.lineWidth=2;ctx.stroke();ctx.fillStyle=d[i][1];ctx.font='10px sans-serif';ctx.fillText(d[i][0],254,250-r+11);}
 if(forces)f.forEach((n,i)=>{const a=t*0.4+i*1.57,x=250+Math.cos(a)*125,y=250+Math.sin(a)*125;ctx.fillStyle='#f8fafc';ctx.fillText('⚛ '+n,x-25,y);});
 if(focusMode===1){ctx.strokeStyle="#38bdf888";ctx.lineWidth=1.5;for(let k=-2;k<=2;k++){const y=250+k*14;ctx.beginPath();ctx.moveTo(250,y);ctx.lineTo(485,y);ctx.stroke();}ctx.fillStyle="#38bdf8";ctx.fillText("🎯 Parabol-Parallelstrahl (+3D)",315,215);}
 if(focusMode===2){ctx.strokeStyle="#fbbf2488";ctx.lineWidth=1.5;for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(150,250);ctx.quadraticCurveTo(250,250+k*55,350,250);ctx.stroke();}ctx.fillStyle="#fbbf24";ctx.fillText("🎯 Ellipsoid-Fokus (F1 -> F2)",265,190);}
+if(attrOn){for(let s=0;s<3;s++){const dx=10*(ay-ax)*0.006,dy=(ax*(28-az)-ay)*0.006,dz=(ax*ay-(8/3)*az)*0.006;ax+=dx;ay+=dy;az+=dz;pts.push([250+ax*5.2,295-az*3.1]);if(pts.length>220)pts.shift();}ctx.strokeStyle="#f472b6aa";ctx.lineWidth=1.4;ctx.beginPath();pts.forEach((pt,idx)=>idx?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.stroke();}
 ctx.beginPath();ctx.arc(250,250,22+b*2,0,6.29);ctx.fillStyle='#0ea5e933';ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#fff';ctx.fillText('D8:λ=1',232,253);imp*=0.985;requestAnimationFrame(loop);})();
 </script><div id="govBar" style="max-width:460px;margin:8px auto;padding:7px 12px;background:#0b1324;border:1px solid #2dd4bf;border-radius:10px;font-size:12px;color:#a5f3fc">🎚️ Auto-Regler: Lade Live-Status...</div>
 <script>setInterval(()=>fetch("/gov").then(r=>r.json()).then(g=>{govBar.innerHTML=`🎚️ <strong>${g.mode}</strong> • ${g.pct}% (~${g.watt}) • Takt ${g.prime}s • RAM ${g.ram_mb} MB`;}).catch(()=>{}),3000);</script>
@@ -22,6 +24,7 @@ ctx.fillText(d[i][0],254,250-r+11);}
 if(forces)f.forEach((n,i)=>{const a=t*0.4+i*1.57,x=250+Math.cos(a)*125,y=250+Math.sin(a)*125;ctx.fillStyle='#f8fafc';ctx.fillText('⚛ '+n,x-25,y);});
 if(focusMode===1){ctx.strokeStyle="#38bdf888";ctx.lineWidth=1.5;for(let k=-2;k<=2;k++){const y=250+k*14;ctx.beginPath();ctx.moveTo(250,y);ctx.lineTo(485,y);ctx.stroke();}ctx.fillStyle="#38bdf8";ctx.fillText("🎯 Parabol-Parallelstrahl (+3D)",315,215);}
 if(focusMode===2){ctx.strokeStyle="#fbbf2488";ctx.lineWidth=1.5;for(let k=-2;k<=2;k++){ctx.beginPath();ctx.moveTo(150,250);ctx.quadraticCurveTo(250,250+k*55,350,250);ctx.stroke();}ctx.fillStyle="#fbbf24";ctx.fillText("🎯 Ellipsoid-Fokus (F1 -> F2)",265,190);}
+if(attrOn){for(let s=0;s<3;s++){const dx=10*(ay-ax)*0.006,dy=(ax*(28-az)-ay)*0.006,dz=(ax*ay-(8/3)*az)*0.006;ax+=dx;ay+=dy;az+=dz;pts.push([250+ax*5.2,295-az*3.1]);if(pts.length>220)pts.shift();}ctx.strokeStyle="#f472b6aa";ctx.lineWidth=1.4;ctx.beginPath();pts.forEach((pt,idx)=>idx?ctx.lineTo(pt[0],pt[1]):ctx.moveTo(pt[0],pt[1]));ctx.stroke();}
 ctx.beginPath();ctx.arc(250,250,22+b*2,0,6.29);ctx.fillStyle='#0ea5e933';ctx.fill();ctx.strokeStyle='#fff';ctx.stroke();ctx.fillStyle='#fff';ctx.fillText('D8:λ=1',232,253);imp*=0.985;requestAnimationFrame(loop);})();
 </script><div id="govBar" style="max-width:460px;margin:8px auto;padding:7px 12px;background:#0b1324;border:1px solid #2dd4bf;border-radius:10px;font-size:12px;color:#a5f3fc">🎚️ Auto-Regler: Lade Live-Status...</div>
 <script>setInterval(()=>fetch("/gov").then(r=>r.json()).then(g=>{govBar.innerHTML=`🎚️ <strong>${g.mode}</strong> • ${g.pct}% (~${g.watt}) • Takt ${g.prime}s • RAM ${g.ram_mb} MB`;}).catch(()=>{}),3000);</script>
