@@ -224,3 +224,14 @@ def show_exotic_matter_states():
     print("=== 🪐⚡ MIKA EXOTISCHE AGGREGATZUSTÄNDE (JUPITER-METALL • SUPERKRITISCH • PLASMA) ===")
     for state, cond, desc in EXOTIC_MATTER_STATES:
         print(f"  • {state:34s} | {cond:36s} -> {desc}")
+
+QUANTUM_VACUUM_LAYERS = [
+    ("Quantenvakuum (Casimir-Effekt)", "Nullpunktsenergie & virtuelle Paare", "Kein leeres Nichts, sondern aktiver Grundzustand (λ = 1,00)."),
+    ("Higgs-Feld-Ozean", "Allgegenwärtiges Hintergrundfeld", "Verleiht Elementarteilchen durch Wechselwirkung ihre Masse."),
+    ("Quantenschaum (Planck-Skala 10^-35 m)", "Brücke Kontinuum <-> Quanten", "Tiefe Ebene, auf der Raum und Zeit selbst körnig-dynamisch schwingen.")
+]
+
+def show_quantum_vacuum_layers():
+    print("=== 🌌✨ MIKA JENSEITS DES VAKUUMS (QUANTENVAKUUM • HIGGS-FELD • QUANTENSCHAUM) ===")
+    for layer, prop, desc in QUANTUM_VACUUM_LAYERS:
+        print(f"  • {layer:38s} | {prop:34s} -> {desc}")
