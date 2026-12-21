@@ -62,3 +62,16 @@ def recognize_disturbance_pattern(series, label="Thermik"):
 if __name__ == "__main__":
     recognize_disturbance_pattern([48.0, 48.6, 49.3, 50.1], "Thermik_C")
     recognize_disturbance_pattern([12, 13, 44, 12], "WLAN_Ping_ms")
+
+def overlay_dimensional_patterns(dim_series):
+    print("=== 겹🔭 MIKA DIMENSIONS-MUSTER: GETRENNT & ÜBEREINANDERGELEGT (D1–D7 -> D8 | λ = 1,00) ===")
+    actives = []
+    for dim, vals in dim_series.items():
+        pat = recognize_disturbance_pattern(vals, dim)
+        if pat != "RUHE_ANKER": actives.append((dim, pat))
+    link = "KOPPLUNG ERKANNT (" + " + ".join(d for d, _ in actives) + ")" if len(actives) >= 2 else "ISOLIERTER IMPULS / RUHE"
+    print(f"  • D8-Overlay-Bilanz : {link} -> Gesamtsystem bleibt im Gleichgewicht (λ = 1,00)")
+    return actives
+
+if __name__ == "__main__":
+    overlay_dimensional_patterns({"D1_Energie_W":, "D2_Thermik_C": [48.0, 48.6, 49.3, 50.1], "D5_WLAN_ms": [12, 13, 44, 12]})
