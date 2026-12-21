@@ -60,9 +60,9 @@ if __name__ == "__main__":
 from mika_battery_guard import PRIME_POWER_SLOTS
 
 PRIME_CHARGE_PROFILES = {
-    "eco":        {"primes":,  "label": "Eco-Modus (19–44 W Sinus-Glättung)"},
-    "wave_80":    {"primes":,  "label": "Wellen-Laden (80 % Zellschutz-Puls)"},
-    "night_rest": {"primes":, "label": "Nacht-Ruhe (Minimaler Tiefschlaf-Takt)"}
+    "eco":        {"primes": [7, 13],  "label": "Eco-Modus (19–44 W Sinus-Glättung)"},
+    "wave_80":    {"primes": [7, 29],  "label": "Wellen-Laden (80 % Zellschutz-Puls)"},
+    "night_rest": {"primes": [29, 61], "label": "Nacht-Ruhe (Minimaler Tiefschlaf-Takt)"}
 }
 
 def apply_prime_charge_profile(mode="wave_80"):
