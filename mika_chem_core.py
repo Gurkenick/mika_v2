@@ -414,3 +414,19 @@ def show_venom_and_dose_principles():
 
 if __name__ == "__main__":
     show_venom_and_dose_principles()
+
+MOLECULAR_EXTREMES_BY_GENUS = [
+    ("Bakterien (Clostridium)", "Botulinumtoxin (~150 kDa Protein)", "Stärkstes bekanntes Naturgift (Nanogramm-Bereich) -> Medizin gegen Spastiken."),
+    ("Meeres-Algen / Anemonen", "Maitotoxin & Palytoxin",            "Größte Nicht-Protein-Moleküle -> steuern Na+/K+- & Ca2+-Zellpumpen."),
+    ("Kegelschnecke & Krake",   "Conotoxine & Tetrodotoxin (TTX)",   "Hunderte maßgeschneiderte Peptid-Schlüssel für einzelne Nervenkanäle."),
+    ("Frosch & Pitohui-Vogel",  "Batrachotoxin (Steroid-Alkaloid)",  "Aus Käfer-Nahrung angereichert -> in Gefangenschaft völlig ungiftig."),
+    ("Pilze & Pflanzen",        "Alpha-Amanitin & Rizin",            "Ring-Peptide überstehen Kochen & Magensäure (blockieren RNA-Synthese).")
+]
+
+def show_molecular_extremes():
+    print("=== 🧬🔬 MIKA MOLEKULARE EXTREME ÜBER ALLE GATTUNGEN ===")
+    for genus, mol, effect in MOLECULAR_EXTREMES_BY_GENUS:
+        print(f"  • {genus:24s} | {mol:32s} -> {effect}")
+
+if __name__ == "__main__":
+    show_molecular_extremes()
