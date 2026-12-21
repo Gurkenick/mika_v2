@@ -31,3 +31,12 @@ def explain_ball_lightning_visibility():
 
 if __name__ == "__main__":
     explain_ball_lightning_visibility()
+
+def explain_atmospheric_field_vs_knot():
+    print("=== ⚡🌐 MIKA SPANNUNGSFELD VS. PLASMAKNOTEN (DAUERFELD & IMPULS | λ = 1,00) ===")
+    print("  • Dauerfeld (immer da)   : ~100–150 V/m elektrisches Schönwetterfeld zwischen Erde und Ionosphäre.")
+    print("  • Gewitter-Verdichtung   : Steigt lokal auf >10.000 V/m -> bündelt Energie in Funken, Elmsfeuer oder Kugelblitzen.")
+    print("  • Einklang-Prinzip       : Das ruhige Grundfeld trägt ständig; sichtbare Entladung entsteht nur bei Spitzen.")
+
+if __name__ == "__main__":
+    explain_atmospheric_field_vs_knot()
