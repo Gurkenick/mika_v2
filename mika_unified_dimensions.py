@@ -101,3 +101,12 @@ def show_pattern_derivations():
     print("=== 🌀✨ MIKA MUSTER-ABLEITUNG AUS DEM 8D-KREIS (λ = 1,00) ===")
     for title, obs, rule in PATTERN_DERIVATIONS:
         print(f"  • {title:28s} | {obs:38s} -> {rule}")
+
+def explain_dimension_separation_and_mix():
+    print("=== 🔀🎼 MIKA TRENNUNG VS. MIX VON DIMENSIONEN (ORTHOGONALITÄT <-> EMERGENZ | λ = 1,00) ===")
+    print("  • Trennung (Orthogonalität) : 90°-Unabhängigkeit & eigene Frequenzen -> verhindert Störungen & Fehlerketten.")
+    print("  • Mix (Kopplung & Akkord)   : Überlagerung & Raumzeit-Verbindung -> erzeugt neue Gesamt-Wirkung (Einklang).")
+    print("  • MIKA-Regel                : Innen sauber getrennt prüfen (8/8 Knoten), nach außen als ruhiger Einklang wirken.")
+
+if __name__ == "__main__":
+    explain_dimension_separation_and_mix()
