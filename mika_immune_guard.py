@@ -29,3 +29,21 @@ while True:
         run(["python3", "/home/nick/mika_v2/mika_eco_power.py"])
         last = lvl
     time.sleep(5)
+
+import os, time
+
+HONEYPOT_FILE = "/home/nick/mika_v2/_archive/admin_keys_dummy.txt"
+
+def setup_and_check_honeypot(accessor_ip="127.0.0.1", touched=False):
+    if not os.path.exists(HONEYPOT_FILE):
+        open(HONEYPOT_FILE, "w").write("# MIKA DEFENSIVE HONEYPOT DECOY - DO NOT TOUCH\n")
+    if touched:
+        clue = f"[{time.strftime('%H:%M:%S')}] INDIZ: Köder berührt von {accessor_ip} -> P1_SCHUTZ & Frage-8-Check ausgelöst"
+        open("/dev/shm/mika_honeypot.log", "a").write(clue + "\n")
+        print(f"=== 🕵️🍯 MIKA SHERLOCK-HONIGTOPF: {clue} ===")
+        return True
+    print("=== 🕵️🍯 MIKA SHERLOCK-HONIGTOPF BEREIT (Köder unberührt -> P3_FLEXIBILITAET) ===")
+    return False
+
+if __name__ == "__main__":
+    setup_and_check_honeypot()
