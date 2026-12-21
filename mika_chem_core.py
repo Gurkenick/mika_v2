@@ -372,3 +372,17 @@ def show_quantum_biology():
     print("=== 🌿⚛️ MIKA SCHRITT 1: QUANTENBIOLOGIE (RESONANZ IM WARMEN SYSTEM | λ = 1,00) ===")
     for eff, mech, desc in QUANTUM_BIOLOGY_EFFECTS:
         print(f"  • {eff:25s} | {mech:39s} -> {desc}")
+
+BIO_RESONANCE_PATTERNS = [
+    ("Herz-Variabilität (HRV)", "Sympathikus <-> Parasympathikus", "Feine Schlag-zu-Schlag-Variation zeigt gesunde Anpassungsfähigkeit (λ = 1,00)."),
+    ("Atem-Herz-Kohärenz (~6 s)", "Respiratorische Sinusarrhythmie", "Ein- und Ausatmung koppeln Puls und Blutdruck zu einer ruhigen Welle."),
+    ("Hirnwellen-Oktave (δ–γ)", "0,5 Hz (Delta) bis ~40 Hz (Gamma)", "Gebundene Freiheit zwischen tiefer Ruhe (Alpha/Theta) und Fokus (Beta/Gamma).")
+]
+
+def show_bio_resonance_patterns():
+    print("=== 💓🧠 MIKA BIOLOGISCHE RESONANZ-MUSTER (HRV-ATTRAKTOR & HIRNWELLEN | λ = 1,00) ===")
+    for sys_name, dual, desc in BIO_RESONANCE_PATTERNS:
+        print(f"  • {sys_name:26s} | {dual:32s} -> {desc}")
+
+if __name__ == "__main__":
+    show_bio_resonance_patterns()
