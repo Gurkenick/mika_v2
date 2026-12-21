@@ -43,3 +43,11 @@ Dieses Konzept versteht sich als offener Impuls für interdisziplinäre Forschun
 - **Ablauf am Eingang:** Geschützte, lokale Messung (Atem-VOCs, Temperatur, SpO2, Puls) verknüpft mit anonymer Wartenummer (ohne Cloud-Speicherung).
 - **Nutzen & Leistungsersparnis:** Sofortige Priorisierung akuter Stoffwechsel- oder Atemwegs-Notfälle, Trennung von Infektionswegen und Entlastung des Labors von Routine-Blutabnahmen.
 - **Sicherheitsgrenze:** Dient ausschließlich als klinisches Entscheidungs- und Priorisierungs-Hilfsmittel für das ärztliche Team.
+
+## 8. Modulares Notfall-Set: Wund-Teststreifen & 4 farbcodierte Spezial-Pflaster
+- **Vorab-Eingrenzung (Teststreifen):** Prüft Wund-pH (Infektionshinweis bei pH > 7,5), Entzündungs-Enzyme und Blutungsstärke in Sekunden.
+- **Farbcodierte Module (keine Wirkstoff-Konflikte):**
+  - **ROT (Blutstillung):** Chitosan/Kaolin-Hämostatikum + lokales Lidocain-Gel bei starken Blutungen.
+  - **GELB (Keimschutz):** PHMB/medizinischer Honig + atmungsaktive Abdeckung bei verschmutzten Wunden.
+  - **BLAU (Verbrennung):** Kühlendes Hydrogel zur Schmerzlinderung und Feuchtigkeitsbalance.
+  - **GRÜN (Heilung):** Semipermeable Schutzmembran + Mikropellets für saubere Wunden (`λ = 1,00`).
