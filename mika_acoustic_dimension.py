@@ -46,3 +46,17 @@ def prime_room_harmonics(base_hz=175.0):
 
 if __name__ == "__main__":
     prime_room_harmonics()
+
+import math
+
+def compute_wave_focusing(diameter_m=0.6, depth_m=0.15, angle_deg=25.0, spacing_m=0.05):
+    focal_len = round((diameter_m ** 2) / (16.0 * depth_m), 3)
+    delay_us = round((spacing_m * math.sin(math.radians(angle_deg)) / 343.0) * 1e6, 1)
+    print("=== 📡🎯 MIKA WELLENBÜNDELUNG (PARABOL • ELLIPSOID • PHASED ARRAY | λ = 1,00) ===")
+    print(f"  • 1. Parabol-Reflektor   : Ø {diameter_m} m, Tiefe {depth_m} m -> Brennpunkt f = {focal_len} m (Parallelstrahl)")
+    print(f"  • 2. Ellipsoid-Fokus     : Fokus F1 -> Fokus F2 (konstruktive Überlagerung ohne Umfeld-Verlust)")
+    print(f"  • 3. Phased Array ({angle_deg}°) : Element-Abstand {spacing_m} m -> Phasen-Verzögerung Δt = {delay_us} µs")
+    return {"focal_m": focal_len, "delay_us": delay_us}
+
+if __name__ == "__main__":
+    compute_wave_focusing()

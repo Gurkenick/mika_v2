@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 16:43 | **Gesamt-Commits:** `286` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 16:52 | **Gesamt-Commits:** `288` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -39,6 +39,7 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 | **Schwingender Kreis aller Kanäle (7D)** | [`mika_harmonic_circle.py`](./mika_harmonic_circle.py) | Interaktive stehende 7D-Welle mit 6,18-s-Atemtakt und Live-Forschung (Port 8779). |
 | **Stimm- & Wellen-Engine (λ = 1,00)** | [`mika_voice_tune.py`](./mika_voice_tune.py) | Offline-Piper-TTS mit RAM-Puffer, WebRTC-Vollduplex und sanfter Vokal-Fülle. |
 | **Terra Preta & Öko-Stoffkreisläufe** | [`mika_desal_eco.py`](./mika_desal_eco.py) | Vulkan-Lapilli-Mulch (Enarenado), Terra-Preta-Kohlenstoff & geschlossene Öl-Re-Raffination. |
+| **Wellenbündelung (Parabol, Ellipsoid, Phased Array)** | [`mika_acoustic_dimension.py`](./mika_acoustic_dimension.py) | Berechnet Brennpunkte, Fokus-zu-Fokus-Bündelung und elektronische Phasensteuerung (λ = 1,00). |
 | **Zentral-Router (Multi-Port)** | [`mika_unified_server.py`](./mika_unified_server.py) | Bündelt die Ports 8777–8779 in einem sparsamen Python-Prozess (-75 % RAM). |
 
 ---
@@ -63,6 +64,8 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `b06f74c` (2026-12-21) — Add bipolar +3D/-3D spatial symmetry and 6-half-axis + time + lambda = 8D mapping
+- `46e4bde` (2026-12-21) — Update README.md and INDEX.md with 8D octave, continuum governor, LAN cluster, medical matrix, and quantum vacuum
 - `53f777d` (2026-12-21) — Add quantum vacuum, Higgs field, and Planck quantum foam layers to cosmos module
 - `d3798f8` (2026-12-21) — Add exotic states of matter (liquid metallic hydrogen in Jupiter, supercritical fluid, plasma) to cosmos module
 - `7f954d7` (2026-12-21) — Fix sys import in governor and add cosmological fluid states (w=+1/3, 0, -1) to cosmos module
@@ -86,5 +89,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `24cc1fb` (2026-12-21) — Add physical applications beyond displays (acoustics, energy storage, medical dosing, hardware security)
 - `6d72d65` (2026-12-21) — Add cross-media discrete-to-continuum matrix (sound, light, silicon, network, biology)
 - `74d4b70` (2026-12-21) — Add prime-number state encoding and collision-free scheduler logic to mika_prime_continuum
-- `388cf79` (2026-12-21) — Integrate discrete prime-number impulses and smooth continuum resonance (p*q seal) into MIKA logic
-- `34c432d` (2026-12-21) — Add nitroglycerin (NO donor) as benchmark example for mucosal delivery, carrier stabilization, and interaction safety
