@@ -384,3 +384,18 @@ def show_bio_resonance_patterns():
 
 if __name__ == "__main__":
     show_bio_resonance_patterns()
+
+BIO_MEDICAL_VARIANTS = [
+    ("1. Human (Mann / Frau / Alter)", "Hormonstatus, Leberenzyme (CYP450) & Schwangerschafts-Schutz"),
+    ("2. Tier: Männlich / Weiblich",   "Trächtigkeit, Laktation & geschlechtsspezifische Dosierung"),
+    ("3. Tier: Kastriert / Neutral",   "Angepasster Grundumsatz & Narkose-/Stoffwechsel-Toleranz"),
+    ("4. Tierart-Enzym-Filter",        "Katze (kein Paracetamol/Permethrin) vs. Hund vs. Vogel/Nager")
+]
+
+def show_bio_medical_variants():
+    print("=== 🐾🩺 MIKA BIOLOGISCHE VARIANTEN (HUMAN & TIERMEDIZIN | SCHUTZ-FILTER) ===")
+    for group, rule in BIO_MEDICAL_VARIANTS:
+        print(f"  • {group:30s} -> {rule}")
+
+if __name__ == "__main__":
+    show_bio_medical_variants()
