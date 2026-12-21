@@ -175,3 +175,16 @@ def simulate_and_research_cosmos(speak=True):
 
 if __name__ == "__main__":
     simulate_and_research_cosmos(speak=True)
+
+FUNDAMENTAL_FORCES = [
+    ("1. Gravitation", "Kontinuum (Raumzeit)", "Reichweite ∞ • Hält Planeten, Sterne & Galaxien im Gleichgewicht."),
+    ("2. Elektromagnetismus", "Quanten (Photonen)", "Reichweite ∞ • Steuert Licht, Chemie & biologische Ionen-Signale."),
+    ("3. Starke Kernkraft", "Quanten (Gluonen)", "Reichweite ~10^-15 m • Bindet Quarks zu Protonen/Neutronen im Atomkern."),
+    ("4. Schwache Kernkraft", "Quanten (W/Z-Bosonen)", "Reichweite ~10^-18 m • Ermöglicht Kernfusion in Sternen & Zerfälle.")
+]
+
+def show_fundamental_forces_bridge():
+    print("=== 🌌⚛️ MIKA DIE 4 GRUNDKRÄFTE & DIE OFFENE QUANTEN-KONTINUUM-BRÜCKE (λ = 1,00) ===")
+    for name, dom, desc in FUNDAMENTAL_FORCES:
+        print(f"  • {name:24s} | {dom:22s} -> {desc}")
+    print("  • Offene Brücke: Glattes Raumzeit-Kontinuum <-> Quantenpakete | Rätsel: Dunkle Materie/Energie & Myon g-2")
