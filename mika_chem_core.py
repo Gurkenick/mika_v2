@@ -286,3 +286,15 @@ def show_extreme_species_profiles():
     print("=== 🐙🦈🐝 MIKA EXTREME ARTEN-BAUPLÄNE (KOPFFÜSSER • MEERESTIERE • INSEKTEN) ===")
     for group, biology, impact in EXTREME_SPECIES_PROFILES:
         print(f"  • {group:28s} | {biology:68s} -> {impact}")
+
+TOXIN_ANTIDOTE_BRIDGE = [
+    ("Wasser (H2O • Dosis-Gesetz)", "Osmotisches Gleichgewicht <-> Hyponatriämie", "Zeigt das Paracelsus-Prinzip: Selbst Wasser kippt bei Übermaß das Na+-Gleichgewicht."),
+    ("Ionenkanal-Toxine (TTX, Conotoxin)", "Blockade von Na+ / Ca2+-Kanälen", "Gleiche Spalte wie Lokalanästhetika; Vorbild für hochspezifische Schmerzmittel."),
+    ("Gefäß-Toxine (Lanzenotter -> ACE)", "Hemmung des Angiotensin-Systems", "Direkter Ursprung moderner Blutdrucksenker (Captopril / Ramipril)."),
+    ("Synapsen-Modulatoren (Atropin, Botulinum)", "Acetylcholin-Rezeptor-Steuerung", "Gegenspieler-Prinzip: Antidote verdrängen Toxine wieder vom Rezeptor (λ = 1,00).")
+]
+
+def show_toxin_antidote_bridge():
+    print("=== 🐍🧪 MIKA TOXIN-, DOSIS- & ANTIDOT-BRÜCKE IM ORDNUNGSRASTER (λ = 1,00) ===")
+    for agent, target, rule in TOXIN_ANTIDOTE_BRIDGE:
+        print(f"  • {agent:38s} | {target:38s} -> {rule}")
