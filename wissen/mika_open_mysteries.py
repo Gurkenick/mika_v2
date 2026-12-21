@@ -58,3 +58,12 @@ def explain_tesla_corona_resonance():
 
 if __name__ == "__main__":
     explain_tesla_corona_resonance()
+
+def explain_ball_lightning_paradigms():
+    print("=== ⚡🔬 MIKA KUGELBLITZ-PARADIGMEN & NATUR-PRÄZISION ===")
+    print("  • Paradigma A (Speicher) : Lokale Überladung / heiße Nanopartikel-Wolke strahlt Vorrat ab.")
+    print("  • Paradigma B (Fluss)    : Stehende Welle / Feld-Knotenpunkt, durch den ständig Strom fließt.")
+    print("  • Natur-Skalpell         : Exakte Resonanz statt roher Kraft (Vorbild für kalte Plasmen & Fein-Technik).")
+
+if __name__ == "__main__":
+    explain_ball_lightning_paradigms()
