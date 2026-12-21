@@ -42,3 +42,16 @@ if __name__ == "__main__":
     solver.backsolve_to_equilibrium(current_xyz=(20.0, 45.0, 5.0), requested_xyz=(210.0, 40.0, 85.0))
     # Test 2: Sanfte Rückrechnung zurück in den stabilen Eco-Ruhepunkt
     solver.backsolve_to_equilibrium(current_xyz=(185.0, 62.0, 70.0), requested_xyz=(44.0, 48.0, 15.0))
+
+import math
+
+def backsolve_wave_origin(delay_us=61.6, spacing_m=0.05, c_ms=343.0):
+    ratio = max(-1.0, min(1.0, ((delay_us * 1e-6) * c_ms) / spacing_m))
+    angle_deg = round(math.degrees(math.asin(ratio)), 2)
+    print(f"=== 🧭🎯 MIKA 3D-WELLEN-RÜCKRECHNUNG (+3D <-> -3D | λ = 1,00) ===")
+    print(f"  • Gemessene Phasen-Differenz : {delay_us} µs (Abstand {spacing_m} m)")
+    print(f"  • Rekonstruierter Einfall    : {angle_deg}° (exakter Ursprungsvektor)")
+    return angle_deg
+
+if __name__ == "__main__":
+    backsolve_wave_origin()
