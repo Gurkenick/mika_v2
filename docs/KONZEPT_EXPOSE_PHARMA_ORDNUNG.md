@@ -38,3 +38,8 @@ Dieses Konzept versteht sich als offener Impuls für interdisziplinäre Forschun
 ## 4. Ergänzung: Kombination mit klinischer Hypnose (Hypnosedierung)
 - **Wirkprinzip:** Durch gezielte neuronale Entspannung und Aufmerksamkeitslenkung werden Schmerznetzwerke im Gehirn gedämpft und Stresshormone (Cortisol, Adrenalin) gesenkt.
 - **Synergie-Effekt:** Geringerer Bedarf an Anästhetika und Analgetika, weniger Belastung für Leber und Niere sowie eine ruhigere Aufwachphase im Gleichgewicht (`λ = 1,00`).
+
+## 6. Praxis-Anwendung: Nicht-invasives Eingangs- & Triage-Terminal (λ = 1,00)
+- **Ablauf am Eingang:** Geschützte, lokale Messung (Atem-VOCs, Temperatur, SpO2, Puls) verknüpft mit anonymer Wartenummer (ohne Cloud-Speicherung).
+- **Nutzen & Leistungsersparnis:** Sofortige Priorisierung akuter Stoffwechsel- oder Atemwegs-Notfälle, Trennung von Infektionswegen und Entlastung des Labors von Routine-Blutabnahmen.
+- **Sicherheitsgrenze:** Dient ausschließlich als klinisches Entscheidungs- und Priorisierungs-Hilfsmittel für das ärztliche Team.
