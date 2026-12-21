@@ -59,3 +59,17 @@ def show_terra_preta_carbon_bridge(speak=True):
 
 if __name__ == "__main__":
     show_terra_preta_carbon_bridge(speak=True)
+
+SALTWATER_ENERGY_LOOP = [
+    ("1. Solar-Entsalzung & Brine-Tank", "Membran-Entsalzung + Salzwasser-Speicher", "Nutzt Stromspitzen zur Trinkwassergewinnung & lädt Sole-Tanks."),
+    ("2. Ungiftiger Redox-Flow-Speicher", "Wässriger Salzwasser-Elektrolyt (Na+/Cl-)", "100 % unbrennbar, >15.000 Zyklen, kein Lithium oder Kobalt."),
+    ("3. Reverse Elektrodialyse (RED)", "Salzgradienten-Stromerzeugung bei Nacht", "Gewinnt aus dem Konzentrationsgefälle ruhige Grundlast (λ = 1,00).")
+]
+
+def show_saltwater_energy_coupling():
+    print("=== 🌊🔋 MIKA SALZWASSER-SPEICHER & ENTSALZUNGS-KREISLAUF (BRINE-LOOP | λ = 1,00) ===")
+    for step, tech, gain in SALTWATER_ENERGY_LOOP:
+        print(f"  • {step:32s} | {tech:38s} -> {gain}")
+
+if __name__ == "__main__":
+    show_saltwater_energy_coupling()
