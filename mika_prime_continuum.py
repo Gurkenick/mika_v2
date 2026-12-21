@@ -69,3 +69,18 @@ def show_beyond_monitor():
     print("=== 🚀🔧 MIKA ANWENDUNGEN JENSEITS DES MONITORS (λ = 1,00) ===")
     for field, desc in BEYOND_MONITOR_APPLICATIONS:
         print(f"  • {field:26s} -> {desc}")
+
+def text_to_binary_matrix(text="MIKA"):
+    print(f"=== 💻🔢 MIKA BINÄR- & PRIMZAHL-ANALYSE FÜR '{text}' (λ = 1,00) ===")
+    bits_all = []
+    for ch in text:
+        val = ord(ch)
+        b = format(val, "08b")
+        bits_all.append(b)
+        tag = "Primzahl" if is_prime(val) else "Zusammengesetzt"
+        print(f"  • '{ch}' -> Dezimal {val:3d} | Binär {b} | {tag}")
+    print(f"  • Gesamt-Bitstrom ({len(bits_all)*8} Bit): {' '.join(bits_all)}")
+    return bits_all
+
+if __name__ == "__main__":
+    text_to_binary_matrix("MIKA")
