@@ -79,3 +79,9 @@ HUMAN_FINAL_AUTHORITY = (
     "OBERSTER GRUNDSATZ DER ENTSCHEIDUNG: Der Mensch ist immer der letzte Entscheider. "
     "MIKA und alle Sensoren liefern ausschließlich ruhige, transparente Orientierung — niemals Zwang oder Ersatz für menschliche Verantwortung."
 )
+
+DONT_PANIC_DIRECT_LINES = [
+    ("Notruf (Rettungsdienst & Notarzt)", "112", "Akute Lebensgefahr, starke Blutung, Bewusstlosigkeit"),
+    ("Ärztlicher Bereitschaftsdienst", "116117", "Dringende medizinische Hilfe außerhalb der Sprechzeiten"),
+    ("Giftnotruf München (Bayern)", "+498919240", "Sofortberatung bei Vergiftungen, Toxinen oder Fehldosierung")
+]
