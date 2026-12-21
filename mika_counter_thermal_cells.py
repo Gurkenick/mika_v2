@@ -23,3 +23,17 @@ def simulate_opposed_cell_thermal_wave(steps=6, ambient_c=23.0):
 
 if __name__ == "__main__":
     simulate_opposed_cell_thermal_wave()
+
+THERMAL_RECYCLING_LOOPS = [
+    ("1. Seebeck-ΔT-Ernte", "Abwärme (50 °C) vs. Kühle (10 °C)", "Speist drahtlose Sensoren direkt aus dem Temperaturgefälle."),
+    ("2. PCM-Latentwärme-Puffer", "Phasenwechsel bei 22 °C / 48 °C", "Fängt Wärmespitzen auf & gibt sie abends ruhig ab (λ = 1,00)."),
+    ("3. Direkt-Regeneration & Pyrolyse", "Gezielte Temperaturstufen ohne Schmelzen", "Erneuert Akku-Kristalle & erzeugt Pflanzenkohle (Terra Preta).")
+]
+
+def show_thermal_recycling():
+    print("=== ♻️🌡️ MIKA WÄRME-RECYCLING & ΔT-ENERGIERÜCKGEWINNUNG (λ = 1,00) ===")
+    for loop, cond, gain in THERMAL_RECYCLING_LOOPS:
+        print(f"  • {loop:31s} | {cond:35s} -> {gain}")
+
+if __name__ == "__main__":
+    show_thermal_recycling()
