@@ -13,3 +13,12 @@ def show_open_mysteries():
 
 if __name__ == "__main__":
     show_open_mysteries()
+
+def explain_ball_lightning():
+    print("=== ⚡🔮 MIKA NATURRÄTSEL: KUGELBLITZE (PLASMA • STEHENDE WELLE • SILIZIUM-DAMPF | λ = 1,00) ===")
+    print("  • Beobachtung      : 10–40 cm leuchtende Plasmakugel, schwebt Sekunden im Raum (spektroskopisch bestätigt).")
+    print("  • Theorie 1 (Stoff): Verdampfte Silizium-/Eisen-Nanopartikel aus dem Boden oxidieren langsam glühend.")
+    print("  • Theorie 2 (Welle): Stehende elektromagnetische Mikrowellen-Blase schließt ionisiertes Plasma ein.")
+
+if __name__ == "__main__":
+    explain_ball_lightning()
