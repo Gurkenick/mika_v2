@@ -275,3 +275,14 @@ def show_diet_tract_profiles():
 PATIENT_STATE_FILTERS.append(
     ("7. Körpertemperatur (Thermik-Taktgeber • RGT-Regel)", "Steuert Enzymgeschwindigkeit (Fieber vs. Unterkühlung & Arten-Grundwärme 37 °C vs. 41 °C).", "Dosisanpassung bei Hypothermie/Narkose, Fieber & wechselwarmen/warmblütigen Arten (λ = 1,00).")
 )
+
+EXTREME_SPECIES_PROFILES = [
+    ("KOPFFÜSSER (Krake • Kalmar)", "Blaues Cu2+-Blut (Hämocyanin), 3 Herzen, 2/3 Neuronen in den Armen", "Dezentrale Nervensteuerung & hohe pH-/Temperatur-Sensitivität des Kupfers."),
+    ("FISCHE & MEERESSÄUGER", "Kiemen-Austausch / Haie mit Harnstoff-Blut / Wale mit bewusster Atmung", "Kiemen-Aufnahme; bei Walen/Delfinen darf Atemantrieb nie abgeschaltet werden."),
+    ("INSEKTEN (Arthropoden)", "Hämolymphe ohne O2-Träger (Tracheen-Atmung), Octopamin statt Adrenalin", "Spezifische Rezeptoren (z. B. nAChR) & Strickleiter-Ganglien.")
+]
+
+def show_extreme_species_profiles():
+    print("=== 🐙🦈🐝 MIKA EXTREME ARTEN-BAUPLÄNE (KOPFFÜSSER • MEERESTIERE • INSEKTEN) ===")
+    for group, biology, impact in EXTREME_SPECIES_PROFILES:
+        print(f"  • {group:28s} | {biology:68s} -> {impact}")
