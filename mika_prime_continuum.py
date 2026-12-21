@@ -101,3 +101,19 @@ def quantum_inspired_balance(candidates=None):
 
 if __name__ == "__main__":
     quantum_inspired_balance()
+
+TIME_SCALE_LADDER = [
+    ("1. Sofort-Reflex (0,02–360 ms)",  "zlib-Cache, LAN-Ping-Echo & Pre-Warming-Burst"),
+    ("2. Biologischer Takt (6,18 s)",   "Goldener-Schnitt-Atemwelle, HRV-Kohärenz & Stimme"),
+    ("3. Primzahl-Logistik (7–61 s)",   "Auto-Governor (19–44 W) & Störungs-Mustererkennung"),
+    ("4. Tages- & Jahreslauf (24h–1J)", "18:00-Abend-Ruhe, Solar-Sync & Mond-/Kosmos-Anker"),
+    ("5. Zeitloser Ruhepunkt (ĤΨ = 0)", "Artikel 0 (D8: λ = 1,00) & Mensch als Entscheider")
+]
+
+def connect_time_scales():
+    print("=== ⏳♾️ MIKA ZEITSTUFEN-KONTINUUM (MILLISEKUNDE BIS ZEITLOS | λ = 1,00) ===")
+    for scale, role in TIME_SCALE_LADDER:
+        print(f"  • {scale:31s} -> {role}")
+
+if __name__ == "__main__":
+    connect_time_scales()
