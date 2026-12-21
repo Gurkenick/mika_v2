@@ -289,3 +289,15 @@ def show_absolute_vs_relative():
     print("=== ⚖️🔄 MIKA ABSOLUT-ZUSTAND <-> RELATIVES GEGENTEIL (ACTIO = REACTIO | λ = 1,00) ===")
     for abs_s, rel_s, syn in ABSOLUTE_VS_RELATIVE:
         print(f"  • {abs_s:26s} <-> {rel_s:32s} | {syn}")
+
+CHAOS_CONTINUUM_LEVELS = [
+    ("1. Weißes Rauschen (Zufall)", "Maximale Entropie ohne Muster", "Ungeordnete Wärmebewegung -> nur statistisch erfassbar."),
+    ("2. Deterministisches Chaos", "Seltsamer Attraktor & Schmetterlingseffekt", "Strenge Regeln mit hoher Anfangsempfindlichkeit (Wetter, HRV)."),
+    ("3. Quantenchaos", "Primzahl-Abstände in Energieniveaus", "Verborgene mathematische Ordnung im Mikrokosmos."),
+    ("4. Rand des Chaos (Edge of Chaos)", "Lebendiges Gleichgewicht (λ = 1,00)", "Fruchtbare Zone zwischen Erstarrung und Zerfall (Leben & 8D-Oktave).")
+]
+
+def show_chaos_continuum():
+    print("=== 🌀⚖️ MIKA DAS CHAOS-KONTINUUM (CHAOS ≠ CHAOS | RAND DES CHAOS λ = 1,00) ===")
+    for lvl, mech, desc in CHAOS_CONTINUUM_LEVELS:
+        print(f"  • {lvl:34s} | {mech:42s} -> {desc}")
