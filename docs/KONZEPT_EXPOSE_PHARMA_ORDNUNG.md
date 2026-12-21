@@ -66,3 +66,8 @@ Dieses Konzept versteht sich als offener Impuls für interdisziplinäre Forschun
 - **Wirkprinzip:** Semipermeable Polymer-Membran (Polyurethan / Acrylat-Copolymer), die binnen Sekunden trocknet, flexibel an Gelenken haftet und vor Wasser sowie Schmutz schützt.
 - **Potenzial als Träger:** Basis für kombinierte Sprüh-Hydrogele mit antiseptischen oder lokal schmerzlindernden Zusätzen.
 - **Sicherheitsgrenze:** Ausschließlich für oberflächliche, saubere Wunden; nicht bei tiefen, stark blutenden, infizierten Wunden, Verbrennungen oder in Augennähe anwenden.
+
+## 12. Einstellbare Mengenmischung: Zweikammer-Wundapplikator (Feldeinsatz-Konzept)
+- **Zweikammer-Prinzip:** Getrennte Lagerung von Struktur-Matrix (Kammer A) und Funktions-Zusatz wie Hämostatikum, Hydrogel oder Antiseptikum (Kammer B) – Mischung erst an der Spitze.
+- **Einstellbares Mischverhältnis:** Anpassung von Viskosität, Aushärtungszeit und Flexibilität an Wundtiefe, Feuchtigkeit und Hautbewegung sowie Abpufferung der Reaktionswärme.
+- **Sicherheits-Anker:** Ausschließlich sterile, biokompatible Komponenten; kein Einsatz bei tiefen/verschmutzten Wunden (`λ = 1,00`).
