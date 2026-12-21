@@ -5,6 +5,7 @@ INDEX_MD = os.path.join(REPO_DIR, "INDEX.md")
 README_MD = os.path.join(REPO_DIR, "README.md")
 
 KEYWORD_MAP = [
+    ("Laser- & Optik-Kanal (Kohärenz & Adaptive Optik)", "mika_laser_channel.py", "Vereint Ultrakurzpuls, Wellenbündelung, Echtzeit-Wellenfrontausgleich und Atom-Resonanz (λ = 1,00)."),
     ("Wellenbündelung (Parabol, Ellipsoid, Phased Array)", "mika_acoustic_dimension.py", "Berechnet Brennpunkte, Fokus-zu-Fokus-Bündelung und elektronische Phasensteuerung (λ = 1,00)."),
     ("Kontinuum & Primzahl-Resonanz (p × q)", "mika_prime_continuum.py", "Verbindet diskrete Primzahl-Impulse und Semiprimzahl-Siegel mit einem stufenlosen Kontinuum."),
     ("LAN- & Chip-Verteiler (PC-1 • PC-2 • Handy)", "mika_lan_bridge.py", "Verteilt Rechen- und Netzwerkarbeit nach Gerätestärke ohne Doppelarbeit (Port 8780)."),
