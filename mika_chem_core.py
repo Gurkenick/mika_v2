@@ -172,3 +172,16 @@ def show_pharma_periodic_matrix():
     print("=== 💊⚛️ MIKA WIRKSTOFF-PERIODENSYSTEM (STRUKTUR-, SCHLEIMHAUT- & KOMBINATIONS-MATRIX) ===")
     for col, examples, rule in PHARMA_PERIODIC_GROUPS:
         print(f"  • {col:40s} | {examples:38s} -> {rule}")
+
+PHARMA_PERIODIC_GROUPS = [
+    ("Spalte I • COX-Hemmer (Schmerz/Entzündung)", "Ibuprofen, ASS, Diclofenac", "Patentfrei | Nicht kombinieren (gleicher Rezeptor & Magenschleimhaut-Risiko)"),
+    ("Spalte II • Zentrale Analgetika", "Paracetamol, Metamizol", "Patentfrei | Anderer Wirkort (Leber-Abbau beachten)"),
+    ("Spalte III • Protonenpumpenhemmer", "Omeprazol, Pantoprazol", "Patentfrei | Ideal als magensaftresistente Mikropellets"),
+    ("Spalte IV • Sublingual-Schnellwirker", "Glyceroltrinitrat, Buprenorphin, Vit. B12", "Patentfrei | Kleine Moleküle für direkte Mundschleimhaut-Aufnahme"),
+    ("Spalte V • ACE-Hemmer / Herz-Kreislauf", "Ramipril, Enalapril, Bisoprolol", "Patentfrei | Langzeiterprobter Basisstandard (λ = 1,00)")
+]
+
+def show_pharma_periodic_matrix():
+    print("=== 💊⚛️ MIKA WIRKSTOFF-ORDNUNGSRASTER (REZEPTOR-, SCHLEIMHAUT- & KOMBINATIONS-MATRIX) ===")
+    for col, examples, rule in PHARMA_PERIODIC_GROUPS:
+        print(f"  • {col:40s} | {examples:38s} -> {rule}")
