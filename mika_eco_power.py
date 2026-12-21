@@ -15,3 +15,16 @@ env_x["DISPLAY"] = ":0"
 if hz not in subprocess.getoutput("DISPLAY=:0 xrandr --current | grep '\\*'"):
     subprocess.run(["xrandr", "--output", "DP-0", "--mode", "2560x1440", "--rate", hz], env=env_x, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
+
+from mika_governor import set_continuum_throttle
+
+def solar_sync_mode(pv_watt=180, load_watt=32):
+    surplus = pv_watt - load_watt
+    mode = "kraft" if surplus >= 120 else ("mitte" if surplus >= 0 else "ruhe")
+    cfg = set_continuum_throttle(mode)
+    print(f"=== ☀️🔋 MIKA SOLAR-SYNCHRONISATION (PV {pv_watt} W vs. Last {load_watt} W | Überschuss {surplus:+} W) ===")
+    print(f"  • Gewähltes Profil : {cfg['label']} | Rest-Überschuss lädt LiFePO4/Na-Ion Speicher (λ = 1,00)")
+    return surplus
+
+if __name__ == "__main__":
+    solar_sync_mode(180, 32)

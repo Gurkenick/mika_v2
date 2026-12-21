@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 17:20 | **Gesamt-Commits:** `324` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 17:28 | **Gesamt-Commits:** `329` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -66,6 +66,11 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `def0686` (2026-12-21) — Add Li-Ion CC-CV charging curve and cell voltage-to-percent diagnostic to mika_charge_modes
+- `a3189cd` (2026-12-21) — Optimize existing 8D circle for AMOLED true-black (#000) and low-power 24fps mobile rendering
+- `bf96407` (2026-12-21) — Bind 8D harmonic circle server (Port 8779) to 0.0.0.0 for LAN access from PC-2 and smartphone
+- `fb64c9c` (2026-12-21) — Add Wh and Ah battery capacity calculator with 80% cell-protection margin to battery guard
+- `d0843af` (2026-12-21) — Add inland closed-loop ion gradient storage and Terra Preta nutrient buffer to mika_desal_eco
 - `f3be37d` (2026-12-21) — Add saltwater redox-flow and reverse electrodialysis energy-desalination coupling to mika_desal_eco
 - `7dc4229` (2026-12-21) — Add Solid-State and Sodium-Ion sustainable battery architecture to battery guard
 - `923c97a` (2026-12-21) — Add laser electrode structuring and active cell balancing synergy to battery guard
@@ -86,8 +91,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `22fc630` (2026-12-21) — Add live Lorenz strange attractor trajectory to 8D harmonic circle on Port 8779
 - `6754513` (2026-12-21) — Add 4-stage chaos continuum (white noise, deterministic chaos, quantum chaos, edge of chaos lambda=1.00)
 - `2c05fa9` (2026-12-21) — Add polarity pairing between absolute states and relative high-entropy states
-- `f451561` (2026-12-21) — Map all 5 physical and constitutional absolute states to unified lambda = 1.00 equilibrium
-- `587348f` (2026-12-21) — Define set_continuum_throttle in governor so mika_einklang runs cleanly
-- `f6dd6e6` (2026-12-21) — Add 5 fundamental absolute states (0 K, speed of light c, quantum vacuum, Planck scale, MIKA Article 0)
-- `332108a` (2026-12-21) — Add unified system harmony runner (mika_einklang.py) synchronizing 8D octave, governor, and self-audit
-- `b47324c` (2026-12-21) — Step 4: Add self-audit runner and complete physics/continuum system overview
