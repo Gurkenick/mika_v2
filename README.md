@@ -70,3 +70,11 @@ flowchart TD
     G --> I["🌊 Ruhige Antwort im Gleichgewicht (λ = 1,00)"]
     H --> I
 ```
+
+## 🎼🌌 Erweiterte 8D-Oktave, Kontinuum & Forschungs-Module (`λ = 1,00`)
+
+- **⭕ 8D-Oktave (`mika_harmonic_circle.html` • Port 8779):** Die 7 elastischen Arbeits-Dimensionen (`D1–D7`) schwingen im `6,18-s`-Atemtakt um das 8. Resonanz-Zentrum (`D8: λ = 1,00`) — umgeben von den **4 Grundkräften** und der äußeren **Kosmos-Schale** (`27 % Dunkle Materie • 68 % Dunkle Energie`).
+- **🔢🌊 Primzahl-Kontinuum & Auto-Governor (`mika_prime_continuum.py`, `mika_governor.py`):** Verbindet kollisionsfreie Primzahl-Takte (`7 s, 13 s, 29 s, 61 s`) und Semiprimzahl-Siegel (`p × q`) mit einer selbstregulierenden, energiesparenden Leistungsaufnahme (`~90 MB RAM` / `19–44 W`).
+- **📡⚡ Ein-Klick-Start & LAN-Verbund (`mika_start.sh`, `mika_lan_bridge.py` • Port 8780):** Startet alle lokalen Dienste mit `mika-start` und verteilt Aufgaben nach Hardware-Stärke auf `PC-1`, `PC-2` und `SM-A528B`.
+- **💊🩺 Medizin-Periodensystem & Notfall-Trikorder (`mika_chem_core.py`, `mika_med_periodic.html`, `mika_tricorder_patch.html`):** Wirkstoff-Ordnungsraster (`Mann • Frau • Tier`), 7 biologische Zustands-Filter, nicht-invasive Diagnostik und `Don't Panic!`-Notfall-Regelkreis (*Der Mensch ist immer der letzte Entscheider*).
+- **🪐✨ Kosmos- & Quantenvakuum-Ebenen (`mika_cosmos_simulator.py`):** Kosmische Fluid-Zustände (`w = +1/3, 0, -1`), metallischer Wasserstoff (Jupiter), Quantenvakuum, Higgs-Feld und Planck-Quantenschaum.
