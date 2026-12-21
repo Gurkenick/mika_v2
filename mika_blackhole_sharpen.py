@@ -37,3 +37,17 @@ res = Image.merge("YCbCr", (y_final, cb_clean, cr_clean)).convert("RGB")
 res = ImageEnhance.Color(res).enhance(1.12)
 res.save(out_path, optimize=True)
 print(f"[OK] Gestochen scharf gespeichert: {out_path} ({res.size[0]}x{res.size[1]} px)")
+
+EVENT_HORIZON_PHYSICS = [
+    ("1. Zeitdehnung (Außen vs. Innen)", "t_außen -> ∞ | Eigenzeit τ normal", "Außen friert das Bild rotverschoben ein; innen wird der Weg unumkehrbar."),
+    ("2. Hawking-Strahlung (Vakuum-Paare)", "Trennung virtueller Paare am Rand", "Verbindet Quantenvakuum und Gravitation; lässt Masse langsam abstrahlen."),
+    ("3. 2D-Horizont-Holografie", "1 Bit pro 4 Planck-Flächen (A_H)", "Speichert alle 3D-Informationen auf der 2D-Grenzfläche (λ = 1,00).")
+]
+
+def show_event_horizon_physics():
+    print("=== 🕳️⏳ MIKA EREIGNISHORIZONT-PHYSIK (ZEITDEHNUNG • HAWKING • HOLOGRAFIE | λ = 1,00) ===")
+    for topic, law, desc in EVENT_HORIZON_PHYSICS:
+        print(f"  • {topic:32s} | {law:34s} -> {desc}")
+
+if __name__ == "__main__":
+    show_event_horizon_physics()
