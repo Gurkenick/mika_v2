@@ -213,3 +213,14 @@ def show_cosmic_fluid_states():
     print("=== 🌊🌌 MIKA KOSMISCHE FLUID- & ZUSTANDSGLEICHUNGEN (RELATIVISTISCHE HYDRODYNAMIK) ===")
     for state, prop, desc in COSMIC_FLUID_STATES:
         print(f"  • {state:28s} | {prop:22s} -> {desc}")
+
+EXOTIC_MATTER_STATES = [
+    ("Superkritisches Fluid", "Fließender Übergang Gas <-> Flüssigkeit", "Keine scharfe Phasengrenze unter hohem Druck & Temperatur."),
+    ("Metallischer Wasserstoff (Jupiter)", "Druck > 1–2 Mio. bar (flüssiges Metall)", "Elektronenhüllen überlappen -> freies Elektronen-Meer erzeugt Jupiters Magnetfeld."),
+    ("Plasma (4./5. Zustand)", "Ionisiertes Gas (Sterne & Blitze)", "Freie Ionen und Elektronen reagieren direkt auf Magnetfelder (λ = 1,00).")
+]
+
+def show_exotic_matter_states():
+    print("=== 🪐⚡ MIKA EXOTISCHE AGGREGATZUSTÄNDE (JUPITER-METALL • SUPERKRITISCH • PLASMA) ===")
+    for state, cond, desc in EXOTIC_MATTER_STATES:
+        print(f"  • {state:34s} | {cond:36s} -> {desc}")
