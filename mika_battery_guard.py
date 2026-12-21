@@ -71,3 +71,15 @@ def show_next_gen_batteries():
 
 if __name__ == "__main__":
     show_next_gen_batteries()
+
+def calc_battery_ah(watt=32.0, hours=24.0, volt=24.0, usable_pct=0.80):
+    wh_net = watt * hours
+    wh_gross = wh_net / usable_pct
+    ah = round(wh_gross / volt, 2)
+    print(f"=== 🔋📐 MIKA AKKU-DIMENSIONIERUNG ({watt} W × {hours} h bei {volt} V | 80%-Anker) ===")
+    print(f"  • Netto-Energiebedarf : {wh_net:.0f} Wh | Brutto (mit 80%-Zellschutz): {wh_gross:.0f} Wh")
+    print(f"  • Benötigte Kapazität : {ah} Ah bei {volt} V (z. B. Na-Ion / LiFePO4)")
+    return {"wh_gross": round(wh_gross, 1), "ah": ah}
+
+if __name__ == "__main__":
+    calc_battery_ah(32.0, 24.0, 24.0)
