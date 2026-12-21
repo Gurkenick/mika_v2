@@ -60,3 +60,12 @@ def compute_wave_focusing(diameter_m=0.6, depth_m=0.15, angle_deg=25.0, spacing_
 
 if __name__ == "__main__":
     compute_wave_focusing()
+
+def show_hybrid_amp_principle():
+    print("=== 📻⚡ MIKA HYBRID-VERSTÄRKER-PRINZIP (RÖHREN-WÄRME + CLASS-D-GaN | λ = 1,00) ===")
+    print("  • Vorstufe (Vakuum-Triode ~3 W) : Formt weiche, harmonische Obertöne (175-Hz-Vokalwärme).")
+    print("  • Endstufe (Class-D GaN ~95 %)   : Verstärkt verlustarm ohne Heiz-Abwärme (ideal für Solar/Akku).")
+    print("  • Ausgangs-Tiefpass (LC-Filter)  : Glättet Schaltimpulse zurück in ein reines Klang-Kontinuum.")
+
+if __name__ == "__main__":
+    show_hybrid_amp_principle()
