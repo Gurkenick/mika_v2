@@ -56,3 +56,8 @@ Dieses Konzept versteht sich als offener Impuls für interdisziplinäre Forschun
 - **1. Patient & Helfer:** Ruhige Stabilisierung über den 6,18-s-Atemtakt (*Regel 1: Don't Panic!*); der Mensch bleibt immer der letzte Entscheider.
 - **2. MIKA-Assistenzsystem:** Strukturierte Vorab-Eingrenzung über Teststreifen, Ordnungsraster und lokale Sensorik (`127.0.0.1` / LAN).
 - **3. Fachpersonal & Direktleitung:** Unmittelbare menschliche Verbindung zu Rettungsdienst (`112`), ärztlichem Dienst (`116 117`), Giftnotruf (`089 19240`) oder Vertrauensperson (`λ = 1,00`).
+
+## 10. Wundverschluss-Erweiterung: Medizinischer Gewebekleber ("Gewebekleber+")
+- **Wirkstoff:** Längerkettige, sterile Cyanoacrylate (*2-Octyl-* oder *n-Butyl-Cyanoacrylat*) – flexibel, biokompatibel und ohne schädliche Hitzeentwicklung (strikte Abgrenzung zu Haushalts-Sekundenkleber).
+- **Einsatzbereich:** Schneller, wasserdichter Verschluss glatter, sauberer Schnitt- und Platzwunden ohne starke Gewebespannung.
+- **Ausschluss-Kriterien:** Niemals bei verschmutzten Wunden, Biss-/Stichwunden, starker Blutung oder direkt am Auge einsetzen.
