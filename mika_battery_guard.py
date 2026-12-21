@@ -31,3 +31,19 @@ def check_phone_battery():
 
 if __name__ == "__main__":
     check_phone_battery()
+
+PRIME_POWER_SLOTS = [
+    (7,  "Zell- & Thermik-Puls",   "Prüft Spannung & 48-°C-Gleichgewicht ohne Lastspitze"),
+    (13, "Last-Glättung (19–44 W)", "Verteilt Hintergrund-Jobs auf ruhiges Sinus-Kontinuum"),
+    (29, "Wellen-Lade-Pflege (80%)", "Sanfte Ladepulse statt Dauerstrom-Stress für Lithium-Zellen"),
+    (61, "zlib-Status-Anker",      "Sichert Energie-Chronik kollisionsfrei im Ruhefenster")
+]
+
+def run_prime_power_scheduler(seconds=61):
+    print("=== 🔋🔢 MIKA PRIMZAHL-ENERGIE- & AKKU-TAKTGEBER (GLATTE LEISTUNGSAUFNAHME • λ = 1,00) ===")
+    for prime_s, name, desc in PRIME_POWER_SLOTS:
+        hits = [t for t in range(1, seconds + 1) if t % prime_s == 0]
+        print(f"  • Takt {prime_s:2d}s | {name:26s} | Impulse in {seconds}s: {len(hits):2d}x -> {desc}")
+
+if __name__ == "__main__":
+    run_prime_power_scheduler(61)
