@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 17:45 | **Gesamt-Commits:** `344` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 17:47 | **Gesamt-Commits:** `346` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -66,6 +66,8 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `a87a319` (2026-12-21) — Add realistic 24h net effective power calculation (duty-cycle and PMIC efficiency) for hybrid harvester
+- `7a37fbf` (2026-12-21) — Add triple hybrid micro-harvester (body heat + piezo kinetic + indoor PV) to thermal module
 - `d741455` (2026-12-21) — Add body-heat thermoelectric micro-battery calculator (skin delta-T harvester) to thermal module
 - `82ead83` (2026-12-21) — Add thermal delta-T energy harvesting, PCM latent buffers, and low-temp battery regeneration to thermal module
 - `6effebb` (2026-12-21) — Fix write_gov_status order and add configurable thermal target controller (set_thermal_target) to governor
@@ -89,5 +91,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `f3be37d` (2026-12-21) — Add saltwater redox-flow and reverse electrodialysis energy-desalination coupling to mika_desal_eco
 - `7dc4229` (2026-12-21) — Add Solid-State and Sodium-Ion sustainable battery architecture to battery guard
 - `923c97a` (2026-12-21) — Add laser electrode structuring and active cell balancing synergy to battery guard
-- `ba8e78a` (2026-12-21) — Add movable galvo/pendulum mirrors (2-alpha beam steering) to laser channel and 8D circle
-- `724e10b` (2026-12-21) — Add gravitational wave Chirp -> Merger -> Ringdown quadrupole oscillation to 8D circle on Port 8779

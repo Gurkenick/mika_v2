@@ -375,3 +375,17 @@ def evaluate_minmax_and_dewitt(energy_plus=1.0, energy_minus=-1.0):
 
 if __name__ == "__main__":
     evaluate_minmax_and_dewitt()
+
+FUSION_RESEARCH_MILESTONES = [
+    ("1. Laser-Zündung (Trägheitsfusion)", "Kohärente Laserbündelung -> Q_target > 1", "Mehr Energie aus der Brennstoffkapsel als durch Laserlicht eingebracht."),
+    ("2. Magnet-Käfig (Tokamak & Stellarator)", "100 Mio. °C Plasma (JET & Wendelstein 7-X)", "Berührungsfreier Einschluss im Magnetfeld über Minuten (λ = 1,00)."),
+    ("3. HTS-Magnete & Tritium-Kreislauf", "20-Tesla-Supraleiter + Lithium-Brutmantel", "Kompaktere Bauform & geschlossener Brennstoff-Kreislauf für Kraftwerke.")
+]
+
+def show_fusion_milestones():
+    print("=== ☀️⚛️ MIKA KERNFUSIONS-ERGEBNISSE (LASER-ZÜNDUNG • MAGNET-KÄFIG • KREISLAUF | λ = 1,00) ===")
+    for tech, res, desc in FUSION_RESEARCH_MILESTONES:
+        print(f"  • {tech:38s} | {res:38s} -> {desc}")
+
+if __name__ == "__main__":
+    show_fusion_milestones()
