@@ -208,3 +208,7 @@ def show_patient_state_filters():
     print("=== 🔬🛡️ MIKA ZUSTANDS-FILTER (ALTER • SCHWANGERSCHAFT • VORERKRANKUNG • HISTOLOGIE) ===")
     for state, mech, action in PATIENT_STATE_FILTERS:
         print(f"  • {state:46s} | {mech:66s} -> {action}")
+
+PATIENT_STATE_FILTERS.append(
+    ("5. Körpergewicht & Verteilung (mg/kg • m²)", "Bestimmt das Verteilungsvolumen (wasser- vs. fettlöslich) & die Körperoberfläche.", "Gewichts- und körperoberflächenbezogene Dosierung statt starrer Einheitsdosis (λ = 1,00).")
+)
