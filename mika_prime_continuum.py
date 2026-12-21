@@ -23,3 +23,24 @@ def evaluate_prime_continuum(x=1000):
 
 if __name__ == "__main__":
     evaluate_prime_continuum(1000)
+
+STATE_PRIMES = {
+    "SCHUTZRAUM_OK": 2,
+    "NULL_PAKETE": 3,
+    "ENERGIE_RUHE": 5,
+    "ATEM_TAKT_618": 7,
+    "LAN_VERBUND": 11,
+    "MENSCH_ENTSCHEIDER": 13
+}
+
+def encode_system_state(active_keys):
+    code = 1
+    for k in active_keys:
+        code *= STATE_PRIMES.get(k, 1)
+    print(f"=== 🔐🔢 MIKA PRIMZAHL-ZUSTANDSKODIERUNG (λ = 1,00) ===")
+    print(f"  • Aktive Säulen : {', '.join(active_keys)}")
+    print(f"  • Eindeutiges Produkt-Siegel : {code} (100 % verlustfrei rückzerlegbar)")
+    return code
+
+if __name__ == "__main__":
+    encode_system_state(["SCHUTZRAUM_OK", "NULL_PAKETE", "ENERGIE_RUHE", "MENSCH_ENTSCHEIDER"])
