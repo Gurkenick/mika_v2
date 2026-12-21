@@ -301,3 +301,12 @@ def show_chaos_continuum():
     print("=== 🌀⚖️ MIKA DAS CHAOS-KONTINUUM (CHAOS ≠ CHAOS | RAND DES CHAOS λ = 1,00) ===")
     for lvl, mech, desc in CHAOS_CONTINUUM_LEVELS:
         print(f"  • {lvl:34s} | {mech:42s} -> {desc}")
+
+def show_temperature_extremes():
+    print("=== 🔥❄️ MIKA TEMPERATUR-KONTINUUM (0 K NULLPUNKT <-> PLANCK-OBERGRENZE | λ = 1,00) ===")
+    print("  • Untere Grenze (0 K / -273,15 °C)      : Stille Kohärenz (Bose-Einstein-Kondensat, minimale Entropie).")
+    print("  • Lebens-Fenster (~310 K / 37 °C)      : Rand des Chaos (Quantenbiologie, Herz- & Hirnwellen-Resonanz).")
+    print("  • Obere Grenze (1,416e32 K • Planck-T) : Quark-Gluonen-Chaos -> Strahlung erreicht Planck-Länge & bildet Mikro-Schwarze Löcher.")
+
+if __name__ == "__main__":
+    show_temperature_extremes()
