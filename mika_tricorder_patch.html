@@ -28,6 +28,18 @@
   </div>
 </div>
 
+
+<div class="card" style="border-color:#38bdf8">
+  <strong style="color:#38bdf8">⚡ 5-W-Schnellkarte für Notruf &amp; Fachpersonal (Sofort-Abwicklung)</strong>
+  <div style="font-size:13px;line-height:1.5;margin-top:8px">
+    <div><strong>1. WO:</strong> <span id="w_wo">Standort per Klick erfassen oder Adresse nennen</span> <button onclick="getLoc()" style="padding:3px 8px;font-size:11px">📍 Ort prüfen</button></div>
+    <div><strong>2. WAS:</strong> <span id="w_was">Noch keine Wund-/Lage-Auswahl getroffen</span></div>
+    <div><strong>3. WIE VIELE:</strong> <select id="w_wieviele" style="background:#0f172a;color:#fff;border:1px solid #334155;border-radius:6px;padding:2px 6px"><option>1 Person</option><option>2 Personen</option><option>Mehrere Personen</option></select></div>
+    <div><strong>4. WELCHE Zeichen:</strong> <span id="w_welche">Bewusstsein &amp; Atmung prüfen (Mensch entscheidet)</span></div>
+    <div><strong>5. WARTEN:</strong> Gespräch erst beenden, wenn die Leitstelle (112) auflegt.</div>
+  </div>
+</div>
+
 <div class="card">
   <strong>1. Teststreifen-Indikator (pH &amp; Wundbild wählen)</strong>
   <div class="btns">
@@ -61,7 +73,7 @@ function pick(k){
   const [c,t,d]=MODS[k];
   const o=document.getElementById('out');
   o.style.borderLeftColor=c;
-  o.innerHTML='<strong style="color:'+c+'">'+t+'</strong><br>'+d;
+  o.innerHTML='<strong style="color:'+c+'">'+t+'</strong><br>'+d; document.getElementById('w_was').textContent=t; document.getElementById('w_welche').textContent=d.replace(/<[^>]*>/g,'');
 }
 async function startCam(){
   const v=document.getElementById('vid');
@@ -72,4 +84,5 @@ async function startCam(){
 }
 function callTrusted(){const n=localStorage.getItem("mika_trusted")||prompt("Rufnummer deiner Vertrauensperson hinterlegen:");if(n){localStorage.setItem("mika_trusted",n);location.href="tel:"+n;}}
 setInterval(()=>{const b=document.getElementById("breathBar");if(b)b.textContent=Math.sin(Date.now()*0.001017)>=0?"🌊 Ruhig EINATMEN (3 s)...":"🍃 Sanft AUSATMEN (3 s)...";},400);
+function getLoc(){if(!navigator.geolocation){document.getElementById("w_wo").textContent="GPS nicht aktiv";return;}navigator.geolocation.getCurrentPosition(p=>{document.getElementById("w_wo").textContent=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5);},()=>{document.getElementById("w_wo").textContent="Standort-Freigabe abgelehnt";});}
 </script></body></html>
