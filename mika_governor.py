@@ -141,3 +141,16 @@ def write_gov_status(cfg, ram_mb=90.0):
     with open("/dev/shm/mika_gov_status.json", "w") as f:
         json.dump(data, f)
     return data
+
+def set_thermal_target(target_c=48):
+    target_c = max(38, min(72, int(target_c)))
+    mode = "ruhe" if target_c <= 44 else ("mitte" if target_c <= 55 else "kraft")
+    cfg = set_continuum_throttle(mode)
+    cfg["temp_c"] = target_c
+    write_gov_status(cfg, 89.7)
+    print(f"=== 🌡️❄️ MIKA THERMIK-ZIEL EINGESTELLT: {target_c} °C (Korridor 15–75 °C | Modus: {cfg['label']} | λ = 1,00) ===")
+    return cfg
+
+if __name__ == "__main__":
+    if len(sys.argv) > 2 and sys.argv[1] == "thermik":
+        set_thermal_target(sys.argv[2])
