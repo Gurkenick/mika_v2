@@ -12,3 +12,21 @@ def show_sense_profile():
 
 if __name__ == "__main__":
     show_sense_profile()
+
+import os, hashlib
+
+NOISE_HARVEST_STRATEGIES = [
+    ("1. Stochastische Resonanz", "Schwaches Signal + gezieltes Rauschen", "Hebt feinste Muster über die Messschwelle."),
+    ("2. Differenz-Auslöschung",  "(Signal + Störung) - Referenz-Störung", "Löscht Gleichtakt-Störungen wie Lkw oder Brummen aus."),
+    ("3. Sensor-Rauschen als TRNG","Thermisches Bit-Rauschen",              "Erzeugt echte Zufallsschlüssel für den Schutzraum (λ = 1,00).")
+]
+
+def show_noise_utilization():
+    seed = hashlib.sha256(os.urandom(16)).hexdigest()[:16]
+    print("=== 🌊⚡ MIKA STÖRUNGS-NUTZUNG (RAUSCHEN ALS ENERGIE, SIGNALHEBEL & ZUFALL | λ = 1,00) ===")
+    for name, mech, gain in NOISE_HARVEST_STRATEGIES:
+        print(f"  • {name:28s} | {mech:37s} -> {gain}")
+    print(f"  • Live-TRNG-Schlüsselanker  : {seed} (aus Hardware-Entropie)")
+
+if __name__ == "__main__":
+    show_noise_utilization()
