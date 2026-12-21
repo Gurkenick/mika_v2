@@ -64,3 +64,14 @@ def test_7d_elastic_resonance(impulse=0.25):
 
 if __name__ == "__main__":
     test_7d_elastic_resonance(0.25)
+
+def expand_7d_plus_lambda_to_8d():
+    dims_7 = ["D1:Energie", "D2:Thermik", "D3:Takt", "D4:Klang", "D5:Mobil", "D6:Speicher", "D7:Verfassung"]
+    d8 = "D8:λ-Oktave (Gesamt-Resonanz & Mensch als letzter Entscheider)"
+    print("=== 🎼♾️ MIKA 7D + λ -> 8D-OKTAVE (DER SCHLIESSENDE RESONANZKREIS • λ = 1,00) ===")
+    print("  • 7 Arbeits-Dimensionen :", " | ".join(dims_7))
+    print("  • 8. Kopplungs-Achse    :", d8)
+    print("  • Analogie              : 7 Tonleiter-Stufen + 8. Oktave | Edelgas-Oktett | Oktonionen-Symmetrie")
+
+if __name__ == "__main__":
+    expand_7d_plus_lambda_to_8d()
