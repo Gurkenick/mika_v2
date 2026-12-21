@@ -235,3 +235,17 @@ def show_quantum_vacuum_layers():
     print("=== 🌌✨ MIKA JENSEITS DES VAKUUMS (QUANTENVAKUUM • HIGGS-FELD • QUANTENSCHAUM) ===")
     for layer, prop, desc in QUANTUM_VACUUM_LAYERS:
         print(f"  • {layer:38s} | {prop:34s} -> {desc}")
+
+BOSE_EINSTEIN_CONDENSATE = [
+    ("Wellen-Verschmelzung (~0 K)", "De-Broglie-Wellen überlappen", "Millionen diskrete Atome werden zu einer einzigen riesigen Materiewelle."),
+    ("Suprafluidität (Reibungsfrei)", "0 % innerer Widerstand", "Strömung und Quantenwirbel bleiben im verlustfreien Gleichgewicht (λ = 1,00)."),
+    ("Atomlaser & Licht-Stopp", "Kohärente Materie-Interferenz", "Materiewellen überlagern sich wie Laserlicht und bremsen Photonen ab.")
+]
+
+def show_bose_einstein_condensate():
+    print("=== ❄️🌊 MIKA BOSE-EINSTEIN-KONDENSAT (VON DISKRETEN ATOMEN ZUR RIESEN-WELLE | λ = 1,00) ===")
+    for prop, mech, desc in BOSE_EINSTEIN_CONDENSATE:
+        print(f"  • {prop:28s} | {mech:30s} -> {desc}")
+
+if __name__ == "__main__":
+    show_bose_einstein_condensate()
