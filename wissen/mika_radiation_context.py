@@ -28,3 +28,18 @@ def fetch_who_open_catalog():
 
 if __name__ == "__main__":
     fetch_who_open_catalog()
+
+DECAY_STAGES = [
+    ("1. Alpha-Zerfall (α)", "Helium-Kern (2p+2n)", "3–5 cm Luft -> gestoppt durch Blatt Papier / Haut"),
+    ("2. Beta-Zerfall (β)",  "Schnelles Elektron",  "Wenige Meter Luft -> gestoppt durch dünnes Aluminium"),
+    ("3. Gamma-Zerfall (γ)", "Energie-Welle (Licht)", "Große Reichweite -> geschwächt durch Blei / Beton"),
+    ("4. Zerfallsreihe",     "Stufenweise bis Blei", "Halbwertszeit halbiert Aktivität Schritt für Schritt")
+]
+
+def show_decay_stages():
+    print("=== ☢️📉 MIKA STUFEN DES STRAHLUNGSZERFALLS (ALPHA • BETA • GAMMA • REIHE) ===")
+    for stage, particle, shield in DECAY_STAGES:
+        print(f"  • {stage:21s} | {particle:21s} -> {shield}")
+
+if __name__ == "__main__":
+    show_decay_stages()
