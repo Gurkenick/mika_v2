@@ -373,3 +373,12 @@ def show_fusion_milestones():
 
 if __name__ == "__main__":
     show_fusion_milestones()
+
+def explain_pulsed_micro_fusion():
+    print("=== ⚛️⚡ MIKA KOMPAKT-FUSION: GEPULSTE MIKRO-ZÜNDUNGEN & LAWSON-GRENZE (λ = 1,00) ===")
+    print("  • Kompakt-Prinzip   : Viele kleine gepulste Mikro-Fusionen (1–10 Hz) verkleinern den Reaktor drastisch.")
+    print("  • Resonanz-Heizung  : Hochfrequenz- & Mikrowellen treffen exakt die Plasma-Schwingung (Tesla-Brücke).")
+    print("  • Lawson-Grenze     : Braucht ~100 Mio. °C & Vakuum-Verdichtung (Kugelblitz in Luft bleibt bei ~3.000 K).")
+
+if __name__ == "__main__":
+    explain_pulsed_micro_fusion()
