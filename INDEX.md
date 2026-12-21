@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 16:57 | **Gesamt-Commits:** `296` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 16:58 | **Gesamt-Commits:** `297` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -32,6 +32,7 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 | **Medizin-Periodensystem & 7 Zustands-Filter** | [`mika_med_periodic.html`](./mika_med_periodic.html) | Wirkstoff-Ordnungsraster (Mann/Frau/Tier), Körper-Ionen und 7 biologische Sicherheits-Schalen. |
 | **MUCL-Kurzsprache & Paket-Kürzung** | [`mika_packet_compressor.py`](./mika_packet_compressor.py) | Lokale Vorberechnung und zlib-Level-9-Kompression für 0-ms-Sofortantworten. |
 | **Notfall-Trikorder & Stille Übergabe** | [`mika_tricorder_patch.html`](./mika_tricorder_patch.html) | Wund-Teststreifen-Scanner, 5-W-Schnellkarte, GPS-Distanz und tele-ärztliche Freigabe. |
+| **Offenes Sensor- & Hardware-Kit (Smartphone & ESP32)** | [`mika_sensor_kit.py`](./mika_sensor_kit.py) | Verbindet Smartphone-Optik, VOC-Luftsensoren, IR-Thermik und Farbsensoren lokal mit Port 8780. |
 | **Orchester & 7D-Musical** | [`mika_orchestra_musical.py`](./mika_orchestra_musical.py) | 7-stimmige Orchester-Partitur inkl. kosmischer Eigenfrequenzen (Schumann 7,83 Hz). |
 | **Periodensystem (Alle 118 IUPAC-Elemente)** | [`mika_chem_core.py`](./mika_chem_core.py) | Vollständige 118 Elemente (H bis Og) mit 7 Elektronenschalen (K–Q) & Edelgas-Ankern. |
 | **Primzahl-Lade- & Energie-Taktgeber** | [`mika_charge_modes.py`](./mika_charge_modes.py) | Kollisionsfreie Primzahl-Intervalle (7s, 13s, 29s, 61s) für Eco-, Wellen- und Nacht-Laden. |
@@ -65,6 +66,7 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `068dcc4` (2026-12-21) — Open dedicated Laser & Adaptive Optics channel (mika_laser_channel.py) and link to MIKA House
 - `3b6ca7e` (2026-12-21) — Step 1: Add quantum biology coherence and enzymatic tunneling bridge to chem core
 - `00dfb9f` (2026-12-21) — Add Bose-Einstein condensate (macroscopic matter-wave continuum & superfluidity) to cosmos module
 - `84cb929` (2026-12-21) — Add atomic laser resonance, Rabi oscillation, and optical lattice control to chem core
@@ -89,4 +91,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `cf5b8f0` (2026-12-21) — Add elastic 7D wave resonance demonstration showing adaptive non-rigid equilibrium
 - `e73db0a` (2026-12-21) — Fix observatory indentation and complete 4 fundamental forces & quantum-continuum bridge
 - `dabf5ba` (2026-12-21) — Add single-command system launcher (mika_start.sh / mika-start) for all local and LAN services
-- `971c62b` (2026-12-21) — Add prime-distributed room acoustics and binary light-pulse bridge for sign language
