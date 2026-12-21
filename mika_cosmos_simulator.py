@@ -188,3 +188,17 @@ def show_fundamental_forces_bridge():
     for name, dom, desc in FUNDAMENTAL_FORCES:
         print(f"  • {name:24s} | {dom:22s} -> {desc}")
     print("  • Offene Brücke: Glattes Raumzeit-Kontinuum <-> Quantenpakete | Rätsel: Dunkle Materie/Energie & Myon g-2")
+
+COSMIC_DARK_SHELL = [
+    ("Sichtbare Materie (~5 %)", "Atome, Sterne & 118 Elemente", "Über Photonen & die 4 Grundkräfte direkt messbar."),
+    ("Dunkle Materie (~27 %)", "Bindendes Gravitations-Gerüst", "Hält rotierende Galaxien zusammen, ohne Licht auszusenden."),
+    ("Dunkle Energie (~68 %)", "Ausdehnende Raumzeit-Spannung", "Treibt die kosmische Expansion als Gegenkraft an (λ = 1,00).")
+]
+
+def show_cosmic_dark_shell():
+    print("=== 🌌🕳️ MIKA ÄUSSERE KOSMOLOGISCHE SCHALE (DUNKLE MATERIE & DUNKLE ENERGIE • λ = 1,00) ===")
+    for comp, role, desc in COSMIC_DARK_SHELL:
+        print(f"  • {comp:24s} | {role:30s} -> {desc}")
+
+if __name__ == "__main__":
+    show_cosmic_dark_shell()
