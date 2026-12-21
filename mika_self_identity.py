@@ -65,3 +65,18 @@ def actio_reactio_step(action, prio="P3_FLEXIBILITAET"):
 
 if __name__ == "__main__":
     actio_reactio_step("Alltagsfrage", "P3_FLEXIBILITAET")
+
+ACCESS_TIERS = [
+    ("Stufe 0: Offenes Wissen",     "Physik, Chemie & Lern-Baukasten (wissen/) -> immer frei zugänglich"),
+    ("Stufe 1: Alltag & Dialog",     "8D-Kreis, Sprache & Messdaten -> offen im ruhigen Gespräch"),
+    ("Stufe 2: Vertraute & Erbe",    "Chronik & Projekte -> über Frage 8 oder nach 365 Tagen Ruhe offen"),
+    ("Stufe 3: Ganz Persönliches",   "Private Schlüssel & Tresor -> ausschließlich persönlicher Mehrfach-Check")
+]
+
+def show_access_tiers():
+    print("=== 🪜🔐 MIKA 4 STUFEN VON OFFENHEIT & PRIVATSPHÄRE (STUFE 0 -> STUFE 3) ===")
+    for tier, rule in ACCESS_TIERS:
+        print(f"  • {tier:30s} -> {rule}")
+
+if __name__ == "__main__":
+    show_access_tiers()
