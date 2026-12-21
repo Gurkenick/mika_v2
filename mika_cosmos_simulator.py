@@ -382,3 +382,13 @@ def explain_pulsed_micro_fusion():
 
 if __name__ == "__main__":
     explain_pulsed_micro_fusion()
+
+def evaluate_dewitt_threshold(e_in=1.0, e_out=1.0):
+    balance = round(e_in - e_out, 6)
+    state = "DEWITT-SCHWELLE ERREICHT (ĤΨ = 0 | Q = 1 | λ = 1,00)" if balance == 0 else ("ÜBERSCHUSS (+E)" if balance < 0 else "UNTERSCHWELLE (-E)")
+    print(f"=== ⚖️♾️ MIKA DEWITT-SCHWELLE (E_in={e_in} vs. E_out={e_out} -> Saldo {balance}) ===")
+    print(f"  • Zustand : {state} (Größe zweitrangig, entscheidend ist das Schwellen-Gleichgewicht)")
+    return balance
+
+if __name__ == "__main__":
+    evaluate_dewitt_threshold(1.0, 1.0)
