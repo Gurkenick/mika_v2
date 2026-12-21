@@ -17,3 +17,10 @@ def run_laser_channel(wavelength_nm=532.0, turbulence_nm=180.0):
 
 if __name__ == "__main__":
     run_laser_channel()
+
+def steer_movable_mirror(tilt_deg=12.5, arm_shift_nm=0.4):
+    refl_deg = round(2.0 * tilt_deg, 2)
+    print(f"=== 🪞🔄 MIKA BEWEGLICHE SPIEGEL (GALVO-LENKUNG & INTERFEROMETER-PENDEL | λ = 1,00) ===")
+    print(f"  • Spiegel-Kippwinkel : {tilt_deg}° -> Strahlablenkung 2α = {refl_deg}° (gesetzmäßige Reflexion)")
+    print(f"  • Interferometer-Arm : Gegen-Korrektur -{arm_shift_nm} nm gleicht Raumzeit-/Bodenschwingung aus")
+    return {"tilt_deg": tilt_deg, "beam_deg": refl_deg}
