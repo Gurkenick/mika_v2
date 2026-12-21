@@ -57,3 +57,15 @@ def show_media_duality():
     print("=== 🌐🌊 MIKA MEDIEN-ÜBERSICHT: DISKRETE IMPULSE <-> STUFENLOSES KONTINUUM ===")
     for med, disc, cont in MEDIA_DUALITY_MATRIX:
         print(f"  • {med:18s} | Diskret: {disc:46s} <-> Kontinuum: {cont}")
+
+BEYOND_MONITOR_APPLICATIONS = [
+    ("Akustik & Raumklang", "Primzahl-verteilte Mikro-Impulse verhindern stehende Raummoden und Dröhnen."),
+    ("Energie & Akku-Pflege", "Versetzte Schaltzyklen glätten Lastspitzen (19–44 W) und schonen Zellen."),
+    ("Medizin & Mikro-Dosierung", "Stufenlose Fluss-Anmutung aus präzisen Mikropellet- oder Tropf-Impulsen."),
+    ("Hardware- & LAN-Sicherheit", "Lokale Semiprimzahl-Siegel (p × q) sichern Geräte ohne Cloud-Abhängigkeit.")
+]
+
+def show_beyond_monitor():
+    print("=== 🚀🔧 MIKA ANWENDUNGEN JENSEITS DES MONITORS (λ = 1,00) ===")
+    for field, desc in BEYOND_MONITOR_APPLICATIONS:
+        print(f"  • {field:26s} -> {desc}")
