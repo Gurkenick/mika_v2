@@ -36,7 +36,13 @@
     <div><strong>2. WAS:</strong> <span id="w_was">Noch keine Wund-/Lage-Auswahl getroffen</span></div>
     <div><strong>3. WIE VIELE:</strong> <select id="w_wieviele" style="background:#0f172a;color:#fff;border:1px solid #334155;border-radius:6px;padding:2px 6px"><option>1 Person</option><option>2 Personen</option><option>Mehrere Personen</option></select></div>
     <div><strong>4. WELCHE Zeichen:</strong> <span id="w_welche">Bewusstsein &amp; Atmung prüfen (Mensch entscheidet)</span></div>
-    <div><strong>5. WARTEN:</strong> Gespräch erst beenden, wenn die Leitstelle (112) auflegt.</div>
+    
+  <div id="distBox" style="margin-top:6px;padding:8px;border-radius:8px;background:#091322;color:#a5f3fc;font-size:12.5px">
+    🏥 <strong>Nächste Hilfe-Anker (Neuötting / Altötting):</strong><br>
+    • Feuerwehr &amp; Rettungswache Neuötting (~0,8 km) • InnKlinikum Altötting (~2,5 km)<br>
+    • <strong>112 Integrierte Leitstelle:</strong> Feuerwehr &amp; Rettungsdienst sitzen in einem Raum und bleiben am Telefon bei dir.
+  </div>
+<div><strong>5. WARTEN:</strong> Gespräch erst beenden, wenn die Leitstelle (112) auflegt.</div>
   </div>
 </div>
 
@@ -84,5 +90,7 @@ async function startCam(){
 }
 function callTrusted(){const n=localStorage.getItem("mika_trusted")||prompt("Rufnummer deiner Vertrauensperson hinterlegen:");if(n){localStorage.setItem("mika_trusted",n);location.href="tel:"+n;}}
 setInterval(()=>{const b=document.getElementById("breathBar");if(b)b.textContent=Math.sin(Date.now()*0.001017)>=0?"🌊 Ruhig EINATMEN (3 s)...":"🍃 Sanft AUSATMEN (3 s)...";},400);
-function getLoc(){if(!navigator.geolocation){document.getElementById("w_wo").textContent="GPS nicht aktiv";return;}navigator.geolocation.getCurrentPosition(p=>{document.getElementById("w_wo").textContent=p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5);},()=>{document.getElementById("w_wo").textContent="Standort-Freigabe abgelehnt";});}
+function haversine(lat1,lon1,lat2,lon2){const R=6371,dLat=(lat2-lat1)*Math.PI/180,dLon=(lon2-lon1)*Math.PI/180,a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;return (R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))).toFixed(1);}
+function getLoc(){if(!navigator.geolocation){document.getElementById("w_wo").textContent="GPS nicht aktiv";return;}navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,dF=haversine(la,lo,48.2425,12.6908),dK=haversine(la,lo,48.2255,12.6775);document.getElementById("w_wo").textContent=la.toFixed(5)+", "+lo.toFixed(5)+" (±"+Math.round(p.coords.accuracy)+"m)";document.getElementById("distBox").innerHTML="🏥 <strong>Live-Distanzen vom exakten Standpunkt:</strong><br>• Feuerwehr / Rettung Neuötting: <strong>"+dF+" km</strong> • InnKlinikum Altötting: <strong>"+dK+" km</strong><br>• <strong>112 Integrierte Leitstelle:</strong> Feuerwehr &amp; Rettung arbeiten in einem Raum und begleiten dich am Telefon.";},()=>{document.getElementById("w_wo").textContent="Standort-Freigabe abgelehnt";});}
+window.addEventListener("load",()=>setTimeout(getLoc,600));
 </script></body></html>
