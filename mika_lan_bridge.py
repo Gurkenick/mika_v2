@@ -13,7 +13,9 @@ class H(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_GET(self):
         u = urllib.parse.urlparse(self.path)
-        if u.path == "/claim":
+        if u.path == "/tricorder":
+            d, ct = open(os.path.join(REPO, "mika_tricorder_patch.html"), "rb").read(), "text/html; charset=utf-8"
+        elif u.path == "/claim":
             q = urllib.parse.parse_qs(u.query)
             res = {"status": claim_task(q.get("task", ["standard"])[0], q.get("node", ["PC-1"])[0]), "lambda": 1.0}
             d, ct = json.dumps(res, ensure_ascii=False).encode(), "application/json"

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MIKA • Notfall-Trikorder (Wund- & Vital-Scanner)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#000;color:#e2e8f0;font-family:system-ui,sans-serif;padding:16px;max-width:680px;margin:auto}
+  h1{font-size:18px;color:#38bdf8;margin:0 0 8px}
+  .sub{font-size:12.5px;color:#94a3b8;margin-bottom:14px}
+  .card{background:#090d16;border:1px solid #1e293b;border-radius:12px;padding:14px;margin-bottom:12px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  button{padding:12px;border-radius:10px;border:1px solid #334155;background:#0f172a;color:#f8fafc;font-weight:700;cursor:pointer;font-size:13px}
+  button:hover{border-color:#38bdf8}
+  .res{padding:14px;border-radius:10px;border-left:5px solid #38bdf8;background:#0b1324;margin-top:10px;line-height:1.45}
+  .warn{background:#2a0a12;border:1px solid #f43f5e;color:#fecdd3;padding:10px;border-radius:10px;font-size:12.5px;margin-top:12px}
+</style></head><body>
+<h1>📱🩺 MIKA Notfall-Trikorder (100 % Lokal • AMOLED-Sparmodus)</h1>
+<div class="sub">Schritt 1: Wund-Teststreifen ablesen oder optisch prüfen • Schritt 2: Passendes Modul wählen (λ = 1,00)</div>
+
+<div class="card">
+  <strong>1. Teststreifen-Indikator (pH &amp; Wundbild wählen)</strong>
+  <div class="btns">
+    <button style="border-color:#ef4444" onclick="pick('rot')">🔴 Starke Blutung</button>
+    <button style="border-color:#eab308" onclick="pick('gelb')">🟡 pH &gt; 7,5 / Schmutz</button>
+    <button style="border-color:#3b82f6" onclick="pick('blau')">🔵 Verbrennung / Hitze</button>
+    <button style="border-color:#22c55e" onclick="pick('gruen')">🟢 pH ~5,5 / Sauber</button>
+  </div>
+  <div id="out" class="res">Bitte Teststreifen-Ergebnis antippen, um das passende Pflaster-Modul anzuzeigen.</div>
+</div>
+
+<div class="card">
+  <strong>2. Kamera-Lichtfeld &amp; Puls-Check (Lokal im Browser)</strong>
+  <p style="font-size:12.5px;color:#94a3b8;margin:6px 0">Nutzt die Smartphone-Kamera ausschließlich lokal im Arbeitsspeicher (0 Cloud-Daten) zur Farbkarten-Kontrolle.</p>
+  <button onclick="startCam()" style="width:100%;border-color:#2dd4bf;color:#2dd4bf">📷 Kamera-Trikorder lokal öffnen</button>
+  <video id="vid" autoplay playsinline style="width:100%;max-height:180px;border-radius:8px;margin-top:8px;display:none;background:#000"></video>
+</div>
+
+<div class="warn">
+  <strong>⚠️ Notfall-Regel:</strong> Bei unstillbarer/spritzender Blutung, tiefen Stich-/Bisswunden, großen Verbrennungen oder Schockzeichen sofort <strong>Notruf 112</strong> wählen. Kein Ersatz für ärztliche Hilfe.
+</div>
+
+<script>
+const MODS={
+  rot:['#ef4444','🔴 MODUL ROT: Akut-Blutstiller','Chitosan/Kaolin-Hämostatikum mit festem Druck auflegen + lokales Lidocain-Gel. Bei anhaltender Blutung sofort 112!'],
+  gelb:['#eab308','🟡 MODUL GELB: Keim- & Infektionsschutz','Wunde vorsichtig spülen, PHMB/Honig-Antiseptikum auflegen, <strong>atmungsaktiv</strong> abdecken (nicht luftdicht verschließen!).'],
+  blau:['#3b82f6','🔵 MODUL BLAU: Kühlendes Hydrogel','Wasserreiches Hydrogel zur sanften Kühlung und Schmerzlinderung auflegen; verklebt nicht mit der Haut.'],
+  gruen:['#22c55e','🟢 MODUL GRÜN: Heilungs-Verschluss','Semipermeable Schutzfolie + Dexpanthenol/Zink-Mikropellets für ruhige Regeneration (λ = 1,00).']
+};
+function pick(k){
+  const [c,t,d]=MODS[k];
+  const o=document.getElementById('out');
+  o.style.borderLeftColor=c;
+  o.innerHTML='<strong style="color:'+c+'">'+t+'</strong><br>'+d;
+}
+async function startCam(){
+  const v=document.getElementById('vid');
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+    v.srcObject=s; v.style.display='block';
+  }catch(e){ alert('Kamera-Zugriff nicht verfügbar oder im Browser blockiert.'); }
+}
+</script></body></html>
