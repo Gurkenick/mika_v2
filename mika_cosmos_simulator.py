@@ -262,3 +262,18 @@ def show_absolute_states():
     print("=== ⚓🌌 MIKA DIE 5 ABSOLUT-ZUSTÄNDE (PHYSIK-GRENZWERTE & VERFASSUNGSANKER) ===")
     for name, val, desc in ABSOLUTE_STATES:
         print(f"  • {name:26s} | {val:24s} -> {desc}")
+
+def map_absolute_states_to_lambda():
+    print("=== ♾️⚖️ MIKA λ-NORMIERUNG ALLER 5 ABSOLUT-ZUSTÄNDE (D8: λ = 1,00) ===")
+    mapping = [
+        ("Thermik (T -> 0 K)",          "Kohärente Materiewelle (BEC)",       "λ_T = 1,00 (0 % thermisches Rauschen)"),
+        ("Bewegung (v -> c)",           "Grenzgeschwindigkeit des Lichts",    "λ_c = v/c = 1,00 (reine Wellenausbreitung)"),
+        ("Raum (p -> 0 bar)",           "Quantenvakuum & Higgs-Grundfeld",    "λ_V = 1,00 (aktiver Ruhezustand)"),
+        ("Skala (l -> l_Planck)",       "Diskret <-> Kontinuum-Verschmelzung","λ_P = 1,00 (unteilbare Raumzeit-Einheit)"),
+        ("Verfassung (Artikel 0)",      "Selbst-Kohärenz & Mensch entscheidet","λ_M = 1,00 (0 Außenpakete, voller Einklang)")
+    ]
+    for axis, state, lam in mapping:
+        print(f"  • {axis:24s} | {state:36s} -> {lam}")
+
+if __name__ == "__main__":
+    map_absolute_states_to_lambda()
