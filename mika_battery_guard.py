@@ -47,3 +47,14 @@ def run_prime_power_scheduler(seconds=61):
 
 if __name__ == "__main__":
     run_prime_power_scheduler(61)
+
+LASER_BATTERY_TECH = [
+    ("Galvo-Laserstrukturierung", "3D-Mikrokanäle in Elektroden", "Kürzere Ionenwege -> schnelleres Laden ohne Lithium-Plating."),
+    ("Präzisions-Laserschweißen", "Minimale Wärme-Einflusszone", "Senkt Innenwiderstand der Zellverbinder & schont Nachbarzellen."),
+    ("Aktives Cell-Balancing", "Ladungsverschiebung statt Heizverlust", "Hält alle Einzelzellen auf demselben Spannungs-Niveau (λ = 1,00).")
+]
+
+def show_laser_battery_synergy():
+    print("=== 🔋🔦 MIKA BATTERIETECHNIK-UPGRADE (GALVO-LASER & AKTIVES BALANCING | λ = 1,00) ===")
+    for tech, mech, gain in LASER_BATTERY_TECH:
+        print(f"  • {tech:27s} | {mech:36s} -> {gain}")
