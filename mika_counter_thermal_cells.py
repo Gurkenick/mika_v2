@@ -60,3 +60,15 @@ def calc_triple_hybrid_harvester(body_mw=4.8, kinetic_mw=2.1, indoor_pv_mw=3.5):
 
 if __name__ == "__main__":
     calc_triple_hybrid_harvester()
+
+def calc_effective_harvester_power(body_avg_mw=3.5, kinetic_avg_mw=0.8, pv_avg_mw=1.8, pmic_eff=0.85):
+    gross_mw = body_avg_mw + kinetic_avg_mw + pv_avg_mw
+    net_mw = round(gross_mw * pmic_eff, 2)
+    net_mwh_day = round(net_mw * 24.0, 1)
+    print(f"=== 📊⚡ MIKA EFFEKTIVE 24h-NETTOLEISTUNG (HARVESTER-BILANZ | λ = 1,00) ===")
+    print(f"  • Brutto-Tagesmittel : {gross_mw:.2f} mW | PMIC-Wirkungsgrad: {int(pmic_eff*100)} %")
+    print(f"  • Effektive Leistung : {net_mw} mW Dauerleistung ({net_mwh_day} mWh/Tag -> reicht für Puls + Temp + BLE)")
+    return {"net_mw": net_mw, "net_mwh_day": net_mwh_day}
+
+if __name__ == "__main__":
+    calc_effective_harvester_power()
