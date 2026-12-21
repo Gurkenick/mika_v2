@@ -1,3 +1,4 @@
+import datetime
 import sys
 # SILENCE_LOCK_ENABLED
 import os, subprocess, shutil
@@ -126,7 +127,7 @@ def auto_govern_step():
         load1 = os.getloadavg()[0]
     except Exception:
         load1 = 0.5
-    mode = "ruhe" if load1 < 0.6 else ("kraft" if load1 > 2.2 else "mitte")
+    h = datetime.datetime.now().hour; mode = "ruhe" if (load1 < 0.6 or (h >= 18 and load1 < 1.2)) else ("kraft" if load1 > 2.2 else "mitte")
     return set_continuum_throttle(mode)
 
 if __name__ == "__main__":
