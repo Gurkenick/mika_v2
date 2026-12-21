@@ -11,3 +11,14 @@ def show_one_health_strategies():
 
 if __name__ == "__main__":
     show_one_health_strategies()
+
+def detect_subtle_anomaly(baseline, current, label="Signal"):
+    diff = round(current - baseline, 2)
+    pct = round((abs(diff) / max(0.01, abs(baseline))) * 100, 1)
+    status = "🔍 KLEINE BESONDERHEIT ERKANNT -> Ruhig beobachten & abgleichen" if pct >= 12.0 else "🟢 IM NORMALEN RAHMEN"
+    print(f"=== 🔬🎯 MIKA BESONDERHEITEN-CHECK ({label}: Basis {baseline} -> Aktuell {current} | Δ {diff:+} / {pct}%) ===")
+    print(f"  • Bewertung : {status}")
+    return pct >= 12.0
+
+if __name__ == "__main__":
+    detect_subtle_anomaly(100.0, 115.0, "Umwelt-/Biomarker")
