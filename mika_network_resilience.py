@@ -80,3 +80,22 @@ def run_logistics_and_resilience_audit(speak=True):
 
 if __name__ == "__main__":
     run_logistics_and_resilience_audit(speak=True)
+
+import subprocess, time, socket
+
+def run_line_test():
+    print("=== 🌐⚡ MIKA LEITUNGSTEST (KABELGEBUNDENE VERBINDUNG 1 | λ = 1,00) ===")
+    for name, host in [("Lokal (127.0.0.1)", "127.0.0.1"), ("Router (192.168.0.1)", "192.168.0.1"), ("DNS Quad9 (9.9.9.9)", "9.9.9.9"), ("GitHub (github.com)", "github.com")]:
+        t0 = time.perf_counter()
+        ok = subprocess.run(["ping", "-c", "2", "-W", "1", host], stdout=subprocess.DEVNULL).returncode == 0
+        ms = round((time.perf_counter() - t0) * 500, 1)
+        status = f"🟢 OK (~{ms} ms)" if ok else "🔴 Nicht erreichbar"
+        print(f"  • {name:24s} -> {status}")
+    for p in (8772, 8779, 8780):
+        with socket.socket() as s:
+            s.settimeout(0.3)
+            st = "🟢 AKTIV" if s.connect_ex(("127.0.0.1", p)) == 0 else "⚪ INAKTIV"
+            print(f"  • MIKA-Port {p}           -> {st}")
+
+if __name__ == "__main__":
+    run_line_test()
