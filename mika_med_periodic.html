@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><title>MIKA • Medizin-Periodensystem</title>
+<style>
+  body{margin:0;background:#050811;color:#e2e8f0;font-family:system-ui,sans-serif;padding:20px}
+  h1{color:#38bdf8;font-size:20px;margin-top:0}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px}
+  .col{background:#0b1120;border:1px solid #1e293b;border-radius:10px;padding:10px}
+  .col h3{margin:0 0 8px;font-size:13px;color:#fbbf24}
+  .tile{background:#111827;border:1px solid #334155;border-radius:8px;padding:8px;margin-bottom:8px;cursor:pointer}
+  .tile:hover{border-color:#38bdf8}
+  .tile strong{display:block;color:#f8fafc;font-size:14px}
+  .tile span{font-size:11px;color:#94a3b8}
+  .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .fbox{background:#0b1120;border:1px solid #2dd4bf;border-radius:8px;padding:10px;font-size:12.5px}
+  #info{background:#0f172a;border-left:4px solid #38bdf8;padding:12px;margin-bottom:16px;border-radius:6px}
+</style></head><body>
+<h1>💊⚛️ MIKA Medizin-Periodensystem (Wirkstoff-Ordnungsraster • λ = 1,00)</h1>
+<div id="info">Klicke auf ein Element-Feld, um Aufnahmeweg, Patentstatus &amp; Wechselwirkungs-Regel anzuzeigen.</div>
+<div class="grid">
+  <div class="col"><h3>I • COX-Hemmer</h3>
+    <div class="tile" onclick="show('Ibuprofen (Spalte I)','Patentfrei | Mikropellets / Schmelztablette | Nicht mit ASS kombinieren (gleicher Rezeptor).')"><strong>Ibuprofen</strong><span>Z1/Z2 • Patentfrei</span></div>
+    <div class="tile" onclick="show('ASS (Spalte I)','Patentfrei | Orale Tablette (schleimhautreizend) | Blutplättchen- & Schmerzwirkung.')"><strong>ASS</strong><span>Z3 • Patentfrei</span></div>
+  </div>
+  <div class="col"><h3>II • Zentrale Analgetika</h3>
+    <div class="tile" onclick="show('Paracetamol (Spalte II)','Patentfrei | Schmelztablette / Mikropellets | ZNS-Wirkort, Leber-Abbau beachten.')"><strong>Paracetamol</strong><span>Z2 • Patentfrei</span></div>
+    <div class="tile" onclick="show('Metamizol (Spalte II)','Patentfrei | Tropfen / Tablette | Stark schmerz- und krampflösend.')"><strong>Metamizol</strong><span>Z3 • Patentfrei</span></div>
+  </div>
+  <div class="col"><h3>III • Magenschutz (PPI)</h3>
+    <div class="tile" onclick="show('Omeprazol (Spalte III)','Patentfrei | Magensaftresistente Mikropellets | Schützt Magenschleimhaut bei Spalte I.')"><strong>Omeprazol</strong><span>Z2 • Mikropellets</span></div>
+    <div class="tile" onclick="show('Pantoprazol (Spalte III)','Patentfrei | Magensaftresistente Pellets | Geringere CYP-Wechselwirkung.')"><strong>Pantoprazol</strong><span>Z2 • Mikropellets</span></div>
+  </div>
+  <div class="col"><h3>IV • Sublingual-Direkt</h3>
+    <div class="tile" onclick="show('Glyceroltrinitrat (Spalte IV)','Patentfrei | Mundschleimhaut-Spray | Umgeht First-Pass-Effekt, wirkt in Sekunden.')"><strong>Nitroglycerin</strong><span>Z1 • Schleimhaut</span></div>
+    <div class="tile" onclick="show('Vitamin B12 (Spalte IV)','Patentfrei | Sublingual-Tropfen / Schmelzpellet | Direkte Aufnahme ohne Magen-Umweg.')"><strong>Vitamin B12</strong><span>Z1 • Schleimhaut</span></div>
+  </div>
+  <div class="col"><h3>V • Herz-Kreislauf</h3>
+    <div class="tile" onclick="show('Ramipril (Spalte V)','Patentfrei | Langzeit-Basisstandard | Blutdruck- und Gefäßschutz (λ = 1,00).')"><strong>Ramipril</strong><span>Z3 • Basisstandard</span></div>
+    <div class="tile" onclick="show('Bisoprolol (Spalte V)','Patentfrei | Fein teilbare Minitabletten | Geschlechtsspezifische Dosis beachten.')"><strong>Bisoprolol</strong><span>Z2/Z3 • Basisstandard</span></div>
+  </div>
+</div>
+<div class="filters">
+  <div class="fbox"><strong>Biologische Trennung</strong><br>Mann • Frau (Gendermedizin &amp; Chiralität) • Tier (Artgrenzen)</div>
+  <div class="fbox"><strong>Zustands-Schalen 1–3</strong><br>1. Lebensalter • 2. Schwangerschaft • 3. Vorerkrankungen (Leber/Niere)</div>
+  <div class="fbox"><strong>Zustands-Schalen 4–6</strong><br>4. Histologie • 5. Körpergewicht (mg/kg) • 6. Hormonspiegel (Echtzeit)</div>
+</div>
+<script>function show(t,d){document.getElementById('info').innerHTML='<strong>'+t+':</strong> '+d;}</script>
+</body></html>
