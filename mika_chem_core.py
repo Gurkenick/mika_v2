@@ -196,3 +196,15 @@ def show_bio_separation_matrix():
     print("=== 🧬⚖️ MIKA BIOLOGISCHE TRENNUNG (MANN • FRAU • TIER | λ = 1,00) ===")
     for group, biology, rule in BIO_METABOLISM_SEPARATION:
         print(f"  • {group:34s} | {biology:68s} -> {rule}")
+
+PATIENT_STATE_FILTERS = [
+    ("1. Lebensalter (Kind • Erwachsen • Senior)", "Unreife Enzyme bei Kindern; verlangsamte Organ-Clearance im Alter.", "Gewichts- und altersangepasste Dosierung ('Start low, go slow')."),
+    ("2. Schwangerschaft & Stillzeit (Contergan-Lehre)", "Plazenta-Durchlässigkeit, Chiralität (Spiegelbild-Moleküle) & Muttermilch-Übergang.", "Strengster Schutzfilter (Regel 2): Teratogene Stoffe strikt ausschließen."),
+    ("3. Vorerkrankungen (Leber • Niere • Herz)", "Veränderter Abbau und Ausscheidung über Leber-Enzyme (CYP) und Nieren.", "Dosisanpassung oder Wechsel des Abbauwegs zur Vermeidung von Anreicherung."),
+    ("4. Histologie (Gewebe- & Zellstruktur)", "Spezifische Ziel-Rezeptoren, Gewebeschranken (Blut-Hirn-Schranke) & Zelltyp.", "Gezielte Auswahl nach histologischem Befund für maximale Präzision (λ = 1,00).")
+]
+
+def show_patient_state_filters():
+    print("=== 🔬🛡️ MIKA ZUSTANDS-FILTER (ALTER • SCHWANGERSCHAFT • VORERKRANKUNG • HISTOLOGIE) ===")
+    for state, mech, action in PATIENT_STATE_FILTERS:
+        print(f"  • {state:46s} | {mech:66s} -> {action}")
