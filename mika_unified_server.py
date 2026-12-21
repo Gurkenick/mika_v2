@@ -11,7 +11,7 @@ def mk(p):
     class H(http.server.BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def do_GET(self):
-        if self.path == "/gov":
+      if self.path == "/gov":
             import os
             d = open("/dev/shm/mika_gov_status.json","rb").read() if os.path.exists("/dev/shm/mika_gov_status.json") else b"{\"mode\":\"Harmonisch\",\"pct\":55,\"watt\":\"32 W\",\"prime\":13,\"ram_mb\":89.7}"
             self.send_response(200); self.send_header("Content-Type","application/json"); self.end_headers(); self.wfile.write(d); return
