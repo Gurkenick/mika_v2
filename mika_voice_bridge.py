@@ -94,13 +94,3 @@ def _legacy_generate(task_text, auto_apply=False):
     if not code_block:
         if "timer" in low or "wecker" in low or "countdown" in low:
             filename = "mika_eco_timer.py"
-            code_block = '''import time
-
-def mika_timer(seconds=10):
-    print(f"=== MIKA ECO-TIMER ({seconds}s | 0% CPU-Last) ===")
-    for rest in range(seconds, 0, -1):
-        print(f"  Verbleibend: {rest:2d}s", end="\\r", flush=True)
-        time.sleep(1.0)
-    print("\\n[FERTIG] Timer abgelaufen -> System im Ruhe-Gleichgewicht (λ = 1.00)")
-
-        elif "akku" in low or "batterie" in low or "laden" in low:
