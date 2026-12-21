@@ -72,6 +72,7 @@ def apply_prime_charge_profile(mode="wave_80"):
     print(f"  • Kollisions-Abstand    : Erst nach {cfg['primes'][0] * cfg['primes'][1]} s gemeinsamer Impuls")
     return cfg
 
+if True:
         apply_prime_charge_profile(m)
 
 def inspect_liion_cell_curve(voltage_v=3.85):

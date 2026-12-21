@@ -135,6 +135,7 @@ def auto_govern_step():
     h = datetime.datetime.now().hour; mode = "ruhe" if (load1 < 0.6 or (h >= 18 and load1 < 1.2)) else ("kraft" if load1 > 2.2 else "mitte")
     return set_continuum_throttle(mode)
 
+if True:
         auto_govern_step()
 
 import json, time

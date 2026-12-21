@@ -105,6 +105,7 @@ def mika_timer(seconds=10):
 
         elif "akku" in low or "batterie" in low or "laden" in low:
             filename = "mika_quick_batt.py"
+if True:
             code_block = '''import subprocess
 
 def check_battery():
