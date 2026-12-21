@@ -69,6 +69,24 @@
 </div>
 
 <div class="card">
+  
+<div class="card" style="border-color:#06b6d4">
+  <strong style="color:#22d3ee">👁️ Optischer Verlaufs-Check (WAR → IST → SOLL • 100 % Lokal)</strong>
+  <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px">Erfasst Trend-Veränderungen (keine Labor-Histologie/Diagnose — Mensch entscheidet):</div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:12px;text-align:center;margin-bottom:8px">
+    <div style="background:#0f172a;padding:6px;border-radius:6px"><strong>WAR (Start)</strong><br><span id="v_war">14 Atemz./min • Rosig</span></div>
+    <div style="background:#0f172a;padding:6px;border-radius:6px;border:1px solid #22d3ee"><strong>IST (Jetzt)</strong><br><span id="v_ist">Wird geprüft...</span></div>
+    <div style="background:#0f172a;padding:6px;border-radius:6px"><strong>SOLL (Ruhe)</strong><br>12–18/min • λ = 1,00</div>
+  </div>
+  <div class="btns">
+    <button onclick="setOpt('Atemfrequenz erhöht / flach','⚠️ IST: Atemfrequenz/Tiefe auffällig')">🌬️ Atemzug-Takt</button>
+    <button onclick="setOpt('Blässe / Zyanose-Hinweis Lippen','🚨 IST: Hautfarbe/Zyanose-Hinweis')">🫦 Haut / Zyanose</button>
+    <button onclick="setOpt('Pupillen-Reaktion geprüft','👁️ IST: Pupillen-Check dokumentiert')">👁️ Pupillen-Check</button>
+    <button onclick="setOpt('Wundverlauf (WAR→IST) erfasst','🩹 IST: Wundrand-Verlauf erfasst')">🩹 Wund-Verlauf</button>
+  </div>
+</div>
+
+<div class="card">
   <strong>2. Kamera-Lichtfeld &amp; Puls-Check (Lokal im Browser)</strong>
   <p style="font-size:12.5px;color:#94a3b8;margin:6px 0">Nutzt die Smartphone-Kamera ausschließlich lokal im Arbeitsspeicher (0 Cloud-Daten) zur Farbkarten-Kontrolle.</p>
   <button onclick="startCam()" style="width:100%;border-color:#2dd4bf;color:#2dd4bf">📷 Kamera-Trikorder lokal öffnen</button>
@@ -118,4 +136,5 @@ function haversine(lat1,lon1,lat2,lon2){const R=6371,dLat=(lat2-lat1)*Math.PI/18
 function getLoc(){if(!navigator.geolocation){document.getElementById("w_wo").textContent="GPS nicht aktiv";return;}navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,dF=haversine(la,lo,48.2425,12.6908),dK=haversine(la,lo,48.2255,12.6775);document.getElementById("w_wo").textContent=la.toFixed(5)+", "+lo.toFixed(5)+" (±"+Math.round(p.coords.accuracy)+"m)";document.getElementById("distBox").innerHTML="🏥 <strong>Live-Distanzen vom exakten Standpunkt:</strong><br>• Feuerwehr / Rettung Neuötting: <strong>"+dF+" km</strong> • InnKlinikum Altötting: <strong>"+dK+" km</strong><br>• <strong>112 Integrierte Leitstelle:</strong> Feuerwehr &amp; Rettung arbeiten in einem Raum und begleiten dich am Telefon.";},()=>{document.getElementById("w_wo").textContent="Standort-Freigabe abgelehnt";});}
 window.addEventListener("load",()=>setTimeout(getLoc,600));
 const notes=new Set();function addNote(txt){notes.has(txt)?notes.delete(txt):notes.add(txt);const b=document.getElementById("silentCard");if(!notes.size){b.style.display="none";return;}b.style.display="block";b.innerHTML="📋 DISCRETE INFO FÜR EINSATZKRÄFTE:<br>• "+Array.from(notes).join("<br>• ");}
+function setOpt(istTxt,noteTxt){document.getElementById("v_ist").textContent=istTxt;addNote(noteTxt);}
 </script></body></html>
