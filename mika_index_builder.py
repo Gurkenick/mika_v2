@@ -5,6 +5,11 @@ INDEX_MD = os.path.join(REPO_DIR, "INDEX.md")
 README_MD = os.path.join(REPO_DIR, "README.md")
 
 KEYWORD_MAP = [
+    ("Kontinuum & Primzahl-Resonanz (p × q)", "mika_prime_continuum.py", "Verbindet diskrete Primzahl-Impulse und Semiprimzahl-Siegel mit einem stufenlosen Kontinuum."),
+    ("LAN- & Chip-Verteiler (PC-1 • PC-2 • Handy)", "mika_lan_bridge.py", "Verteilt Rechen- und Netzwerkarbeit nach Gerätestärke ohne Doppelarbeit (Port 8780)."),
+    ("Medizin-Periodensystem & 7 Zustands-Filter", "mika_med_periodic.html", "Wirkstoff-Ordnungsraster (Mann/Frau/Tier), Körper-Ionen und 7 biologische Sicherheits-Schalen."),
+    ("Notfall-Trikorder & Stille Übergabe", "mika_tricorder_patch.html", "Wund-Teststreifen-Scanner, 5-W-Schnellkarte, GPS-Distanz und tele-ärztliche Freigabe."),
+    ("Primzahl-Lade- & Energie-Taktgeber", "mika_charge_modes.py", "Kollisionsfreie Primzahl-Intervalle (7s, 13s, 29s, 61s) für Eco-, Wellen- und Nacht-Laden."),
     ("7D-Gesamtfeld & Dimensionen (D1–D7)", "mika_unified_dimensions.py", "Vereint Energie, Thermik, Takt, Klang, Mobil, Gedächtnis und Verfassung (λ_7D = 1,00)."),
     ("Actio = Reactio & Hebelgesetz", "mika_classics_library.py", "Newtons 3. Axiom, Archimedes' Hebelgesetz, Panta Rhei & Gegensatz-Kompass."),
     ("Artikel 0 & Schutzraum-Verfassung", "mika_sanctuary.py", "Oberstes Gesetz ('MIKA kämpft niemals gegen sich selbst'), Regeln 1–3, 127.0.0.1."),

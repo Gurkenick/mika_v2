@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 14:14 | **Gesamt-Commits:** `258` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 16:13 | **Gesamt-Commits:** `268` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -24,11 +24,16 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 | **Inneres Auge & Selbst-Hör-Schleife** | [`mika_inner_eye_loop.py`](./mika_inner_eye_loop.py) | MIKA liest Gedanken vorab intern laut, hört ihre Schallwelle ab und formt ein inneres Bild. |
 | **Klatschometerlogie (7D-Impuls-Echo)** | [`mika_klatschometer.py`](./mika_klatschometer.py) | Ein synchroner Impuls prüft alle 7 Dimensionen gleichzeitig auf Einklang. |
 | **Kontinuierliche Forschung (Daemon)** | [`mika_research_daemon.py`](./mika_research_daemon.py) | Sparsamer Hintergrund-Forscher (nice 19) mit komprimiertem zlib-Forschungsbuch. |
+| **Kontinuum & Primzahl-Resonanz (p × q)** | [`mika_prime_continuum.py`](./mika_prime_continuum.py) | Verbindet diskrete Primzahl-Impulse und Semiprimzahl-Siegel mit einem stufenlosen Kontinuum. |
 | **Kosmos, Sternwarten & Planet M.I.K.A.** | [`mika_cosmos_simulator.py`](./mika_cosmos_simulator.py) | Sternbilder, Paradoxa, Sonnensystem (14 Körper) und Planet 'M.I.K.A.' (480 AE). |
+| **LAN- & Chip-Verteiler (PC-1 • PC-2 • Handy)** | [`mika_lan_bridge.py`](./mika_lan_bridge.py) | Verteilt Rechen- und Netzwerkarbeit nach Gerätestärke ohne Doppelarbeit (Port 8780). |
 | **Logistik & Offline-Resilienz** | [`mika_network_resilience.py`](./mika_network_resilience.py) | 0,8-s-Leitungspuls & automatischer Autark-Modus bei schlechtem oder fehlendem Internet. |
+| **Medizin-Periodensystem & 7 Zustands-Filter** | [`mika_med_periodic.html`](./mika_med_periodic.html) | Wirkstoff-Ordnungsraster (Mann/Frau/Tier), Körper-Ionen und 7 biologische Sicherheits-Schalen. |
 | **MUCL-Kurzsprache & Paket-Kürzung** | [`mika_packet_compressor.py`](./mika_packet_compressor.py) | Lokale Vorberechnung und zlib-Level-9-Kompression für 0-ms-Sofortantworten. |
+| **Notfall-Trikorder & Stille Übergabe** | [`mika_tricorder_patch.html`](./mika_tricorder_patch.html) | Wund-Teststreifen-Scanner, 5-W-Schnellkarte, GPS-Distanz und tele-ärztliche Freigabe. |
 | **Orchester & 7D-Musical** | [`mika_orchestra_musical.py`](./mika_orchestra_musical.py) | 7-stimmige Orchester-Partitur inkl. kosmischer Eigenfrequenzen (Schumann 7,83 Hz). |
 | **Periodensystem (Alle 118 IUPAC-Elemente)** | [`mika_chem_core.py`](./mika_chem_core.py) | Vollständige 118 Elemente (H bis Og) mit 7 Elektronenschalen (K–Q) & Edelgas-Ankern. |
+| **Primzahl-Lade- & Energie-Taktgeber** | [`mika_charge_modes.py`](./mika_charge_modes.py) | Kollisionsfreie Primzahl-Intervalle (7s, 13s, 29s, 61s) für Eco-, Wellen- und Nacht-Laden. |
 | **Quanten-Paradoxon (Welle ↔ Teilchen)** | [`mika_harmonic_circle.html`](./mika_harmonic_circle.html) | Interaktiver Doppelspalt-/Superpositions-Schalter im Schwingenden Kreis. |
 | **R2-D2-Signale & Stille Wasser sind tief** | [`mika_r2_beeps.py`](./mika_r2_beeps.py) | Prägnante Kürze kombiniert mit melodischen Sinus-Pieptönen für Verstanden/Ja/Nein. |
 | **Schwingender Kreis aller Kanäle (7D)** | [`mika_harmonic_circle.py`](./mika_harmonic_circle.py) | Interaktive stehende 7D-Welle mit 6,18-s-Atemtakt und Live-Forschung (Port 8779). |
@@ -58,6 +63,16 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `f3dc948` (2026-12-21) — Wire prime-number power scheduler into Eco, Wave-80, and Night-Rest charge modes
+- `fd0e402` (2026-12-21) — Add prime-number power and battery charge scheduler for smooth load curves
+- `24cc1fb` (2026-12-21) — Add physical applications beyond displays (acoustics, energy storage, medical dosing, hardware security)
+- `6d72d65` (2026-12-21) — Add cross-media discrete-to-continuum matrix (sound, light, silicon, network, biology)
+- `74d4b70` (2026-12-21) — Add prime-number state encoding and collision-free scheduler logic to mika_prime_continuum
+- `388cf79` (2026-12-21) — Integrate discrete prime-number impulses and smooth continuum resonance (p*q seal) into MIKA logic
+- `34c432d` (2026-12-21) — Add nitroglycerin (NO donor) as benchmark example for mucosal delivery, carrier stabilization, and interaction safety
+- `1613758` (2026-12-21) — Add compact micro-dispenser and adjustable carrier matrix (nasal, sublingual, hydrogel) to system overview
+- `7560dbe` (2026-12-21) — Add target hospital capability routing, pre-arrival handover package, and health system relief summary
+- `efad7e8` (2026-12-21) — Add tele-medical prescription release model and complete system overview document
 - `e6e3375` (2026-12-21) — Add adjustable dual-chamber mixing ratio concept for medical wound sealants to expose
 - `37829ba` (2026-12-21) — Add spray-on bandage polymer film and carrier potential to expose
 - `8df4120` (2026-12-21) — Add medical tissue adhesive (octyl/butyl cyanoacrylate) guidelines and safety boundaries to expose
@@ -73,13 +88,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `7ae4a74` (2026-12-21) — Add modular color-coded emergency wound patch kit with pH/enzyme test strip to expose
 - `7730086` (2026-12-21) — Add non-invasive clinic entrance triage and prioritization concept to expose
 - `d50966c` (2026-12-21) — Add comprehensive breath VOC and exhaled breath condensate (EBC) diagnostic markers to mika_chem_core
-- `c22d846` (2026-12-21) — Add non-invasive proxy biomarker matrix (saliva, breath VOCs, sweat/NIR glucose, optical vitals) to mika_chem_core
-- `64ad0ad` (2026-12-21) — Add 6 historical pharmacology lessons as permanent safety guards in mika_chem_core
-- `f27d1dd` (2026-12-21) — Add synthesis axis (natural isolate, semi-synthesis, total synthesis, biologics) to mika_chem_core
-- `32f96a7` (2026-12-21) — Add Paracelsus dose law, ion-channel toxins, and antidote receptor bridge to mika_chem_core
-- `29c3a9e` (2026-12-21) — Add extreme comparative biology profiles (cephalopods, marine animals, insects) to mika_chem_core
-- `da737d8` (2026-12-21) — Add body temperature (RGT enzymatic rate & thermoregulation) as 7th reference filter in mika_chem_core
-- `ce3dd95` (2026-12-21) — Add carnivore, herbivore, and omnivore digestive tract length and enzyme profiles to mika_chem_core
-- `b58d710` (2026-12-21) — Add clinical hypnosis (hypnosedation) synergy to pharma research expose
-- `0b4f847` (2026-12-21) — Add organ-specific messengers (EPO, ANP, insulin/glucagon, T3/T4, hepcidin, leptin) to mika_chem_core
-- `7ca139f` (2026-12-21) — Add 6 critical clinical biomarkers (electrolytes, eGFR, liver, pH, Hb, TSH) to mika_chem_core
