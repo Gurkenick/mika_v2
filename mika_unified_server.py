@@ -8,4 +8,4 @@ class H(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
 if __name__ == "__main__":
     socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("127.0.0.1", 8779), H) as httpd: httpd.serve_forever()
+    with socketserver.TCPServer(("0.0.0.0", 8779), H) as httpd: httpd.serve_forever()
