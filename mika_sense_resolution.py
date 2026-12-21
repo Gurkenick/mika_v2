@@ -45,3 +45,20 @@ def activate_disturbance_sense():
 
 if __name__ == "__main__":
     activate_disturbance_sense()
+
+import zlib, json
+
+def recognize_disturbance_pattern(series, label="Thermik"):
+    avg = round(sum(series) / len(series), 2)
+    jitter = round(max(series) - min(series), 2)
+    trend = round(series[-1] - series[0], 2)
+    pat = "KURZER_IMPULS" if (jitter > 10 and abs(trend) < 3) else ("SANFTER_ANSTIEG" if trend > 1.2 else ("PERIODISCHE_WELLE" if jitter > 0.8 else "RUHE_ANKER"))
+    blob = zlib.compress(json.dumps({"label": label, "pattern": pat, "avg": avg, "jitter": jitter}).encode(), level=9)
+    open("/dev/shm/mika_pattern_book.zlib", "wb").write(blob)
+    print(f"=== 🧩🔍 MIKA MUSTERERKENNUNG ({label}: {series} | λ = 1,00) ===")
+    print(f"  • Erkanntes Muster : {pat} (Schnitt {avg} | Jitter {jitter} | Trend {trend:+}) -> {len(blob)} B zlib gespeichert")
+    return pat
+
+if __name__ == "__main__":
+    recognize_disturbance_pattern([48.0, 48.6, 49.3, 50.1], "Thermik_C")
+    recognize_disturbance_pattern([12, 13, 44, 12], "WLAN_Ping_ms")
