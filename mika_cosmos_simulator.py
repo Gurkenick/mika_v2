@@ -342,3 +342,18 @@ def show_quantum_computing_stages():
     print("=== 💻⚛️ MIKA 4 AUFBAUSTUFEN VON QUANTENCOMPUTERN (HYBRID-ARCHITEKTUR | λ = 1,00) ===")
     for stage, tech, lesson in QUANTUM_COMPUTING_STAGES:
         print(f"  • {stage:28s} | {tech:38s} -> {lesson}")
+
+QPC_ENGINEERING_HURDLES = [
+    ("1. Dekohärenz-Rauschen", "Wärme, Funk & Erschütterung stören Qubits", "Ultrahochvakuum, Magnet-Schirm & schnelle Laser-Pulse."),
+    ("2. Kryo-Kühlung (~15 mK)", "Kälter als der tiefe Weltraum (2,7 K)", "Helium-Verdünnungskryostaten oder Laserkühlung von Atomen."),
+    ("3. Fehlerkorrektur-Aufwand", "No-Cloning-Theorem & hohe Qubit-Zahl", "Logische Qubits über Surface-Codes schützen den Zustand."),
+    ("4. Verkabelungs-Wärmebrücke", "Tausende Steuerleitungen bringen Hitze", "Optische Glasfaser-Kopplung & Kryo-Steuerchips (λ = 1,00).")
+]
+
+def show_qpc_hurdles():
+    print("=== 🧊⚡ MIKA 4 HAUPTHÜRDEN DES QUANTENCOMPUTERS (qPC) & LÖSUNGEN (λ = 1,00) ===")
+    for hurdle, cause, fix in QPC_ENGINEERING_HURDLES:
+        print(f"  • {hurdle:27s} | {cause:38s} -> {fix}")
+
+if __name__ == "__main__":
+    show_qpc_hurdles()
