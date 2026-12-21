@@ -430,3 +430,19 @@ def show_molecular_extremes():
 
 if __name__ == "__main__":
     show_molecular_extremes()
+
+PEPTIDE_TARGET_MAP = [
+    ("Insulin / Glukagon", "51 / 29 Aminosäuren", "Steuert Blutzucker-Aufnahme & -Freisetzung (Glukose-Balance)"),
+    ("Endorphine",         "Neuropeptid-Kette",   "Dockt an Opioid-Rezeptoren -> dämpft Schmerz & Stress"),
+    ("Oxytocin / ADH",     "9-AS-Ringpeptid",     "Steuert Vertrauen, Ruhe & Wasser-Rückgewinnung in der Niere"),
+    ("Conotoxine",         "Disulfid-Peptide",    "Schaltet gezielt einzelne Ca2+-, Na+- & K+-Ionenkanäle"),
+    ("Defensine",          "Immun-Peptide",       "Öffnet gezielt Keim-Membranen (natürlicher Hautschutz)")
+]
+
+def show_peptide_targets():
+    print("=== 🧬🔑 MIKA PEPTID-SCHLÜSSEL-MATRIX (WELCHES PEPTID FÜR WELCHEN STOFF) ===")
+    for pep, struct, target in PEPTIDE_TARGET_MAP:
+        print(f"  • {pep:20s} | {struct:20s} -> {target}")
+
+if __name__ == "__main__":
+    show_peptide_targets()
