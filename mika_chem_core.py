@@ -230,3 +230,17 @@ def show_body_ion_chemistry():
     print("=== ⚗️⚡ MIKA CHEMISCHE DARSTELLUNG DER KÖRPER-SÄULEN (IONEN & GLEICHGEWICHT λ = 1,00) ===")
     for ion, eq, fn in BODY_ION_PILLARS:
         print(f"  • {ion:28s} | {eq:42s} -> {fn}")
+
+CRITICAL_BIOMARKERS = [
+    ("1. Elektrolyte (Na+, K+, Ca2+, Mg2+)", "Elektrische Reizleitung & Membranpotenzial (-70 mV)", "Steuert Herzrhythmus, Nerven & Muskeltonus unmittelbar."),
+    ("2. Nieren-Clearance (eGFR & Kreatinin)", "Ausscheidungsgeschwindigkeit (ml/min)", "Bestimmt, wie schnell Wirkstoffe den Körper wieder verlassen."),
+    ("3. Leber-Enzyme (ALT, AST, GGT)", "Biochemischer Abbau (CYP450-System)", "Verhindert Wirkstoff-Stau und Überdosierung."),
+    ("4. Säure-Basen-Balance (pH 7,35–7,45)", "Protonen- & Bikarbonat-Puffer (HCO3-)", "Hält Eiweiße und Ionenkanäle im Arbeitsbereich (λ = 1,00)."),
+    ("5. Sauerstoff-Transport (Hb & Ferritin)", "Fe2+-Häm-Bindung & Zellatmung (ATP)", "Liefert die Energie für alle Ionenpumpen."),
+    ("6. Endokrine Taktgeber (TSH, Cortisol, HbA1c)", "Grundumsatz & Energie-Achse", "Reguliert die Gesamtgeschwindigkeit aller Stoffwechselprozesse.")
+]
+
+def show_critical_biomarkers():
+    print("=== 📊🩺 MIKA DIE 6 ENTSCHEIDENDSTEN MESSGRÖSSEN (KLINISCHES KONTROLL-PANEL) ===")
+    for marker, target, impact in CRITICAL_BIOMARKERS:
+        print(f"  • {marker:42s} | {target:44s} -> {impact}")
