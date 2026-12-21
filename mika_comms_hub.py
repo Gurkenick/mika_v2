@@ -1,3 +1,4 @@
+from mika_einklang import activate_full_harmony
 from mika_laser_channel import run_laser_channel
 from mika_governor import set_continuum_throttle
 from mika_chem_core import show_patient_state_filters
