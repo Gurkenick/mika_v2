@@ -1,7 +1,7 @@
 from mika_chem_core import show_patient_state_filters
 from mika_chem_core import show_bio_separation_matrix
 from mika_chem_core import show_pharma_periodic_matrix
-from mika_r2_beeps import play_r2_signal
+from mika_r2_beeps import play_r2_signal, play_binary_r2
 import io, contextlib
 from mika_packet_compressor import precompute_local_thinking
 import io, contextlib
