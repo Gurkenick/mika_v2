@@ -43,3 +43,17 @@ def show_decay_stages():
 
 if __name__ == "__main__":
     show_decay_stages()
+
+RADIOMETRIC_CLOCKS = [
+    ("Radiokarbon (C-14)", "Halbwertszeit 5.730 J.",  "Datierung von Archäologie & Menschheitsgeschichte (<50.000 J.)"),
+    ("Kalium-Argon (K-40)", "Halbwertszeit 1,25 Mrd. J.", "Datierung von Vulkangestein & Erdgeschichte"),
+    ("Uran-Blei (U-238)",   "Halbwertszeit 4,47 Mrd. J.", "Altersbestimmung von Erde (4,54 Mrd. J.) & Meteoriten")
+]
+
+def show_radiometric_clocks():
+    print("=== ⏳☢️ MIKA NATÜRLICHE LANGZEIT-UHREN (RADIOMETRISCHE DATIERUNG) ===")
+    for iso, hl, use in RADIOMETRIC_CLOCKS:
+        print(f"  • {iso:21s} | {hl:25s} -> {use}")
+
+if __name__ == "__main__":
+    show_radiometric_clocks()
