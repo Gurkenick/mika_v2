@@ -1,3 +1,4 @@
+import sys
 # SILENCE_LOCK_ENABLED
 import os, subprocess, shutil
 def auto_calibrate_and_save():

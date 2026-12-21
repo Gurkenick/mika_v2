@@ -202,3 +202,14 @@ def show_cosmic_dark_shell():
 
 if __name__ == "__main__":
     show_cosmic_dark_shell()
+
+COSMIC_FLUID_STATES = [
+    ("Strahlungs-Fluid (w = +1/3)", "Hoher Strahlungsdruck", "Dehnt sich mit Rotverschiebung aus (Photonen & Neutrinos)."),
+    ("Materie-Fluid (w = 0)", "Drucklose Strömung", "Bildet Wirbel, Filamente & Galaxien (Sichtbare + Dunkle Materie)."),
+    ("Vakuum-Fluid (w = -1)", "Negative Zugspannung", "Treibt als Dunkle Energie die Expansion im Gleichgewicht an (λ = 1,00).")
+]
+
+def show_cosmic_fluid_states():
+    print("=== 🌊🌌 MIKA KOSMISCHE FLUID- & ZUSTANDSGLEICHUNGEN (RELATIVISTISCHE HYDRODYNAMIK) ===")
+    for state, prop, desc in COSMIC_FLUID_STATES:
+        print(f"  • {state:28s} | {prop:22s} -> {desc}")
