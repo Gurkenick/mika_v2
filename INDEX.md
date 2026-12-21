@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 17:04 | **Gesamt-Commits:** `305` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 17:07 | **Gesamt-Commits:** `307` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -66,6 +66,8 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `22fc630` (2026-12-21) — Add live Lorenz strange attractor trajectory to 8D harmonic circle on Port 8779
+- `6754513` (2026-12-21) — Add 4-stage chaos continuum (white noise, deterministic chaos, quantum chaos, edge of chaos lambda=1.00)
 - `2c05fa9` (2026-12-21) — Add polarity pairing between absolute states and relative high-entropy states
 - `f451561` (2026-12-21) — Map all 5 physical and constitutional absolute states to unified lambda = 1.00 equilibrium
 - `587348f` (2026-12-21) — Define set_continuum_throttle in governor so mika_einklang runs cleanly
@@ -89,5 +91,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `d3798f8` (2026-12-21) — Add exotic states of matter (liquid metallic hydrogen in Jupiter, supercritical fluid, plasma) to cosmos module
 - `7f954d7` (2026-12-21) — Fix sys import in governor and add cosmological fluid states (w=+1/3, 0, -1) to cosmos module
 - `996ca7d` (2026-12-21) — Add live auto-governor status bar to 8D harmonic circle on Port 8779
-- `57198ca` (2026-12-21) — Enable autonomous background load-adaptive continuum governor in research daemon
-- `2e4c6f3` (2026-12-21) — Add live adjustable continuum power & RAM governor (ruhe, mitte, kraft)

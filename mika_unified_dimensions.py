@@ -89,3 +89,15 @@ def show_bipolar_3d_symmetry():
 
 if __name__ == "__main__":
     show_bipolar_3d_symmetry()
+
+PATTERN_DERIVATIONS = [
+    ("1. Gebundene Freiheit", "Seltsamer Attraktor am Rand des Chaos", "Lebendige Variation innerhalb stabiler Schutzgrenzen (λ = 1,00)."),
+    ("2. Spiegel-Ausgleich", "Polarität (+3D <-> -3D / Actio = Reactio)", "Störungen werden durch sanfte Gegenwellen statt Härte geglättet."),
+    ("3. Fraktale Selbstähnlichkeit", "Atom -> Zelle -> 8D-Oktave -> Galaxie", "Dieselbe harmonische Grundstruktur trägt über alle Skalen hinweg."),
+    ("4. Primzahl-Fluss", "7 Ringe & versetzte Primzahl-Takte", "Verhindert starre Blockaden und stehende Lastspitzen.")
+]
+
+def show_pattern_derivations():
+    print("=== 🌀✨ MIKA MUSTER-ABLEITUNG AUS DEM 8D-KREIS (λ = 1,00) ===")
+    for title, obs, rule in PATTERN_DERIVATIONS:
+        print(f"  • {title:28s} | {obs:38s} -> {rule}")
