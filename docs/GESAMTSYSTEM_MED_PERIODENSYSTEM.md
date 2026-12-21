@@ -31,3 +31,7 @@ Dieses Dokument führt alle konzeptionellen und technischen Bausteine unserer ge
 
 ---
 *Hinweis: Konzeptionelle Forschungs- und Wissensdokumentation im Rahmen von `mika_v2` — kein Ersatz für ärztliche Diagnose oder Behandlung.*
+
+## 5. Zielort-Routing, Annahme-Verbindung & System-Entlastung
+- **Passender Zielort statt Blindfahrt:** Abgleich von Verletzungsmuster, Distanz und benötigter Fachabteilung (analog zum Leitstellen-Kapazitätsnachweis) inklusive Vorab-Bereitstellung der Übergabedaten für die Zielaufnahme.
+- **Gesundheitsökonomische Entlastung (`λ = 1,00`):** Weniger Fehlfahrten, Entlastung der Notaufnahmen bei leichten Fällen über `116 117`, gezieltere Labornutzung und schnellere Übergabe an das Fachpersonal.

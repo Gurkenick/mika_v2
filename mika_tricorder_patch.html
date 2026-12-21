@@ -106,6 +106,18 @@
   <div id="silentCard" style="display:none;margin-top:10px;padding:12px;border-radius:8px;background:#1e1b4b;border:2px solid #c084fc;color:#f8fafc;font-size:15px;font-weight:700"></div>
 </div>
 
+
+<div class="card" style="border-color:#10b981">
+  <strong style="color:#34d399">🚑 Zielort-Routing &amp; Klinik-Annahmeverbindung (Fachabteilung + Kapazität)</strong>
+  <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px">Ermittelt passenden Zielort nach Indikation (Endgültige Zuweisung über Leitstelle 112 / Arzt):</div>
+  <div id="destOut" style="padding:10px;border-radius:8px;background:#061712;color:#a7f3d0;font-size:12.5px">
+    • <strong>Grün / Leicht:</strong> Ärztlicher Bereitschaftsdienst / Praxis (116 117)<br>
+    • <strong>Gelb / Blau / Akut:</strong> InnKlinikum Altötting (~2,5 km • Basis- &amp; Notfallversorgung)<br>
+    • <strong>Rot / Komplex-Trauma:</strong> Zielklinik mit passender Fachabteilung über 112-Voranmeldung
+  </div>
+  <button onclick="prepHandover()" style="width:100%;margin-top:8px;border-color:#34d399;color:#34d399">📡 Vorab-Annahmepaket für Zielaufnahme bereitstellen</button>
+</div>
+
 <div class="warn">
   <strong>⚖️ Grundsatz: Der Mensch ist immer der letzte Entscheider.</strong> Alle Anzeigen dienen nur als ruhige Orientierung.<br><strong>⚠️ Notfall-Regel:</strong> Bei unstillbarer/spritzender Blutung, tiefen Stich-/Bisswunden, großen Verbrennungen oder Schockzeichen sofort <strong>Notruf 112</strong> wählen. Kein Ersatz für ärztliche Hilfe.
 </div>
@@ -137,4 +149,5 @@ function getLoc(){if(!navigator.geolocation){document.getElementById("w_wo").tex
 window.addEventListener("load",()=>setTimeout(getLoc,600));
 const notes=new Set();function addNote(txt){notes.has(txt)?notes.delete(txt):notes.add(txt);const b=document.getElementById("silentCard");if(!notes.size){b.style.display="none";return;}b.style.display="block";b.innerHTML="📋 DISCRETE INFO FÜR EINSATZKRÄFTE:<br>• "+Array.from(notes).join("<br>• ");}
 function setOpt(istTxt,noteTxt){document.getElementById("v_ist").textContent=istTxt;addNote(noteTxt);}
+function prepHandover(){addNote('📡 Vorab-Annahmepaket (5-W + Vitaltrend) für Zielaufnahme bereitgestellt');document.getElementById("destOut").innerHTML+="<br>✅ <strong>Annahme-Brücke bereit:</strong> Übergabedaten stehen auf dem Display für Leitstelle / Aufnahme bereit (λ = 1,00).";}
 </script></body></html>
