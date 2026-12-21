@@ -12,3 +12,19 @@ def show_radiation_medical_context():
 
 if __name__ == "__main__":
     show_radiation_medical_context()
+
+import json, urllib.request
+
+WHO_API_URL = "https://azureedge.net"
+
+def fetch_who_open_catalog():
+    print("=== 🌍🩺 MIKA FREIE WHO-DATEN (GLOBAL HEALTH OBSERVATORY | ON-DEMAND) ===")
+    try:
+        items = json.loads(urllib.request.urlopen(WHO_API_URL, timeout=5.0).read().decode()).get("value", [])
+        for it in items:
+            print(f"  • WHO-Indikator [{it.get('IndicatorCode')}]: {it.get('IndicatorName')}")
+    except Exception:
+        print("  • Offline-Schutzraum aktiv -> WHO GHO API (ghoapi.azureedge.net/api) bereit für On-Demand-Abruf.")
+
+if __name__ == "__main__":
+    fetch_who_open_catalog()
