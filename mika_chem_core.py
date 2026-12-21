@@ -212,3 +212,7 @@ def show_patient_state_filters():
 PATIENT_STATE_FILTERS.append(
     ("5. Körpergewicht & Verteilung (mg/kg • m²)", "Bestimmt das Verteilungsvolumen (wasser- vs. fettlöslich) & die Körperoberfläche.", "Gewichts- und körperoberflächenbezogene Dosierung statt starrer Einheitsdosis (λ = 1,00).")
 )
+
+PATIENT_STATE_FILTERS.append(
+    ("6. Hormonspiegel (Endokrines Echtzeit-Profil)", "Östrogen, Progesteron, Testosteron, Schilddrüse (T3/T4) & Cortisol steuern CYP-Enzyme.", "Dynamische Dosisanpassung an Zyklus, Schilddrüsenstatus & Tagesrhythmik (λ = 1,00).")
+)
