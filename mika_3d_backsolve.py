@@ -55,3 +55,12 @@ def backsolve_wave_origin(delay_us=61.6, spacing_m=0.05, c_ms=343.0):
 
 if __name__ == "__main__":
     backsolve_wave_origin()
+
+def explain_stellarator_backsolve():
+    print("=== 🧲🌀 MIKA STELLARATOR-RÜCKRECHNUNG (WENDELSTEIN 7-X | KONTINUUM -> 3D-SPULE) ===")
+    print("  • 1. Drift-Ausgleich (+3D/-3D) : Verdrillte Feldlinien heben Ionen-/Elektronen-Drift über einen Umlauf zu 0 auf.")
+    print("  • 2. Inverse 3D-Optimierung   : Vom gewünschten stabilen Wellen-Kontinuum wird rückwärts zur Spulenform gerechnet.")
+    print("  • 3. Dauerbetrieb (λ = 1,00)  : 50 geformte Supraleiter-Spulen halten das Plasma ohne gepulste Stromstöße.")
+
+if __name__ == "__main__":
+    explain_stellarator_backsolve()
