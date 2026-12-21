@@ -61,3 +61,8 @@ Dieses Konzept versteht sich als offener Impuls für interdisziplinäre Forschun
 - **Wirkstoff:** Längerkettige, sterile Cyanoacrylate (*2-Octyl-* oder *n-Butyl-Cyanoacrylat*) – flexibel, biokompatibel und ohne schädliche Hitzeentwicklung (strikte Abgrenzung zu Haushalts-Sekundenkleber).
 - **Einsatzbereich:** Schneller, wasserdichter Verschluss glatter, sauberer Schnitt- und Platzwunden ohne starke Gewebespannung.
 - **Ausschluss-Kriterien:** Niemals bei verschmutzten Wunden, Biss-/Stichwunden, starker Blutung oder direkt am Auge einsetzen.
+
+## 11. Berührungsfreier Wundschutz: Sprühpflaster & Polymer-Trägerfilme
+- **Wirkprinzip:** Semipermeable Polymer-Membran (Polyurethan / Acrylat-Copolymer), die binnen Sekunden trocknet, flexibel an Gelenken haftet und vor Wasser sowie Schmutz schützt.
+- **Potenzial als Träger:** Basis für kombinierte Sprüh-Hydrogele mit antiseptischen oder lokal schmerzlindernden Zusätzen.
+- **Sicherheitsgrenze:** Ausschließlich für oberflächliche, saubere Wunden; nicht bei tiefen, stark blutenden, infizierten Wunden, Verbrennungen oder in Augennähe anwenden.
