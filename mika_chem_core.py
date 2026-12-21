@@ -324,3 +324,15 @@ def show_historical_lessons_guard():
     print("=== 📜🛡️ MIKA HISTORISCHE SICHERHEITS-LEHREN (FEHLER DER GESCHICHTE ALS SCHUTZFILTER) ===")
     for event, flaw, guard in HISTORICAL_LESSONS_GUARD:
         print(f"  • {event:42s} | {flaw:52s} -> {guard}")
+
+NON_INVASIVE_PROXIES = [
+    ("1. Speichel-Analyse (Saliva)", "Freies Cortisol, Melatonin, Testosteron, Progesteron & IgA", "Schmerzfreies Echtzeit-Bild der Hormon- & Stressachse ohne Blutabnahme."),
+    ("2. Atemgas-Spektrum (Breath VOCs)", "Aceton (Zucker/Ketose), Ammoniak (Leber/Niere), FeNO (Entzündung)", "Sofort-Abgleich des Stoffwechsels über die ausgeatmete Luft."),
+    ("3. Schweiß- & Haut-Sensoren (CGM / NIR)", "Gewebezucker, Na+/K+-Elektrolytverlust & Haut-Hydratation", "Kontinuierliche Trend-Überwachung statt einzelner Stichproben."),
+    ("4. Optische Vital-Fusion (PPG / Thermik)", "Puls, HRV, Sauerstoffsättigung (SpO2) & Körpertemperatur (RGT)", "Kreuz-Bestätigung mehrerer leichter Signale für hohe Zuverlässigkeit (λ = 1,00).")
+]
+
+def show_non_invasive_proxies():
+    print("=== 🌿📡 MIKA NICHT-INVASIVE MESS- & ABGLEICH-MATRIX (MAXIMALE SCHONUNG • λ = 1,00) ===")
+    for method, markers, benefit in NON_INVASIVE_PROXIES:
+        print(f"  • {method:38s} | {markers:58s} -> {benefit}")
