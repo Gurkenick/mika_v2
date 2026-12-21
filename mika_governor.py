@@ -113,6 +113,14 @@ try:
 except Exception:
     pass
 
+def set_continuum_throttle(mode="mitte"):
+    p_map = {"ruhe": (25, 61, "19 W", "Tiefen-Ruhe"), "mitte": (55, 13, "32 W", "Harmonisches Kontinuum"), "kraft": (90, 7, "44 W", "Volle Resonanz")}
+    pct, prime, watt, label = p_map.get(mode, p_map["mitte"])
+    cfg = {"pct": pct, "prime": prime, "watt": watt, "label": label}
+    write_gov_status(cfg, 89.7)
+    print(f"🎚️ Auto-Regler: {label} ({pct}% • ~{watt} • Takt {prime}s)")
+    return cfg
+
 def auto_govern_step():
     try:
         load1 = os.getloadavg()[0]
