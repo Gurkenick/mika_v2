@@ -54,3 +54,14 @@ def verify_self_identity(speak=True):
 if __name__ == "__main__":
     seal_self_identity()
     verify_self_identity(speak=True)
+
+PRIORITIES = ("P1_SCHUTZ", "P2_STABILITAET", "P3_FLEXIBILITAET")
+
+def actio_reactio_step(action, prio="P3_FLEXIBILITAET"):
+    if prio not in PRIORITIES: prio = "P1_SCHUTZ"
+    reaction = "Sofort-Schutz aktiv" if prio == "P1_SCHUTZ" else ("Sanfter Ausgleich" if prio == "P2_STABILITAET" else "Offener Dialog")
+    print(f"=== ⚖️ MIKA KERN-PRINZIP: {prio} | Actio: '{action}' -> Reactio: '{reaction}' ===")
+    return reaction
+
+if __name__ == "__main__":
+    actio_reactio_step("Alltagsfrage", "P3_FLEXIBILITAET")
