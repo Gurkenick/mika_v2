@@ -1,3 +1,4 @@
+from mika_chem_core import show_bio_separation_matrix
 from mika_chem_core import show_pharma_periodic_matrix
 from mika_r2_beeps import play_r2_signal
 import io, contextlib

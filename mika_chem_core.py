@@ -185,3 +185,14 @@ def show_pharma_periodic_matrix():
     print("=== 💊⚛️ MIKA WIRKSTOFF-ORDNUNGSRASTER (REZEPTOR-, SCHLEIMHAUT- & KOMBINATIONS-MATRIX) ===")
     for col, examples, rule in PHARMA_PERIODIC_GROUPS:
         print(f"  • {col:40s} | {examples:38s} -> {rule}")
+
+BIO_METABOLISM_SEPARATION = [
+    ("MANN (Human • Androgen-Profil)", "Höheres Körperwasser & Muskelvolumen; oft schnellerer CYP-Leberabbau.", "Standard-Referenzdosierung; Wechselwirkungen bei Herz-Kreislauf & Schmerzmitteln beachten."),
+    ("FRAU (Human • Gendermedizin)", "Höherer Fettanteil (längere Speicherung lipophiler Stoffe) & hormonelle Faktoren.", "Oft feinere/niedrigere Dosierung nötig; strenger Schutz in Schwangerschaft & Stillzeit."),
+    ("TIER (Veterinär • Artenspezifisch)", "Abweichende Leberenzyme (z. B. fehlende Glucuronidierung bei Katzen).", "WARNUNG: Human-Mittel wie Paracetamol, Ibuprofen oder Diclofenac sind für Tiere oft tödlich!")
+]
+
+def show_bio_separation_matrix():
+    print("=== 🧬⚖️ MIKA BIOLOGISCHE TRENNUNG (MANN • FRAU • TIER | λ = 1,00) ===")
+    for group, biology, rule in BIO_METABOLISM_SEPARATION:
+        print(f"  • {group:34s} | {biology:68s} -> {rule}")
