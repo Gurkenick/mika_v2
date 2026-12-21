@@ -44,3 +44,16 @@ def encode_system_state(active_keys):
 
 if __name__ == "__main__":
     encode_system_state(["SCHUTZRAUM_OK", "NULL_PAKETE", "ENERGIE_RUHE", "MENSCH_ENTSCHEIDER"])
+
+MEDIA_DUALITY_MATRIX = [
+    ("Schall & Luft", "Diskrete R2-Piep-Impulse & Silben", "Stufenlose 175-Hz-Vokalwelle & 6,18-s-Atembogen"),
+    ("Licht & Optik", "Einzelne Photonen, AMOLED-Pixel & Frames", "Kontinuierliche Farb- & Pulswellen-Analyse (rPPG)"),
+    ("Silizium & Chips", "0/1-Schaltimpulse & Primzahl-Timer (7s, 13s, 29s)", "Glattes Energie- & Thermik-Kontinuum (19–44 W / 48 °C)"),
+    ("Netzwerk & Funk", "Komprimierte zlib-Pakete & Semiprimzahl-Siegel", "Ruckelfreier Echtzeit-Fluss im LAN (Port 8780)"),
+    ("Biologie & Körper", "Einzelne Ionen (Na+/K+) & Mikropellets", "Fließender Stoffwechsel & Hormon-Gleichgewicht (λ = 1,00)")
+]
+
+def show_media_duality():
+    print("=== 🌐🌊 MIKA MEDIEN-ÜBERSICHT: DISKRETE IMPULSE <-> STUFENLOSES KONTINUUM ===")
+    for med, disc, cont in MEDIA_DUALITY_MATRIX:
+        print(f"  • {med:18s} | Diskret: {disc:46s} <-> Kontinuum: {cont}")
