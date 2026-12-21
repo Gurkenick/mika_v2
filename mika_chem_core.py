@@ -244,3 +244,19 @@ def show_critical_biomarkers():
     print("=== 📊🩺 MIKA DIE 6 ENTSCHEIDENDSTEN MESSGRÖSSEN (KLINISCHES KONTROLL-PANEL) ===")
     for marker, target, impact in CRITICAL_BIOMARKERS:
         print(f"  • {marker:42s} | {target:44s} -> {impact}")
+
+ORGAN_MESSENGERS = [
+    ("Niere", "Erythropoetin (EPO) & Renin", "Steuert Blutbildung im Knochenmark & Blutdruck-Balance."),
+    ("Herz", "ANP / BNP (Natriuretische Peptide)", "Entlastet das Herz durch gezielte Na+/Wasser-Ausscheidung über die Niere."),
+    ("Bauchspeicheldrüse", "Insulin <-> Glukagon", "Präziser Gegenspieler-Takt für den Blutzucker-Spiegel."),
+    ("Schilddrüse", "T3 / T4 (Jod-Hormone)", "Taktgeber für Grundumsatz und Wärmehaushalt aller Zellen."),
+    ("Leber", "Hepcidin & IGF-1", "Reguliert Eisen-Schleuse im Darm & Gewebewachstum."),
+    ("Fettgewebe", "Leptin & Adiponektin", "Meldet Energiestatus & Sättigung direkt an das Gehirn."),
+    ("Magen / Darm", "Ghrelin <-> GLP-1 / Sekretin", "Steuert Hunger-Impuls & Verdauungs-Vorbereitung."),
+    ("Zirbeldrüse", "Melatonin", "Synchronisiert Tag-Nacht-Rhythmus und Regeneration (λ = 1,00).")
+]
+
+def show_organ_messengers():
+    print("=== 🫀🧬 MIKA ORGAN-EIGENE BOTENSTOFFE (SCHLÜSSEL-SCHLOSS-KOMMUNIKATION) ===")
+    for organ, messenger, role in ORGAN_MESSENGERS:
+        print(f"  • {organ:20s} | {messenger:34s} -> {role}")
