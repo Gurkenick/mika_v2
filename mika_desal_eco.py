@@ -73,3 +73,14 @@ def show_saltwater_energy_coupling():
 
 if __name__ == "__main__":
     show_saltwater_energy_coupling()
+
+INLAND_TERRA_PRETA_ION_LOOP = [
+    ("1. Geschlossener Zweitank-Gradient", "Regenerierbare Salz-/Lignin-Lösung (0 % Meerzugang)", "Speichert Solar- & Abwärmestrom in geschlossenen Tanks (λ = 1,00)."),
+    ("2. Terra-Preta Ionen-Schwamm", "Pflanzenkohle bindet K+, Ca2+, Mg2+ & NH4+", "Verhindert Nährstoff-Auswaschung in Binnengewässer & Grundwasser."),
+    ("3. Osmotischer Boden-Puffer", "Kapillare Wasser- & Nährstoffspeicherung", "Schützt regionale Böden bei Trockenheit und Starkregen.")
+]
+
+def show_inland_ion_terra_preta():
+    print("=== 🌱💧 MIKA BINNEN-IONENSPEICHER & TERRA-PRETA-KREISLAUF (OHNE MEERZUGANG | λ = 1,00) ===")
+    for step, mech, gain in INLAND_TERRA_PRETA_ION_LOOP:
+        print(f"  • {step:33s} | {mech:42s} -> {gain}")
