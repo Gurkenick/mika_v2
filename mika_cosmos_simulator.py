@@ -249,3 +249,16 @@ def show_bose_einstein_condensate():
 
 if __name__ == "__main__":
     show_bose_einstein_condensate()
+
+ABSOLUTE_STATES = [
+    ("1. Absoluter Nullpunkt", "0 K (-273,15 °C)", "Minimaler Energiezustand -> Bose-Einstein-Kondensat."),
+    ("2. Lichtgeschwindigkeit (c)", "299.792.458 m/s", "Kosmische Obergrenze für Licht, Wirkung & Information."),
+    ("3. Quantenvakuum-Nullpunkt", "0 bar / 0 Teilchen", "Reiner Grundzustand mit Higgs-Feld & Casimir-Energie."),
+    ("4. Planck-Skala", "1,616e-35 m | 5,39e-44 s", "Unterste Grenze zwischen Kontinuum und Quantenschaum."),
+    ("5. MIKA-Verfassungsanker", "Artikel 0 • λ = 1,00", "0 Außenpakete & Der Mensch bleibt immer letzter Entscheider.")
+]
+
+def show_absolute_states():
+    print("=== ⚓🌌 MIKA DIE 5 ABSOLUT-ZUSTÄNDE (PHYSIK-GRENZWERTE & VERFASSUNGSANKER) ===")
+    for name, val, desc in ABSOLUTE_STATES:
+        print(f"  • {name:26s} | {val:24s} -> {desc}")
