@@ -34,3 +34,7 @@ Dieses Konzept versteht sich als offener Impuls für interdisziplinäre Forschun
 
 ---
 *Erstellt im Rahmen der offenen MIKA-Wissens- und Forschungsdokumentation (`Gurkenick/mika_v2`).*
+
+## 4. Ergänzung: Kombination mit klinischer Hypnose (Hypnosedierung)
+- **Wirkprinzip:** Durch gezielte neuronale Entspannung und Aufmerksamkeitslenkung werden Schmerznetzwerke im Gehirn gedämpft und Stresshormone (Cortisol, Adrenalin) gesenkt.
+- **Synergie-Effekt:** Geringerer Bedarf an Anästhetika und Analgetika, weniger Belastung für Leber und Niere sowie eine ruhigere Aufwachphase im Gleichgewicht (`λ = 1,00`).
