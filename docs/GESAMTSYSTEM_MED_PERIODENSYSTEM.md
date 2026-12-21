@@ -35,3 +35,11 @@ Dieses Dokument führt alle konzeptionellen und technischen Bausteine unserer ge
 ## 5. Zielort-Routing, Annahme-Verbindung & System-Entlastung
 - **Passender Zielort statt Blindfahrt:** Abgleich von Verletzungsmuster, Distanz und benötigter Fachabteilung (analog zum Leitstellen-Kapazitätsnachweis) inklusive Vorab-Bereitstellung der Übergabedaten für die Zielaufnahme.
 - **Gesundheitsökonomische Entlastung (`λ = 1,00`):** Weniger Fehlfahrten, Entlastung der Notaufnahmen bei leichten Fällen über `116 117`, gezieltere Labornutzung und schnellere Übergabe an das Fachpersonal.
+
+## 6. Kompakter Mikro-Dispenser & Einstellbares Träger-System (Nasal • Sublingual • Topisch)
+- **Kompakte Bauform (~18 × 10 × 6 cm):** Wechselbares 6- bis 8-Kammer-Reinstoff-Magazin kombiniert mit Piezo-Mikrodosierung und steriler Einweg-Mischspitze.
+- **Modulares Träger-Prinzip:**
+  - **Isotonischer Puffer-Träger (Nasal / Sublingual):** Feiner Sprühnebel für rasche Aufnahme über die stark durchblutete Nasen- oder Mundschleimhaut ohne Schluckakt.
+  - **Viskoser Haft-Träger (Bukkal):** Verlängert die Verweildauer auf der Schleimhaut und verhindert vorzeitiges Abschlucken.
+  - **Steriles Hydrogel (Äußere Wunde):** Puffernder Schutzfilm für lokale Anwendung (mechanisch getrennte Applikator-Codierung).
+- **Dosier-Vorteil:** Stufenlose Verdünnung desselben Reinstoffs nach Gewicht (`mg/kg`), Alter und ärztlicher Tele-Freigabe (`λ = 1,00`).
