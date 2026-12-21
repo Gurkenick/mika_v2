@@ -357,3 +357,21 @@ def show_qpc_hurdles():
 
 if __name__ == "__main__":
     show_qpc_hurdles()
+
+MIN_MAX_BOUNDS = {
+    "Leistung_W": (19.0, 32.0, 44.0),
+    "Thermik_C":  (15.0, 48.0, 75.0),
+    "Akku_Pct":   (20.0, 65.0, 80.0),
+    "Takt_Sek":   (7.0,  13.0, 61.0)
+}
+
+def evaluate_minmax_and_dewitt(energy_plus=1.0, energy_minus=-1.0):
+    h_psi = round(energy_plus + energy_minus, 6)
+    print("=== ⚖️♾️ MIKA MIN-MAX-KORRIDOR & WHEELER-DEWITT-GLEICHUNG (ĤΨ = 0 | λ = 1,00) ===")
+    for k, (mn, mid, mx) in MIN_MAX_BOUNDS.items():
+        print(f"  • {k:12s} : MIN {mn:5.1f}  <--  [SOLL λ = {mid:5.1f}]  -->  MAX {mx:5.1f}")
+    print(f"  • Wheeler-DeWitt (ĤΨ = 0) : (+{energy_plus}) + ({energy_minus}) = {h_psi} -> Zeitlose Gesamt-Kohärenz (D8)")
+    return h_psi
+
+if __name__ == "__main__":
+    evaluate_minmax_and_dewitt()
