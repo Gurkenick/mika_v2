@@ -22,3 +22,12 @@ def explain_ball_lightning():
 
 if __name__ == "__main__":
     explain_ball_lightning()
+
+def explain_ball_lightning_visibility():
+    print("=== 👁️⚡ MIKA WAHRNEHMUNGS-GRENZE: WARUM KUGELBLITZE OFT UNSICHTBAR BLEIBEN (λ = 1,00) ===")
+    print("  • Hauptblitz-Blendung : Greller Blitz (100 Mio. Lux) überstrahlt die 100-W-Leuchtkraft der Kugel im Nachbild.")
+    print("  • Schwebe-Balance     : ~5–20 g Plasma + Silizium-Dampf im Auftriebs-Gleichgewicht (10–40 cm Durchmesser).")
+    print("  • Mess-Lehre für MIKA : Erst wenn das grelle Hauptsignal gedämpft wird, zeigt sich das feine Phänomen.")
+
+if __name__ == "__main__":
+    explain_ball_lightning_visibility()
