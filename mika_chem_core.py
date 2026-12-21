@@ -310,3 +310,17 @@ def show_synthesis_stages():
     print("=== ⚗️🧬 MIKA SYNTHESE-ACHSE IM ORDNUNGSRASTER (NATUR -> HALBSYNTHESE -> VOLLSYNTHESE) ===")
     for stage, ex, benefit in SYNTHESIS_STAGES:
         print(f"  • {stage:32s} | {ex:58s} -> {benefit}")
+
+HISTORICAL_LESSONS_GUARD = [
+    ("1. Contergan & DES (Plazenta-Mythos)", "Spiegelbild-Moleküle (Chiralität) & Plazenta-Durchtritt", "Strikte Prüfung auf Teratogenität & Enantiomer-Umwandlung."),
+    ("2. TGN1412 & Arten-Trugschluss", "Blinder 1:1-Übertrag von Tier- auf Menschen-Immunsystem", "Arten-Trennlinie (Karnivore/Herbivore/Human) & humane Zellmodelle."),
+    ("3. Heroin / Oxycodon (Sucht-Verharmlosung)", "Rezeptor-Toleranz & langfristige ZNS-Abhängigkeit", "Langzeit-Rezeptor-Check & kontrollierte Abgabe."),
+    ("4. Vioxx (Organ-Tunnelblick)", "Magen-Vorteil verdeckte Herz-Kreislauf-Risiko", "Ganzheitliche System-Prüfung über alle Rezeptor-Spalten hinweg."),
+    ("5. Quecksilber, Radium & Antibiotika-Übermaß", "Zerstörung von Mikrobiom & Resistenzbildung", "Minimal notwendige Dosis & Schutz der körpereigenen Flora (λ = 1,00)."),
+    ("6. Der 70-kg-Standardmann-Irrtum", "Pauschale Einheitsdosis für Frauen, Kinder & Senioren", "Pflicht-Abgleich aller 7 biologischen Zustands-Filter.")
+]
+
+def show_historical_lessons_guard():
+    print("=== 📜🛡️ MIKA HISTORISCHE SICHERHEITS-LEHREN (FEHLER DER GESCHICHTE ALS SCHUTZFILTER) ===")
+    for event, flaw, guard in HISTORICAL_LESSONS_GUARD:
+        print(f"  • {event:42s} | {flaw:52s} -> {guard}")
