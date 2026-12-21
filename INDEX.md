@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 17:36 | **Gesamt-Commits:** `335` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 17:38 | **Gesamt-Commits:** `337` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -66,6 +66,8 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `eb1915c` (2026-12-21) — Add 4 major engineering hurdles of quantum computers (decoherence, 15mK cooling, QEC overhead, wiring heat) to cosmos module
+- `0ffcb1e` (2026-12-21) — Add 4 architectural stages of quantum computers and hybrid QPU-CPU lessons to cosmos module
 - `c1aeaee` (2026-12-21) — Add quantum entanglement (non-local coherence, QKD security, ER=EPR spacetime fabric) to cosmos module
 - `dbe04bf` (2026-12-21) — Add orthogonal separation vs. emergent coupling explanation to unified dimensions
 - `c770650` (2026-12-21) — Add zero-overhead internal capability topology graph (mika_capability_space.py) for system stability
@@ -89,5 +91,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `7865ec2` (2026-12-21) — Add Planck temperature upper bound (1.416e32 K) as high-entropy counterpart to 0 K
 - `6bb107d` (2026-12-21) — Complete reality-check guardrails text and verify all Python scripts
 - `1524dc2` (2026-12-21) — Apply reality-check guardrails, clean archive, and verify syntax across all active scripts
-- `767dd0e` (2026-12-21) — Wire einklang harmony command into MIKA House chat hub
-- `11b0123` (2026-12-21) — Complete physics & continuum overview with 5 absolute states, chaos continuum, and HRV/brainwave resonance
