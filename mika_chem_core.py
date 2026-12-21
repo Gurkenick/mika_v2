@@ -298,3 +298,15 @@ def show_toxin_antidote_bridge():
     print("=== 🐍🧪 MIKA TOXIN-, DOSIS- & ANTIDOT-BRÜCKE IM ORDNUNGSRASTER (λ = 1,00) ===")
     for agent, target, rule in TOXIN_ANTIDOTE_BRIDGE:
         print(f"  • {agent:38s} | {target:38s} -> {rule}")
+
+SYNTHESIS_STAGES = [
+    ("1. Naturstoff (Isolat)", "Unverändertes biologisches Molekül (z. B. Morphin, Atropin)", "Natürlicher Rezeptor-Schlüssel, oft breites Nebenwirkungsprofil."),
+    ("2. Halbsynthese (Modifikation)", "Chemisches Feintuning eines Naturgerüsts (z. B. Weidenrinde -> ASS)", "Verbesserte Stabilität, Aufnahme & Schleimhautverträglichkeit."),
+    ("3. Vollsynthese (Pharmakophor)", "Reiner Laboraufbau des aktiven Kerns (z. B. Lidocain, Ramipril, Ibuprofen)", "Exakte Reinheit, chirale Kontrolle & gezielte Halbwertszeit."),
+    ("4. Biologika & Peptid-Design", "Biotechnologisch hergestellte Ziel-Proteine (z. B. Humaninsulin)", "Höchste Rezeptor-Präzision (λ = 1,00), aber nur parenteral/injizierbar.")
+]
+
+def show_synthesis_stages():
+    print("=== ⚗️🧬 MIKA SYNTHESE-ACHSE IM ORDNUNGSRASTER (NATUR -> HALBSYNTHESE -> VOLLSYNTHESE) ===")
+    for stage, ex, benefit in SYNTHESIS_STAGES:
+        print(f"  • {stage:32s} | {ex:58s} -> {benefit}")
