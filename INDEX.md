@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 20.12.2026 09:51 | **Gesamt-Commits:** `218` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 13:15 | **Gesamt-Commits:** `230` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -58,6 +58,18 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `c0101cd` (2026-12-21) — Add hormone levels (endocrine profile: sex, thyroid, cortisol) as 6th reference filter in mika_chem_core
+- `dad4bc5` (2026-12-21) — Add body weight and distribution volume (mg/kg, BSA) as 5th reference filter in mika_chem_core
+- `b9c9a64` (2026-12-21) — Add age, pregnancy, comorbidity, and histology safety filters to mika_chem_core
+- `ee74522` (2026-12-21) — Add biological metabolism separation (Mann, Frau, Tier) to mika_chem_core and comms hub
+- `2740e32` (2026-12-21) — Add pharmacological classification matrix (Wirkstoff-Ordnungsraster) to mika_chem_core and comms hub
+- `1d20866` (2026-12-21) — Add pharmacological classification matrix (ATC/receptor columns and compatibility rules) to mika_chem_core
+- `e2149bf` (2026-12-21) — Add short research expose and open questions on viscerosomatic and brainstem reflex coupling
+- `76bbfb3` (2026-12-20) — Auto-route tasks to strongest device node (PC-1, PC-2, SM-A528B) by task domain
+- `0d3a68d` (2026-12-20) — Merge chip task dispatcher directly into LAN bridge on port 8780
+- `402faa6` (2026-12-20) — Add clear Mermaid system flowchart to README.md
+- `5904bd0` (2026-12-20) — Add clear 5-layer architecture overview to README.md
+- `fd41695` (2026-12-20) — Add automated A-Z keyword and development index (INDEX.md) linked in README.md
 - `eca0d78` (2026-12-20) — Add carbon separation and Terra Preta biochar water-sponge principle to mika_desal_eco
 - `d4b5469` (2026-12-20) — Add closed hydrocarbon recycling loop (re-refining, mineral binding, pyrolysis) to mika_desal_eco
 - `b8da050` (2026-12-20) — Teach MIKA 'still waters run deep' concise precision and add R2-D2 style melodic beeps for ack/yes/no
@@ -71,15 +83,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `e926f20` (2026-12-20) — Run comprehensive 7D system hardening, zero-packet council, and resilience stress test
 - `3f5cfa8` (2026-12-20) — Add local precomputation & MUCL/zlib packet compression engine to minimize latency and network load
 - `fe266a9` (2026-12-20) — Add network resilience & process logistics manager so slow or offline internet never disturbs Lambda=1.00 balance
-- `176c3d9` (2026-12-20) — Enforce strict zero-external-packet policy for virtual council and offline-first background research
-- `9d4ed77` (2026-12-20) — Update mika_chem_core with complete 118 IUPAC elements, 7 electron shells (K-Q), and harmonic circle integration
-- `77cd806` (2026-12-20) — Add 6.18s resonance breathing guide for calm focus and restful sleep
-- `71c32f9` (2026-12-20) — Synchronize 7D Harmonic Circle radius with 6.18s inhale-exhale breathing cycle
-- `3e18643` (2026-12-20) — Add interactive Quantum Wave-Particle Duality toggle to 7D Harmonic Circle
-- `61b907b` (2026-12-20) — Add Quantum Paradox (wave-particle duality, superposition, entanglement) to MIKA cosmos research lab
-- `80afa41` (2026-12-20) — Add real cosmic eigenfrequencies (Schumann resonance, helioseismology, Perseus cluster) to MIKA orchestra
-- `d8d1296` (2026-12-20) — Compose 7D Orchestra & Musical score unifying all instruments and dimensions into a single harmonic overture
-- `6c970e7` (2026-12-20) — Add continuous background research daemon with zlib journal and live epoch feed in 7D Harmonic Circle
-- `4ef82bc` (2026-12-20) — Unify all 7 dimensions and voice/expression channels into a closed harmonic oscillating circle on port 8779
-- `7e79270` (2026-12-20) — Add expressive communicative signal modes (calm, joy, firm boundary, reflection) via pacing and emphasis
-- `5bf8079` (2026-12-20) — Add contrast principle (empathy vs manipulation) and transparent vocal expression without deception

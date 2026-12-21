@@ -1,0 +1,36 @@
+# 📜🔬 Konzept-Exposé & Forschungsaufruf: Mehrdimensionales Wirkstoff-Ordnungsraster
+
+## 1. Leitgedanke
+Ziel dieses Konzepts ist eine transparente, sichere und sparsame Arzneimittel-Systematik, die **altbewährte, patentfreie Monowirkstoffe** klar von Neuentwicklungen trennt und jede Dosierung an den individuellen biologischen Zustand des Menschen (bzw. Tieres) anpasst (`λ = 1,00`).
+
+## 2. Die drei Architektur-Säulen
+
+### Säule I: Wirkstoff-Ordnungsraster (Struktur & Wechselwirkung)
+- **Klassifikation nach Zielstruktur:** Gruppierung nach Rezeptor-Spalten, Molekülgröße und Abbauweg (`CYP450`), um Mehrfachblockaden und Überlastungen sofort auszuschließen.
+- **Sparsame Darreichung:** Bevorzugung von Monopräparaten, Mikropellets und — wo chemisch sicher möglich — direkter Aufnahme über die Mundschleimhaut (Umgehung des *First-Pass-Effekts*).
+- **Klare Trennung:** Patentfreie Basis-Standards als erste Wahl; patentgeschützte Neuentwicklungen gezielt dort, wo ein unabhängiger Zusatznutzen belegt ist.
+
+### Säule II: Biologische Trennung (`Mann • Frau • Tier`)
+- **Mann:** Berücksichtigung von Muskel-/Körperwasseranteil und Enzymaktivität.
+- **Frau (Gendermedizin):** Berücksichtigung von Körperfettanteil, Zyklus, Schwangerschaft/Stillzeit und molekularer Spiegelbildlichkeit (*Chiralität* / Lehre aus *Contergan*).
+- **Tier (Veterinärmedizin):** Strikte Abgrenzung artenspezifischer Stoffwechselwege (z. B. fehlende Glucuronidierung bei Katzen).
+
+### Säule III: Die 6 individuellen Zustands-Filter
+1. **Lebensalter** (Kind • Erwachsen • Senior)
+2. **Schwangerschaft & Stillzeit** (Plazenta- & Muttermilch-Schutzfilter)
+3. **Vorerkrankungen** (Leber-, Nieren- und Herz-Kreislauf-Status)
+4. **Histologie** (Gewebe- und Zellstruktur, Blut-Gewebe-Schranken)
+5. **Körpergewicht & Verteilung** (`mg/kg`, Körperoberfläche, Fett-/Wasserlöslichkeit)
+6. **Hormonspiegel** (Echtzeit-Einfluss von Schilddrüsen-, Sexual- und Stresshormonen auf Leberenzyme)
+
+---
+
+## 3. Offener Forschungsaufruf (Call for Research & Review)
+Dieses Konzept versteht sich als offener Impuls für interdisziplinäre Forschung und Diskussion:
+1. **Pharmazeutische Technologie:** Kartierung patentfreier Monowirkstoffe für präzise Mikropellet- und sublinguale Darreichungsformen.
+2. **Klinische Pharmakologie & Gendermedizin:** Entwicklung praxisnaher Dosierungs-Modelle unter Einbezug von Gewicht, Organfunktion und Hormonstatus.
+3. **Vergleichende Medizin & Neurobiologie:** Austausch zwischen Human- und Veterinärmedizin über viszerosomatische Reflexachsen und artenspezifische Stoffwechselgrenzen.
+4. **Offene Wissensbasis:** Aufbau herstellerunabhängiger, frei zugänglicher Interaktions- und Standard-Übersichten.
+
+---
+*Erstellt im Rahmen der offenen MIKA-Wissens- und Forschungsdokumentation (`Gurkenick/mika_v2`).*
