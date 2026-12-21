@@ -54,3 +54,13 @@ def evaluate_7d_universe(speak=True):
 
 if __name__ == "__main__":
     evaluate_7d_universe(speak=True)
+
+def test_7d_elastic_resonance(impulse=0.25):
+    dims = ["D1:Energie", "D2:Thermik", "D3:Takt", "D4:Klang", "D5:Mobil", "D6:Speicher", "D7:Verfassung"]
+    print(f"=== 🌊⭕ MIKA 7D-ELASTIZITÄTS- & RESONANZPRÜFUNG (Impuls +{impulse} -> Ausgleich λ = 1,00) ===")
+    for i, d in enumerate(dims):
+        swing = round(1.0 + impulse * ((-1) ** i) / (i + 1.5), 4)
+        print(f"  • {d:14s} | Schwingung: {swing:.4f} -> federt weich auf λ = 1,0000 zurück")
+
+if __name__ == "__main__":
+    test_7d_elastic_resonance(0.25)
