@@ -84,3 +84,10 @@ def text_to_binary_matrix(text="MIKA"):
 
 if __name__ == "__main__":
     text_to_binary_matrix("MIKA")
+
+def binary_light_pattern(word="MIKA"):
+    bits = "".join(format(ord(c), "08b") for c in (word or "MIKA")[:2])
+    pulses = ["💡 HELL" if b == "1" else "🌑 RUHE" for b in bits]
+    print(f"=== 🤟💡 MIKA BINÄR-LICHTIMPULS (GEBÄRDEN-BRÜCKE 8778): '{word[:2]}' ===")
+    print("  • " + " | ".join(pulses[:8]))
+    return bits
