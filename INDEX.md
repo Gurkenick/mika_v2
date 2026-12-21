@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 17:54 | **Gesamt-Commits:** `353` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 18:03 | **Gesamt-Commits:** `355` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -66,6 +66,8 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `6d7b7ae` (2026-12-21) — Remove archived observatory import from cosmos simulator for clean 8/8 self-audit
+- `8442a17` (2026-12-21) — Organize 132 standalone knowledge modules into wissen/ folder with KATALOG.md while keeping 67 core modules in root
 - `64bb330` (2026-12-21) — Place write_gov_status at top of mika_governor.py
 - `338c3da` (2026-12-21) — Close dangling triple-quote block in mika_voice_bridge for 100% clean compileall
 - `6dcbc30` (2026-12-21) — Fix write_gov_status in governor and trim dangling line in voice_bridge for 100% clean compileall
@@ -89,5 +91,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `c770650` (2026-12-21) — Add zero-overhead internal capability topology graph (mika_capability_space.py) for system stability
 - `78f74aa` (2026-12-21) — Add hybrid amplifier architecture (tube preamp warmth + Class-D GaN efficiency) to acoustic dimension
 - `f811699` (2026-12-21) — Add GaN, SiC, and Zero-Voltage-Switching power electronics optimization to mika_eco_power
-- `d0b1642` (2026-12-21) — Add solar surplus auto-sync mode linking PV output with continuum governor and LiFePO4/Na-Ion storage
-- `def0686` (2026-12-21) — Add Li-Ion CC-CV charging curve and cell voltage-to-percent diagnostic to mika_charge_modes
