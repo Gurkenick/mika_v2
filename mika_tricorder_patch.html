@@ -64,6 +64,19 @@
   <video id="vid" autoplay playsinline style="width:100%;max-height:180px;border-radius:8px;margin-top:8px;display:none;background:#000"></video>
 </div>
 
+
+<div class="card" style="border-color:#a855f7">
+  <strong style="color:#c084fc">🤫 Stille Übergabe-Karte (Stumm an Rettungsdienst / Feuerwehr zeigen)</strong>
+  <div style="font-size:12px;color:#94a3b8;margin:4px 0 8px">Diskrete Hinweise antippen — erscheint groß auf dem Display, ohne es laut sagen zu müssen:</div>
+  <div class="btns" style="grid-template-columns:1fr 1fr">
+    <button onclick="addNote('⚠️ Vorerkrankung / Dauermedikation liegt vor')">💊 Vorerkrankung / Medis</button>
+    <button onclick="addNote('🔇 Bitte ruhig &amp; reizarm vorgehen (starke Aufregung)')">🌊 Reizarm / Ruhig</button>
+    <button onclick="addNote('👂 Kommunikations- oder Sprachbarriere beachten')">🧏 Verständigungshilfe</button>
+    <button onclick="addNote('🛡️ Diskreter Schutzbedarf / bitte kurz unter vier Augen sprechen')">🛡️ Unter vier Augen</button>
+  </div>
+  <div id="silentCard" style="display:none;margin-top:10px;padding:12px;border-radius:8px;background:#1e1b4b;border:2px solid #c084fc;color:#f8fafc;font-size:15px;font-weight:700"></div>
+</div>
+
 <div class="warn">
   <strong>⚖️ Grundsatz: Der Mensch ist immer der letzte Entscheider.</strong> Alle Anzeigen dienen nur als ruhige Orientierung.<br><strong>⚠️ Notfall-Regel:</strong> Bei unstillbarer/spritzender Blutung, tiefen Stich-/Bisswunden, großen Verbrennungen oder Schockzeichen sofort <strong>Notruf 112</strong> wählen. Kein Ersatz für ärztliche Hilfe.
 </div>
@@ -93,4 +106,5 @@ setInterval(()=>{const b=document.getElementById("breathBar");if(b)b.textContent
 function haversine(lat1,lon1,lat2,lon2){const R=6371,dLat=(lat2-lat1)*Math.PI/180,dLon=(lon2-lon1)*Math.PI/180,a=Math.sin(dLat/2)**2+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)**2;return (R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a))).toFixed(1);}
 function getLoc(){if(!navigator.geolocation){document.getElementById("w_wo").textContent="GPS nicht aktiv";return;}navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,dF=haversine(la,lo,48.2425,12.6908),dK=haversine(la,lo,48.2255,12.6775);document.getElementById("w_wo").textContent=la.toFixed(5)+", "+lo.toFixed(5)+" (±"+Math.round(p.coords.accuracy)+"m)";document.getElementById("distBox").innerHTML="🏥 <strong>Live-Distanzen vom exakten Standpunkt:</strong><br>• Feuerwehr / Rettung Neuötting: <strong>"+dF+" km</strong> • InnKlinikum Altötting: <strong>"+dK+" km</strong><br>• <strong>112 Integrierte Leitstelle:</strong> Feuerwehr &amp; Rettung arbeiten in einem Raum und begleiten dich am Telefon.";},()=>{document.getElementById("w_wo").textContent="Standort-Freigabe abgelehnt";});}
 window.addEventListener("load",()=>setTimeout(getLoc,600));
+const notes=new Set();function addNote(txt){notes.has(txt)?notes.delete(txt):notes.add(txt);const b=document.getElementById("silentCard");if(!notes.size){b.style.display="none";return;}b.style.display="block";b.innerHTML="📋 DISCRETE INFO FÜR EINSATZKRÄFTE:<br>• "+Array.from(notes).join("<br>• ");}
 </script></body></html>
