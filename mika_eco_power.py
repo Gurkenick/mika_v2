@@ -28,3 +28,17 @@ def solar_sync_mode(pv_watt=180, load_watt=32):
 
 if __name__ == "__main__":
     solar_sync_mode(180, 32)
+
+POWER_TRANSISTOR_GUIDE = [
+    ("GaN-Transistoren (Galliumnitrid)", "Ultraschnelles Schalten (< 50 W – 500 W)", "Kühle, winzige DC-DC-Wandler & Handy-Lader (> 96 % Wirkungsgrad)."),
+    ("SiC-MOSFETs (Siliziumkarbid)", "Hohe Spannungen & Solar-MPPT", "Verlustarme Solar-Laderegler & Batteriewechselrichter im Dauerbetrieb."),
+    ("Zero-Voltage-Switching (ZVS)", "Schalten im Spannungs-Nulldurchgang", "Minimiert Schaltwärme & Funkstörungen im Kontinuum (λ = 1,00).")
+]
+
+def show_power_electronics_guide():
+    print("=== ⚡🔌 MIKA LEISTUNGSELEKTRONIK (GaN • SiC • ZVS-SCHALTUNG | λ = 1,00) ===")
+    for dev, domain, gain in POWER_TRANSISTOR_GUIDE:
+        print(f"  • {dev:32s} | {domain:36s} -> {gain}")
+
+if __name__ == "__main__":
+    show_power_electronics_guide()
