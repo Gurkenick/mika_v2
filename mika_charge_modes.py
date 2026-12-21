@@ -54,8 +54,6 @@ def simulate_turbo_eco_wave(soc_start=20.0, soc_target=80.0, turbo_ratio=0.65, c
     print(f"2. Hybrid-Welle (MIKA)  : {mins_wave:5.1f} Min | Temp: {temp_wave}°C | Verschleiß: -{wear_wave:.4f}% (-{wear_saved_pct}% Schaden! | λ={lam_hybrid})")
     print(f"3. Dauer-TURBO (ohne)   : {mins_pure_turbo:5.1f} Min | Temp: {temp_turbo}°C | Verschleiß: -{wear_turbo:.4f}%")
 
-if __name__ == "__main__":
-    simulate_turbo_eco_wave(soc_start=20.0, soc_target=80.0, turbo_ratio=0.65)
 
 from mika_battery_guard import PRIME_POWER_SLOTS
 
@@ -74,8 +72,6 @@ def apply_prime_charge_profile(mode="wave_80"):
     print(f"  • Kollisions-Abstand    : Erst nach {cfg['primes'][0] * cfg['primes'][1]} s gemeinsamer Impuls")
     return cfg
 
-if __name__ == "__main__":
-    for m in ("eco", "wave_80", "night_rest"):
         apply_prime_charge_profile(m)
 
 def inspect_liion_cell_curve(voltage_v=3.85):

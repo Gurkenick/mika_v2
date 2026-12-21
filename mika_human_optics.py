@@ -87,8 +87,6 @@ def show_laser_bridge():
     for tech, mech, benefit in LASER_CONTINUUM_BRIDGE:
         print(f"  • {tech:30s} | {mech:42s} -> {benefit}")
 
-if __name__ == "__main__":
-    show_laser_bridge()
 
 ADAPTIVE_OPTICS_LOOP = [
     ("1. Laserleitstern & Shack-Hartmann-Sensor", "Misst Luftturbulenzen (+Δφ) über Mikrolinsen-Raster in < 1 ms."),

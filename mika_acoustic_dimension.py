@@ -26,8 +26,6 @@ def evaluate_acoustic_dimension():
         f.write(zlib.compress(json.dumps(pkg, ensure_ascii=False).encode("utf-8"), level=9))
     return pkg
 
-if __name__ == "__main__":
-    d4 = evaluate_acoustic_dimension()
     print(f"=== 🌌 MIKA DIMENSION 4: AKUSTISCHE KLANG-EBENE (SIEGEL #{d4['seal']}) ===")
     print(f"  Zustand  : {d4['state_name']}")
     print(f"  Headset  : {d4['headset']} ({d4['button']})")
@@ -44,8 +42,6 @@ def prime_room_harmonics(base_hz=175.0):
         print(f"  • Prim-Faktor {p:2d} -> {f:6.2f} Hz (diffuser Raumklang)")
     return freqs
 
-if __name__ == "__main__":
-    prime_room_harmonics()
 
 import math
 
@@ -58,8 +54,6 @@ def compute_wave_focusing(diameter_m=0.6, depth_m=0.15, angle_deg=25.0, spacing_
     print(f"  • 3. Phased Array ({angle_deg}°) : Element-Abstand {spacing_m} m -> Phasen-Verzögerung Δt = {delay_us} µs")
     return {"focal_m": focal_len, "delay_us": delay_us}
 
-if __name__ == "__main__":
-    compute_wave_focusing()
 
 def show_hybrid_amp_principle():
     print("=== 📻⚡ MIKA HYBRID-VERSTÄRKER-PRINZIP (RÖHREN-WÄRME + CLASS-D-GaN | λ = 1,00) ===")

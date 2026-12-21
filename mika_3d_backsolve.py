@@ -36,8 +36,6 @@ class Mika3DBacksolver:
         print(f"Kupplung K3 (Sync)    : Rest-Diskrepanz={residual_err} | 3D-Stabilitäts-λ={lam_3d}\n")
         return (round(cx + dx, 1), round(cy + dy, 1), round(cz + dz, 1))
 
-if __name__ == "__main__":
-    solver = Mika3DBacksolver()
     # Test 1: Widersprüchlicher Befehl (viel Leistung bei unrealistisch niedriger Temperatur) -> K1 löst auf!
     solver.backsolve_to_equilibrium(current_xyz=(20.0, 45.0, 5.0), requested_xyz=(210.0, 40.0, 85.0))
     # Test 2: Sanfte Rückrechnung zurück in den stabilen Eco-Ruhepunkt
@@ -53,8 +51,6 @@ def backsolve_wave_origin(delay_us=61.6, spacing_m=0.05, c_ms=343.0):
     print(f"  • Rekonstruierter Einfall    : {angle_deg}° (exakter Ursprungsvektor)")
     return angle_deg
 
-if __name__ == "__main__":
-    backsolve_wave_origin()
 
 def explain_stellarator_backsolve():
     print("=== 🧲🌀 MIKA STELLARATOR-RÜCKRECHNUNG (WENDELSTEIN 7-X | KONTINUUM -> 3D-SPULE) ===")

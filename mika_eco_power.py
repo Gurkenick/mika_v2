@@ -26,8 +26,6 @@ def solar_sync_mode(pv_watt=180, load_watt=32):
     print(f"  • Gewähltes Profil : {cfg['label']} | Rest-Überschuss lädt LiFePO4/Na-Ion Speicher (λ = 1,00)")
     return surplus
 
-if __name__ == "__main__":
-    solar_sync_mode(180, 32)
 
 POWER_TRANSISTOR_GUIDE = [
     ("GaN-Transistoren (Galliumnitrid)", "Ultraschnelles Schalten (< 50 W – 500 W)", "Kühle, winzige DC-DC-Wandler & Handy-Lader (> 96 % Wirkungsgrad)."),

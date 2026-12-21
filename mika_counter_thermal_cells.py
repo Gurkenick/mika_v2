@@ -21,8 +21,6 @@ def simulate_opposed_cell_thermal_wave(steps=6, ambient_c=23.0):
         phase = "A=TURBO / B=ECO" if s % 2 == 1 else "A=ECO   / B=TURBO"
         print(f"Takt {s}/{steps} [{phase}] | Zelle A: {t_a:.2f}°C | Zelle B: {t_b:.2f}°C | Außen-Gehäuse: {t_surface}°C (Ripple: {ripple_c}°C | λ={lam_smooth})")
 
-if __name__ == "__main__":
-    simulate_opposed_cell_thermal_wave()
 
 THERMAL_RECYCLING_LOOPS = [
     ("1. Seebeck-ΔT-Ernte", "Abwärme (50 °C) vs. Kühle (10 °C)", "Speist drahtlose Sensoren direkt aus dem Temperaturgefälle."),
@@ -35,8 +33,6 @@ def show_thermal_recycling():
     for loop, cond, gain in THERMAL_RECYCLING_LOOPS:
         print(f"  • {loop:31s} | {cond:35s} -> {gain}")
 
-if __name__ == "__main__":
-    show_thermal_recycling()
 
 def calc_body_heat_harvester(skin_c=34.0, air_c=18.0, area_cm2=12.0):
     delta_t = max(0.0, skin_c - air_c)
@@ -47,8 +43,6 @@ def calc_body_heat_harvester(skin_c=34.0, air_c=18.0, area_cm2=12.0):
     print(f"  • Speicherkette  : Haut-TEG -> Ultra-Low-Voltage-Booster -> Mini-Solid-State / Supercap")
     return {"delta_t": delta_t, "power_mw": power_mw, "daily_mwh": daily_mwh}
 
-if __name__ == "__main__":
-    calc_body_heat_harvester(34.0, 18.0, 12.0)
 
 def calc_triple_hybrid_harvester(body_mw=4.8, kinetic_mw=2.1, indoor_pv_mw=3.5):
     total_mw = round(body_mw + kinetic_mw + indoor_pv_mw, 2)
@@ -58,8 +52,6 @@ def calc_triple_hybrid_harvester(body_mw=4.8, kinetic_mw=2.1, indoor_pv_mw=3.5):
     print(f"  • Gesamt-Ernte      : {total_mw} mW ({daily_mwh} mWh/Tag) -> autarker Dauerbetrieb für Vital- & Notfall-Sensorik")
     return {"total_mw": total_mw, "daily_mwh": daily_mwh}
 
-if __name__ == "__main__":
-    calc_triple_hybrid_harvester()
 
 def calc_effective_harvester_power(body_avg_mw=3.5, kinetic_avg_mw=0.8, pv_avg_mw=1.8, pmic_eff=0.85):
     gross_mw = body_avg_mw + kinetic_avg_mw + pv_avg_mw

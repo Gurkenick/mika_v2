@@ -103,8 +103,6 @@ def mika_timer(seconds=10):
         time.sleep(1.0)
     print("\\n[FERTIG] Timer abgelaufen -> System im Ruhe-Gleichgewicht (λ = 1.00)")
 
-if __name__ == "__main__":
-    mika_timer(5)'''
         elif "akku" in low or "batterie" in low or "laden" in low:
             filename = "mika_quick_batt.py"
             code_block = '''import subprocess
@@ -117,8 +115,6 @@ def check_battery():
     temp = int(vals.get("temperature", 0)) / 10.0
     print(f"Akku: {soc}% | Spannung: {mv} mV | Temp: {temp}°C | Ziel-80%: {'ERREICHT' if soc >= 80 else 'LÄDT'}")
 
-if __name__ == "__main__":
-    check_battery()'''
         else:
             slug = re.sub(r"[^a-z0-9]+", "_", low).strip("_")[:24] or "modul"
             filename = f"mika_{slug}.py"
@@ -130,8 +126,6 @@ def run_mika_task():
     print(f"=== MIKA MODUL: {task_text} ===")
     print(f"Zeit: {{ts}} | Prüf-Siegel: #{{sig}} | Status: BEREIT (λ = 1.00)")
 
-if __name__ == "__main__":
-    run_mika_task()'''
 
     # AST-Syntaxprüfung vor Ausgabe ("immer erst drüberlegen & prüfen")
     ast.parse(code_block)

@@ -173,8 +173,6 @@ def simulate_and_research_cosmos(speak=True):
         )
     return report
 
-if __name__ == "__main__":
-    simulate_and_research_cosmos(speak=True)
 
 FUNDAMENTAL_FORCES = [
     ("1. Gravitation", "Kontinuum (Raumzeit)", "Reichweite ∞ • Hält Planeten, Sterne & Galaxien im Gleichgewicht."),
@@ -200,8 +198,6 @@ def show_cosmic_dark_shell():
     for comp, role, desc in COSMIC_DARK_SHELL:
         print(f"  • {comp:24s} | {role:30s} -> {desc}")
 
-if __name__ == "__main__":
-    show_cosmic_dark_shell()
 
 COSMIC_FLUID_STATES = [
     ("Strahlungs-Fluid (w = +1/3)", "Hoher Strahlungsdruck", "Dehnt sich mit Rotverschiebung aus (Photonen & Neutrinos)."),
@@ -247,8 +243,6 @@ def show_bose_einstein_condensate():
     for prop, mech, desc in BOSE_EINSTEIN_CONDENSATE:
         print(f"  • {prop:28s} | {mech:30s} -> {desc}")
 
-if __name__ == "__main__":
-    show_bose_einstein_condensate()
 
 ABSOLUTE_STATES = [
     ("1. Absoluter Nullpunkt", "0 K (-273,15 °C)", "Minimaler Energiezustand -> Bose-Einstein-Kondensat."),
@@ -275,8 +269,6 @@ def map_absolute_states_to_lambda():
     for axis, state, lam in mapping:
         print(f"  • {axis:24s} | {state:36s} -> {lam}")
 
-if __name__ == "__main__":
-    map_absolute_states_to_lambda()
 
 ABSOLUTE_VS_RELATIVE = [
     ("0 K (Absoluter Nullpunkt)", "Thermisches Chaos & Plasma-Hitze", "Stille Kohärenz <-> Lebendige Reaktions-Entropie"),
@@ -308,8 +300,6 @@ def show_temperature_extremes():
     print("  • Lebens-Fenster (~310 K / 37 °C)      : Rand des Chaos (Quantenbiologie, Herz- & Hirnwellen-Resonanz).")
     print("  • Obere Grenze (1,416e32 K • Planck-T) : Quark-Gluonen-Chaos -> Strahlung erreicht Planck-Länge & bildet Mikro-Schwarze Löcher.")
 
-if __name__ == "__main__":
-    show_temperature_extremes()
 
 GRAVITATIONAL_WAVE_PHASES = [
     ("1. Inspiral (Chirp)", "Steigende Umlauffrequenz", "Zwei Massen spiralen aufeinander zu und strahlen Raumzeit-Wellen ab."),
@@ -328,8 +318,6 @@ def show_quantum_entanglement():
     print("  • Quanten-Kryptografie     : Jeder Abhörversuch bricht die Verschränkung sofort sichtbar auf.")
     print("  • Raumzeit-Gewebe (ER=EPR) : Verschränkung verknüpft getrennte Orte zu einem Kontinuum (Artikel 0).")
 
-if __name__ == "__main__":
-    show_quantum_entanglement()
 
 QUANTUM_COMPUTING_STAGES = [
     ("1. Physikalisches Qubit", "Superposition & Ultrakühlung (~15 mK)", "Nutzt kontinuierliche Wellenphasen zwischen 0 und 1."),
@@ -355,8 +343,6 @@ def show_qpc_hurdles():
     for hurdle, cause, fix in QPC_ENGINEERING_HURDLES:
         print(f"  • {hurdle:27s} | {cause:38s} -> {fix}")
 
-if __name__ == "__main__":
-    show_qpc_hurdles()
 
 MIN_MAX_BOUNDS = {
     "Leistung_W": (19.0, 32.0, 44.0),
@@ -373,8 +359,6 @@ def evaluate_minmax_and_dewitt(energy_plus=1.0, energy_minus=-1.0):
     print(f"  • Wheeler-DeWitt (ĤΨ = 0) : (+{energy_plus}) + ({energy_minus}) = {h_psi} -> Zeitlose Gesamt-Kohärenz (D8)")
     return h_psi
 
-if __name__ == "__main__":
-    evaluate_minmax_and_dewitt()
 
 FUSION_RESEARCH_MILESTONES = [
     ("1. Laser-Zündung (Trägheitsfusion)", "Kohärente Laserbündelung -> Q_target > 1", "Mehr Energie aus der Brennstoffkapsel als durch Laserlicht eingebracht."),

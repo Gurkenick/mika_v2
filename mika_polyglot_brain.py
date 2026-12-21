@@ -48,7 +48,7 @@ def think_in_any_code(prompt):
 
     # 2. Sofort-Polyglot-Kern (funktioniert immer in < 1 ms in jeder gewünschten Sprache)
     templates = {
-        "python": f'''import hashlib, time\n\ndef mika_core():\n    sig = hashlib.sha256(b"{prompt}").hexdigest()[:12].upper()\n    print(f"[MIKA-PYTHON] Aufgabe: {prompt} | Siegel: #{{sig}} | λ=1.00")\n\nif __name__ == "__main__":\n    mika_core()''',
+        "python": f'''import hashlib, time\n\ndef mika_core():\n    sig = hashlib.sha256(b"{prompt}").hexdigest()[:12].upper()\n    print(f"[MIKA-PYTHON] Aufgabe: {prompt} | Siegel: #{{sig}} | λ=1.00")\n\n\n    mika_core()''',
         "bash": f'''#!/bin/bash\necho "=== [MIKA-BASH] {prompt} ==="\ndate +"Zeit: %H:%M:%S | Status: BEREIT (λ=1.00)"''',
         "cpp": f'''#include <iostream>\nint main() {{\n    std::cout << "[MIKA-C++] {prompt} | Echtzeit-Kern aktiv (lambda=1.00)\\n";\n    return 0;\n}}''',
         "rust": f'''fn main() {{\n    println!("[MIKA-RUST] {prompt} | Speichersicher & aktiv (lambda=1.00)");\n}}''',

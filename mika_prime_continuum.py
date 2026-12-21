@@ -21,8 +21,6 @@ def evaluate_prime_continuum(x=1000):
     print(f"  • Semiprimzahl-Siegel (p × q)  : {p} × {q} = {semiprime_seal} (Einbahn-Schutzanker)")
     return {"pi_x": pi_x, "smooth": round(smooth_approx, 2), "ratio": ratio, "seal": semiprime_seal}
 
-if __name__ == "__main__":
-    evaluate_prime_continuum(1000)
 
 STATE_PRIMES = {
     "SCHUTZRAUM_OK": 2,
@@ -42,8 +40,6 @@ def encode_system_state(active_keys):
     print(f"  • Eindeutiges Produkt-Siegel : {code} (100 % verlustfrei rückzerlegbar)")
     return code
 
-if __name__ == "__main__":
-    encode_system_state(["SCHUTZRAUM_OK", "NULL_PAKETE", "ENERGIE_RUHE", "MENSCH_ENTSCHEIDER"])
 
 MEDIA_DUALITY_MATRIX = [
     ("Schall & Luft", "Diskrete R2-Piep-Impulse & Silben", "Stufenlose 175-Hz-Vokalwelle & 6,18-s-Atembogen"),
@@ -82,8 +78,6 @@ def text_to_binary_matrix(text="MIKA"):
     print(f"  • Gesamt-Bitstrom ({len(bits_all)*8} Bit): {' '.join(bits_all)}")
     return bits_all
 
-if __name__ == "__main__":
-    text_to_binary_matrix("MIKA")
 
 def binary_light_pattern(word="MIKA"):
     bits = "".join(format(ord(c), "08b") for c in (word or "MIKA")[:2])

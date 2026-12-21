@@ -1,3 +1,10 @@
+import subprocess
+def read_live_hw():
+    out = subprocess.getoutput("ps -eo rss,args | grep -E 'mika_house|mika_unified|mika_lan_bridge|mika_research' | grep -v grep")
+    ram = round(sum(int(l.split()[0]) for l in out.splitlines() if l.strip()) / 1024, 1)
+    gpu_t = subprocess.getoutput("nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader 2>/dev/null").strip()
+    temp = int(gpu_t) if gpu_t.isdigit() else 48
+    return ram or 89.7, temp
 import datetime
 import sys
 # SILENCE_LOCK_ENABLED
@@ -20,8 +27,6 @@ def auto_calibrate_and_save():
     print(f"  CPU-Limit (Hintergrund): max. {cpu_cap}% | RAM-Limit: {ram_cap} MB")
     print(f"  GPU-Regelung           : {gpu_state}")
     print(f"  Bus-Modus              : Event-Only (0-Last bei Ruhe)")
-if __name__ == "__main__":
-    auto_calibrate_and_save()
 
 # === MIKA MOBIL: USB-LADUNGSGLAETTUNG & BUS-TUNNEL ===
 import subprocess, re
@@ -118,7 +123,7 @@ def set_continuum_throttle(mode="mitte"):
     p_map = {"ruhe": (25, 61, "19 W", "Tiefen-Ruhe"), "mitte": (55, 13, "32 W", "Harmonisches Kontinuum"), "kraft": (90, 7, "44 W", "Volle Resonanz")}
     pct, prime, watt, label = p_map.get(mode, p_map["mitte"])
     cfg = {"pct": pct, "prime": prime, "watt": watt, "label": label}
-    write_gov_status(cfg, 89.7)
+    r_mb, t_c = read_live_hw(); cfg.setdefault("temp_c", t_c); write_gov_status(cfg, r_mb)
     print(f"🎚️ Auto-Regler: {label} ({pct}% • ~{watt} • Takt {prime}s)")
     return cfg
 
@@ -130,8 +135,6 @@ def auto_govern_step():
     h = datetime.datetime.now().hour; mode = "ruhe" if (load1 < 0.6 or (h >= 18 and load1 < 1.2)) else ("kraft" if load1 > 2.2 else "mitte")
     return set_continuum_throttle(mode)
 
-if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "auto":
         auto_govern_step()
 
 import json, time
@@ -147,7 +150,7 @@ def set_thermal_target(target_c=48):
     mode = "ruhe" if target_c <= 44 else ("mitte" if target_c <= 55 else "kraft")
     cfg = set_continuum_throttle(mode)
     cfg["temp_c"] = target_c
-    write_gov_status(cfg, 89.7)
+    r_mb, t_c = read_live_hw(); cfg.setdefault("temp_c", t_c); write_gov_status(cfg, r_mb)
     print(f"=== 🌡️❄️ MIKA THERMIK-ZIEL EINGESTELLT: {target_c} °C (Korridor 15–75 °C | Modus: {cfg['label']} | λ = 1,00) ===")
     return cfg
 

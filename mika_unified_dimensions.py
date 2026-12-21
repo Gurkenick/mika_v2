@@ -52,8 +52,6 @@ def evaluate_7d_universe(speak=True):
         )
     return pkg
 
-if __name__ == "__main__":
-    evaluate_7d_universe(speak=True)
 
 def test_7d_elastic_resonance(impulse=0.25):
     dims = ["D1:Energie", "D2:Thermik", "D3:Takt", "D4:Klang", "D5:Mobil", "D6:Speicher", "D7:Verfassung"]
@@ -62,8 +60,6 @@ def test_7d_elastic_resonance(impulse=0.25):
         swing = round(1.0 + impulse * ((-1) ** i) / (i + 1.5), 4)
         print(f"  • {d:14s} | Schwingung: {swing:.4f} -> federt weich auf λ = 1,0000 zurück")
 
-if __name__ == "__main__":
-    test_7d_elastic_resonance(0.25)
 
 def expand_7d_plus_lambda_to_8d():
     dims_7 = ["D1:Energie", "D2:Thermik", "D3:Takt", "D4:Klang", "D5:Mobil", "D6:Speicher", "D7:Verfassung"]
@@ -73,8 +69,6 @@ def expand_7d_plus_lambda_to_8d():
     print("  • 8. Kopplungs-Achse    :", d8)
     print("  • Analogie              : 7 Tonleiter-Stufen + 8. Oktave | Edelgas-Oktett | Oktonionen-Symmetrie")
 
-if __name__ == "__main__":
-    expand_7d_plus_lambda_to_8d()
 
 def show_bipolar_3d_symmetry():
     axes = [
@@ -87,8 +81,6 @@ def show_bipolar_3d_symmetry():
     for name, pos, neg, bal in axes:
         print(f"  • {name:18s} | {pos:18s} <-> {neg:18s} -> {bal}")
 
-if __name__ == "__main__":
-    show_bipolar_3d_symmetry()
 
 PATTERN_DERIVATIONS = [
     ("1. Gebundene Freiheit", "Seltsamer Attraktor am Rand des Chaos", "Lebendige Variation innerhalb stabiler Schutzgrenzen (λ = 1,00)."),

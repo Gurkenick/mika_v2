@@ -29,8 +29,6 @@ def check_phone_battery():
     if volt_mv < 3600 and level > 50:
         print("WARNUNG: Starke Zell-Alterung / Spannungseinbruch erkannt! Akku bricht unter Last zusammen.")
 
-if __name__ == "__main__":
-    check_phone_battery()
 
 PRIME_POWER_SLOTS = [
     (7,  "Zell- & Thermik-Puls",   "Prüft Spannung & 48-°C-Gleichgewicht ohne Lastspitze"),
@@ -45,8 +43,6 @@ def run_prime_power_scheduler(seconds=61):
         hits = [t for t in range(1, seconds + 1) if t % prime_s == 0]
         print(f"  • Takt {prime_s:2d}s | {name:26s} | Impulse in {seconds}s: {len(hits):2d}x -> {desc}")
 
-if __name__ == "__main__":
-    run_prime_power_scheduler(61)
 
 LASER_BATTERY_TECH = [
     ("Galvo-Laserstrukturierung", "3D-Mikrokanäle in Elektroden", "Kürzere Ionenwege -> schnelleres Laden ohne Lithium-Plating."),
@@ -69,8 +65,6 @@ def show_next_gen_batteries():
     for cell, chem, role in NEXT_GEN_BATTERIES:
         print(f"  • {cell:30s} | {chem:48s} -> {role}")
 
-if __name__ == "__main__":
-    show_next_gen_batteries()
 
 def calc_battery_ah(watt=32.0, hours=24.0, volt=24.0, usable_pct=0.80):
     wh_net = watt * hours

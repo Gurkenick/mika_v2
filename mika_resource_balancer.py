@@ -2,7 +2,7 @@ import os, psutil, subprocess
 
 c = os.cpu_count() or 4
 pins = f"{max(0, c-4)}-{c-1}"
-for s in ["mika-wallpaper.service", "mika-agent-anonymus.service"]:
+for s in ["mika-wallpaper.service", ]:
     subprocess.run(["systemctl", "--user", "set-property", s, f"AllowedCPUs={pins}"], check=False)
 
 gpu = subprocess.getoutput("nvidia-smi --query-gpu=pstate,utilization.gpu,memory.used,power.draw --format=csv,noheader")

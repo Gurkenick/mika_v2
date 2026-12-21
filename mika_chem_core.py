@@ -157,8 +157,6 @@ def query_periodic_table(query="", speak=False):
         )
     return report
 
-if __name__ == "__main__":
-    query_periodic_table("", speak=True)
 
 PHARMA_PERIODIC_GROUPS = [
     ("Spalte I • COX-Hemmer (Schmerz/Entzündung)", "Ibuprofen, ASS, Diclofenac", "Patentfrei | Nicht kombinieren (gleicher Rezeptor & Magenschleimhaut-Risiko)"),

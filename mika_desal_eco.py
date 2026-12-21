@@ -15,8 +15,6 @@ def calc_desalination_efficiency(salinity_g_per_l=4.0, target_g_per_l=0.4, volum
     print(f"Gesamtstrom für {volume_km3} km³   : {total_gwh:,.1f} GWh (per Solar-Umkehrosmose)")
     print(f"Salz-Reduktions-Faktor λ  : {lam_salt}")
 
-if __name__ == "__main__":
-    calc_desalination_efficiency(salinity_g_per_l=4.0, target_g_per_l=0.4, volume_km3=1.0)
 
 CLOSED_HYDROCARBON_CYCLE = [
     ("1. Altöl-Re-Raffination", "Vakuumdestillation & Hydrotreating gewinnen aus 100 L Altöl wieder ~70 L reines Basisöl."),
@@ -36,8 +34,6 @@ def show_closed_hydrocarbon_cycle(speak=True):
             "Re-Raffination, Mineral-Bindung und Pyrolyse gewinnen wertvolle Rohstoffe sauber zurück."
         )
 
-if __name__ == "__main__":
-    show_closed_hydrocarbon_cycle(speak=True)
 
 TERRA_PRETA_CARBON_BRIDGE = [
     ("1. Thermische Trennung (Pyrolyse)", "Spaltet organische Stoffe unter Luftabschluss (500–800 °C) in Synthesegas und reines Kohlenstoff-Gerüst."),
@@ -57,8 +53,6 @@ def show_terra_preta_carbon_bridge(speak=True):
             "Ein poröser Schwamm für Wasser und Nährstoffe, während Altöl getrennt im geschlossenen Kreislauf bleibt."
         )
 
-if __name__ == "__main__":
-    show_terra_preta_carbon_bridge(speak=True)
 
 SALTWATER_ENERGY_LOOP = [
     ("1. Solar-Entsalzung & Brine-Tank", "Membran-Entsalzung + Salzwasser-Speicher", "Nutzt Stromspitzen zur Trinkwassergewinnung & lädt Sole-Tanks."),
