@@ -13,3 +13,8 @@ Dieses Dokument grenzt Ideen, anschauliche Denkmodelle und reale naturwissenscha
 
 ## 3. Software-Hygiene (`mika_v2`)
 - **Weniger ist mehr:** Regelmäßiger Syntax-Check (`py_compile`), Auslagerung ungenutzter Skripte nach `_archive/` und Prüfung über `mika_self_audit.py` halten den Kern stabil (`~90 MB RAM`).
+sche Theorien (wie die Quantengravitation).
+- **Primzahl-Taktung:** Dient technisch als kollisionsfreier Timer-Algorithmus gegen gleichzeitige CPU-/Akku-Lastspitzen.
+
+## 3. Software-Hygiene (`mika_v2`)
+- **Weniger ist mehr:** Regelmäßiger Syntax-Check (`py_compile`), Auslagerung ungenutzter Skripte nach `_archive/` und Prüfung über `mika_self_audit.py` halten den Kern stabil (`~90 MB RAM`).
