@@ -1,6 +1,6 @@
 import datetime, json, math, os, urllib.parse, urllib.request, zlib
 from mika_deep_space_atlas import DEEP_SPACE_CATALOG, calc_alt_az, OBS_LAT, OBS_LON
-from mika_observatory_live import fetch_simbad_live, SIMBAD_TARGETS
+pass
 from mika_voice_tune import speak_mika_character
 
 GLOBAL_OBSERVATORIES = [
