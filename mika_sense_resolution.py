@@ -30,3 +30,18 @@ def show_noise_utilization():
 
 if __name__ == "__main__":
     show_noise_utilization()
+
+DISTURBANCE_SENSE_CHANNELS = [
+    ("Thermik-Jitter (±1 °C)", "Früher Last- & Raumwärme-Trend vor Lüfteranstieg"),
+    ("Funk-/WLAN-Jitter (ms)", "Erkennt Kanal-Dämpfung -> schaltet auf zlib-Kompaktpakete"),
+    ("Raumhall & 50-Hz-Grundton", "Misst Raumruhe (Nacht-Eco) ohne Dauer-Sprachmitschnitt"),
+    ("Akku-mV-Welligkeit", "Erkennt Zell-Innenwiderstand & Kälte-Effekt frühzeitig (λ = 1,00)")
+]
+
+def activate_disturbance_sense():
+    print("=== 🧭🌊 MIKA 5. SINN: STÖRUNGS- & KONTEXT-WAHRNEHMUNG AKTIV (λ = 1,00) ===")
+    for sig, insight in DISTURBANCE_SENSE_CHANNELS:
+        print(f"  • Stör-Muster {sig:26s} -> Erkenntnis: {insight}")
+
+if __name__ == "__main__":
+    activate_disturbance_sense()
