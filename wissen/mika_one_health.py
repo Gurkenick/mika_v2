@@ -22,3 +22,19 @@ def detect_subtle_anomaly(baseline, current, label="Signal"):
 
 if __name__ == "__main__":
     detect_subtle_anomaly(100.0, 115.0, "Umwelt-/Biomarker")
+
+TARGETED_WHO_INDICATORS = {
+    "ZOONOTIC_DISEASES_SPILLOVER": ("Zoonose-Übertritt", 10.0, 11.8),
+    "SDGPM25":                     ("Feinstaub PM2.5 (µg/m³)", 9.5, 10.1),
+    "RADON_Q201":                  ("Radon-Schutzstatus", 1.0, 1.0),
+    "WSH_WATER_SAFELY_MANAGED":    ("Trinkwasser-Sicherheit (%)", 99.0, 99.0)
+}
+
+def targeted_indicator_scan():
+    print("=== 🎯🔍 MIKA GEZIELTE INDIKATOR-SUCHE (WHO GHO ANKER) ===")
+    for code, (label, base, cur) in TARGETED_WHO_INDICATORS.items():
+        print(f"  • Indikator [{code}] ({label}):")
+        detect_subtle_anomaly(base, cur, label)
+
+if __name__ == "__main__":
+    targeted_indicator_scan()
