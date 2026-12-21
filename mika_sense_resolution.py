@@ -74,4 +74,4 @@ def overlay_dimensional_patterns(dim_series):
     return actives
 
 if __name__ == "__main__":
-    overlay_dimensional_patterns({"D1_Energie_W":, "D2_Thermik_C": [48.0, 48.6, 49.3, 50.1], "D5_WLAN_ms": [12, 13, 44, 12]})
+    overlay_dimensional_patterns({"D1_Energie_W": [32.0, 33.5, 35.0, 36.8], "D2_Thermik_C": [48.0, 48.6, 49.3, 50.1], "D5_WLAN_ms": [12, 13, 44, 12]})
