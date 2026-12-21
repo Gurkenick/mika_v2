@@ -58,3 +58,16 @@ def show_laser_battery_synergy():
     print("=== 🔋🔦 MIKA BATTERIETECHNIK-UPGRADE (GALVO-LASER & AKTIVES BALANCING | λ = 1,00) ===")
     for tech, mech, gain in LASER_BATTERY_TECH:
         print(f"  • {tech:27s} | {mech:36s} -> {gain}")
+
+NEXT_GEN_BATTERIES = [
+    ("Festkörper-Akku (Solid-State)", "Nicht brennbarer Festelektrolyt + Laser-Grenzfläche", "Höchste Sicherheit & Energiedichte für Mobilgeräte & Medizintechnik."),
+    ("Natrium-Ionen-Akku (Na-Ion)",   "Kochsalz, Eisen & Mangan (0 % Lithium/Kobalt)",       "Kältefest, 0-V-transportsicher & ideal für stationäre Heimspeicher (λ = 1,00).")
+]
+
+def show_next_gen_batteries():
+    print("=== 🔋🌱 MIKA ZUKUNFTS-SPEICHER (SOLID-STATE & NATRIUM-IONEN | λ = 1,00) ===")
+    for cell, chem, role in NEXT_GEN_BATTERIES:
+        print(f"  • {cell:30s} | {chem:48s} -> {role}")
+
+if __name__ == "__main__":
+    show_next_gen_batteries()
