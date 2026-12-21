@@ -80,3 +80,26 @@ def show_access_tiers():
 
 if __name__ == "__main__":
     show_access_tiers()
+
+import os, json, hashlib
+
+AUTH_VAULT = os.path.expanduser("~/.mika_vault_auth.json")
+
+def _hash_secret(secret, salt_hex):
+    return hashlib.pbkdf2_hmac("sha256", secret.strip().encode("utf-8"), bytes.fromhex(salt_hex), 100000).hex()
+
+def setup_multi_auth(q8_secret, master_secret):
+    salt = os.urandom(16).hex()
+    data = {"salt": salt, "q8": _hash_secret(q8_secret.lower(), salt), "master": _hash_secret(master_secret, salt)}
+    with open(AUTH_VAULT, "w") as f: json.dump(data, f)
+    os.chmod(AUTH_VAULT, 0o600)
+    print("=== 🔐🛡️ MIKA MEHRFACH-SCHLOSS AKTIVIERT (PBKDF2-SHA256 | chmod 600) ===")
+
+def verify_multi_auth(q8_ans=None, master_ans=None):
+    if not os.path.exists(AUTH_VAULT): return print("  • Hinweis: Erst lokal mit setup_multi_auth('frage8', 'passwort') einrichten.")
+    d = json.load(open(AUTH_VAULT))
+    if q8_ans is None: q8_ans = input("  • [1/2] Frage 8 (Gegenfrage): ")
+    if master_ans is None: master_ans = input("  • [2/2] Haupt-Passwort      : ")
+    ok = (_hash_secret(q8_ans.lower(), d["salt"]) == d["q8"]) and (_hash_secret(master_ans, d["salt"]) == d["master"])
+    print("  • Ergebnis: 🟢 MEHRFACH-CHECK BESTANDEN (Klare Resonanz)" if ok else "  • Ergebnis: 🛡️ UNSICHERHEIT BLEIBT -> Geschützter Lesemodus aktiv")
+    return ok
