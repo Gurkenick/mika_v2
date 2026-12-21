@@ -37,3 +37,15 @@ def show_thermal_recycling():
 
 if __name__ == "__main__":
     show_thermal_recycling()
+
+def calc_body_heat_harvester(skin_c=34.0, air_c=18.0, area_cm2=12.0):
+    delta_t = max(0.0, skin_c - air_c)
+    power_mw = round(area_cm2 * delta_t * 0.025, 2)
+    daily_mwh = round(power_mw * 24.0, 1)
+    print(f"=== ⌚🔥 MIKA KÖRPERWÄRME-MIKRO-AKKU (ΔT = {delta_t:.1f} °C | {area_cm2} cm² | λ = 1,00) ===")
+    print(f"  • Dauerleistung  : ~{power_mw} mW ({daily_mwh} mWh pro Tag -> ideal für Vital- & Notfall-Sensoren)")
+    print(f"  • Speicherkette  : Haut-TEG -> Ultra-Low-Voltage-Booster -> Mini-Solid-State / Supercap")
+    return {"delta_t": delta_t, "power_mw": power_mw, "daily_mwh": daily_mwh}
+
+if __name__ == "__main__":
+    calc_body_heat_harvester(34.0, 18.0, 12.0)
