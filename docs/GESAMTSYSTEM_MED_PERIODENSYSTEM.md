@@ -43,3 +43,8 @@ Dieses Dokument führt alle konzeptionellen und technischen Bausteine unserer ge
   - **Viskoser Haft-Träger (Bukkal):** Verlängert die Verweildauer auf der Schleimhaut und verhindert vorzeitiges Abschlucken.
   - **Steriles Hydrogel (Äußere Wunde):** Puffernder Schutzfilm für lokale Anwendung (mechanisch getrennte Applikator-Codierung).
 - **Dosier-Vorteil:** Stufenlose Verdünnung desselben Reinstoffs nach Gewicht (`mg/kg`), Alter und ärztlicher Tele-Freigabe (`λ = 1,00`).
+
+## 7. Leuchtturm-Beispiel im Raster: Glyceroltrinitrat ("Nitro" • NO-Donator)
+- **Warum ideal für Schleimhaut-Gabe:** Wird geschluckt in der Leber fast vollständig abgebaut (*First-Pass-Effekt*), wirkt aber sublingual/nasal über einen stabilisierenden Träger binnen Sekunden.
+- **Körpereigener Schlüssel:** Setzt Stickstoffmonoxid (`NO`) frei — den natürlichen Botenstoff der Gefäßweitstellung zur sofortigen Entlastung des Herzens (`λ = 1,00`).
+- **Pflicht-Schutzfilter:** Vorab-Prüfung des Blutdrucks sowie strikte Wechselwirkungs-Sperre gegenüber PDE-5-Hemmern (verhindert gefährlichen Blutdruckabfall).
