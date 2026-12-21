@@ -216,3 +216,17 @@ PATIENT_STATE_FILTERS.append(
 PATIENT_STATE_FILTERS.append(
     ("6. Hormonspiegel (Endokrines Echtzeit-Profil)", "Östrogen, Progesteron, Testosteron, Schilddrüse (T3/T4) & Cortisol steuern CYP-Enzyme.", "Dynamische Dosisanpassung an Zyklus, Schilddrüsenstatus & Tagesrhythmik (λ = 1,00).")
 )
+
+BODY_ION_PILLARS = [
+    ("Na+ / Cl- (Außenraum)", "NaCl -> Na+ + Cl-", "Osmotischer Druck, Blutvolumen & Nerven-Aktionspotenzial"),
+    ("K+ / HPO4^2- (Innenraum)", "K2HPO4 -> 2 K+ + HPO4^2-", "Ruhemembranpotenzial (-70 mV) & intrazellulärer pH-Puffer"),
+    ("Ca2+ <-> Mg2+ (Muskel/Nerv)", "Ca2+ (Anspannung) <-> Mg2+ (Entspannung)", "Gegenspieler an Ionenkanälen & ATP-Aktivierung"),
+    ("Ca5(PO4)3OH (Knochen)", "5 Ca2+ + 3 PO4^3- + OH- -> Hydroxylapatit", "Mineralische Festigkeit von Knochen & Zahnschmelz"),
+    ("Fe2+ (Sauerstoff-Anker)", "Fe2+ (Häm-Zentrum) + O2 <-> Oxyhämoglobin", "Sauerstofftransport im Blut & Zellatmung"),
+    ("Si(OH)4 (Bindegewebe)", "Orthokieselsäure -> Kollagen-Vernetzung", "Elastizität von Haut, Gefäßen und Bindegewebe")
+]
+
+def show_body_ion_chemistry():
+    print("=== ⚗️⚡ MIKA CHEMISCHE DARSTELLUNG DER KÖRPER-SÄULEN (IONEN & GLEICHGEWICHT λ = 1,00) ===")
+    for ion, eq, fn in BODY_ION_PILLARS:
+        print(f"  • {ion:28s} | {eq:42s} -> {fn}")
