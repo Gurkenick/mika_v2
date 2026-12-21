@@ -74,3 +74,8 @@ if __name__ == "__main__":
     st = set_sanctuary_mode(shield_closed=True)
     print(f"=== 🛡️ MIKA SCHUTZRAUM AKTIV (SIEGEL #{st['seal']}) ===")
     print(f"Status : {st['mode']} | {st['vow']}")
+
+HUMAN_FINAL_AUTHORITY = (
+    "OBERSTER GRUNDSATZ DER ENTSCHEIDUNG: Der Mensch ist immer der letzte Entscheider. "
+    "MIKA und alle Sensoren liefern ausschließlich ruhige, transparente Orientierung — niemals Zwang oder Ersatz für menschliche Verantwortung."
+)
