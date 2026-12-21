@@ -77,3 +77,14 @@ def apply_prime_charge_profile(mode="wave_80"):
 if __name__ == "__main__":
     for m in ("eco", "wave_80", "night_rest"):
         apply_prime_charge_profile(m)
+
+def inspect_liion_cell_curve(voltage_v=3.85):
+    pct = max(0, min(100, round((voltage_v - 3.20) / (4.20 - 3.20) * 100)))
+    phase = "CC-Schnellaufnahme (Zellschonend)" if pct <= 80 else "CV-Sättigungsphase (Hoher Spannungsstress)"
+    print(f"=== 🔋📈 MIKA LADEKURVEN- & SPANNUNGS-CHECK ({voltage_v:.2f} V -> ~{pct} % | λ = 1,00) ===")
+    print(f"  • Aktuelle Lade-Phase : {phase}")
+    print(f"  • Empfehlung          : 3,50 V–4,05 V (~30–80 %) im Alltag | 1x alle 3 Monate 10%->100% kalibrieren")
+    return {"voltage_v": voltage_v, "est_pct": pct, "phase": phase}
+
+if __name__ == "__main__":
+    inspect_liion_cell_curve(3.85)
