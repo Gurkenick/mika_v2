@@ -260,3 +260,14 @@ def show_organ_messengers():
     print("=== 🫀🧬 MIKA ORGAN-EIGENE BOTENSTOFFE (SCHLÜSSEL-SCHLOSS-KOMMUNIKATION) ===")
     for organ, messenger, role in ORGAN_MESSENGERS:
         print(f"  • {organ:20s} | {messenger:34s} -> {role}")
+
+DIET_TRACT_PROFILES = [
+    ("KARNIVORE (z. B. Katze, Hund)", "Kurzer Darm (3–5x Körperlänge), stark saurer Magen, wenig Pflanzen-Entgiftungsenzyme.", "Retard-Formen oft ungeeignet; hohes Vergiftungsrisiko bei Human-Analgetika."),
+    ("HERBIVORE (z. B. Pferd, Rind, Kaninchen)", "Sehr langer Darm (15–25x), empfindliche Gärkammern, extrem starke CYP-Leberenzyme.", "Schneller Abbau vieler Stoffe; Antibiotika können lebenswichtige Gärflora zerstören."),
+    ("OMNIVORE (z. B. Mensch, Schwein)", "Mittlere Darmlänge (6–8x), balancierte Enzym- und Schleimhaut-Aufnahme.", "Referenzmodell für orale & sublinguale Darreichungsformen (λ = 1,00).")
+]
+
+def show_diet_tract_profiles():
+    print("=== 🦁🌿🐷 MIKA ERNÄHRUNGSTYP- & VERDAUUNGSTRAKT-PROFILE (KARNIVORE • HERBIVORE • OMNIVORE) ===")
+    for dtype, anatomy, rule in DIET_TRACT_PROFILES:
+        print(f"  • {dtype:38s} | {anatomy:78s} -> {rule}")
