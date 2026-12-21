@@ -399,3 +399,18 @@ def show_bio_medical_variants():
 
 if __name__ == "__main__":
     show_bio_medical_variants()
+
+VENOM_MECHANISMS = [
+    ("1. Drüsen-Synthese",       "Modifizierte Speicheldrüsen bauen Peptide/Enzyme (Schlange, Spinne, Biene)"),
+    ("2. Nahrungs-Anreicherung", "Speicherung aus Ameisen/Pflanzen in der Haut (Pfeilgiftfrosch, Monarchfalter)"),
+    ("3. Bakterien-Symbiose",    "Mikroben erzeugen Nervengift Tetrodotoxin (Kugelfisch, Blaugeringelter Krake)"),
+    ("4. Dosis-Medizin-Brücke",  "Paracelsus-Gesetz: Winzige Dosen werden zu ACE-Hemmern & Schmerzmitteln")
+]
+
+def show_venom_and_dose_principles():
+    print("=== 🧪🐍 MIKA TOXIKOLOGIE: TIERISCHE GIFTPRODUKTION & DOSIS-PRINZIP ===")
+    for mech, desc in VENOM_MECHANISMS:
+        print(f"  • {mech:25s} -> {desc}")
+
+if __name__ == "__main__":
+    show_venom_and_dose_principles()
