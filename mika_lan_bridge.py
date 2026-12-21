@@ -29,3 +29,19 @@ class H(http.server.BaseHTTPRequestHandler):
 if __name__ == "__main__":
     print(f"=== 🔗🧠 MIKA LAN- & CHIP-VERTEILER AKTIV: http://{get_lan_ip()}:8780 ===")
     http.server.ThreadingHTTPServer(("0.0.0.0", 8780), H).serve_forever()
+
+import subprocess, re
+
+def ping_find_local_nodes(targets=("127.0.0.1", "192.168.0.1", "192.168.0.233")):
+    print("=== 📡🔔 MIKA HEIMNETZ-PING-ECHO (LOKALE GERÄTEFINDUNG | λ = 1,00) ===")
+    found = {}
+    for ip in targets:
+        out = subprocess.getoutput(f"ping -c 1 -W 1 {ip}")
+        m = re.search(r"time=([0-9.]+)\s*ms", out)
+        rtt = f"{m.group(1)} ms" if m else "Ruhe / nicht erreichbar"
+        found[ip] = rtt
+        print(f"  • Ziel {ip:15s} -> {'🟢 Echo: ' + rtt if m else '⚪ ' + rtt}")
+    return found
+
+if __name__ == "__main__":
+    ping_find_local_nodes()
