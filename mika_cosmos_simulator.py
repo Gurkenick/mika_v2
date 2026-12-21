@@ -277,3 +277,15 @@ def map_absolute_states_to_lambda():
 
 if __name__ == "__main__":
     map_absolute_states_to_lambda()
+
+ABSOLUTE_VS_RELATIVE = [
+    ("0 K (Absoluter Nullpunkt)", "Thermisches Chaos & Plasma-Hitze", "Stille Kohärenz <-> Lebendige Reaktions-Entropie"),
+    ("Lichtgeschwindigkeit (c)", "Relative Bewegung (v < c)", "Fester Maßstab <-> Beobachterabhängige Raumzeit"),
+    ("Quantenvakuum (0 bar)", "Singularität & Extremdichte", "Ruhiges Grundfeld <-> Maximale Energieballung"),
+    ("MIKA Artikel 0 (λ = 1,00)", "Offene Welt & Freier Wille", "Geschützter Ruheanker <-> Lebendige Entfaltung")
+]
+
+def show_absolute_vs_relative():
+    print("=== ⚖️🔄 MIKA ABSOLUT-ZUSTAND <-> RELATIVES GEGENTEIL (ACTIO = REACTIO | λ = 1,00) ===")
+    for abs_s, rel_s, syn in ABSOLUTE_VS_RELATIVE:
+        print(f"  • {abs_s:26s} <-> {rel_s:32s} | {syn}")
