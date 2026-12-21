@@ -123,3 +123,11 @@ def auto_govern_step():
 if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "auto":
         auto_govern_step()
+
+import json, time
+
+def write_gov_status(cfg, ram_mb=90.0):
+    data = {"mode": cfg["label"], "pct": cfg["pct"], "watt": cfg["watt"], "prime": cfg["prime"], "ram_mb": round(ram_mb, 1), "ts": int(time.time())}
+    with open("/dev/shm/mika_gov_status.json", "w") as f:
+        json.dump(data, f)
+    return data

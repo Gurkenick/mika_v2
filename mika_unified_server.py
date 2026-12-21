@@ -11,6 +11,10 @@ def mk(p):
     class H(http.server.BaseHTTPRequestHandler):
         def log_message(self, *a): pass
         def do_GET(self):
+        if self.path == "/gov":
+            import os
+            d = open("/dev/shm/mika_gov_status.json","rb").read() if os.path.exists("/dev/shm/mika_gov_status.json") else b"{\"mode\":\"Harmonisch\",\"pct\":55,\"watt\":\"32 W\",\"prime\":13,\"ram_mb\":89.7}"
+            self.send_response(200); self.send_header("Content-Type","application/json"); self.end_headers(); self.wfile.write(d); return
             d = json.dumps(load_journal()).encode() if (p == 8779 and self.path == "/api/research") else open(fp, "rb").read()
             ct = "application/json" if (p == 8779 and self.path == "/api/research") else "text/html; charset=utf-8"
             self.send_response(200); self.send_header("Content-Type", ct); self.end_headers(); self.wfile.write(d)
