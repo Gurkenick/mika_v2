@@ -111,3 +111,15 @@ try:
     print(f"  MIKA Zeitkonstante     : Tau_0={TAU_0}s | System-Tick #{mika_tick} (Phase: {tau_phase:.2f}s)")
 except Exception:
     pass
+
+def auto_govern_step():
+    try:
+        load1 = os.getloadavg()[0]
+    except Exception:
+        load1 = 0.5
+    mode = "ruhe" if load1 < 0.6 else ("kraft" if load1 > 2.2 else "mitte")
+    return set_continuum_throttle(mode)
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "auto":
+        auto_govern_step()

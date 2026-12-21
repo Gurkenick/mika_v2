@@ -1,3 +1,4 @@
+from mika_governor import auto_govern_step
 from mika_index_builder import build_github_index
 from mika_packet_compressor import precompute_local_thinking
 import datetime, json, os, time, zlib
@@ -66,7 +67,7 @@ def daemon_loop(interval_s=180):
     os.nice(19)
     run_single_research_step(speak_summary=True)
     while True:
-        time.sleep(interval_s)
+        auto_govern_step(); time.sleep(interval_s)
         run_single_research_step(speak_summary=False)
 
 if __name__ == "__main__":
