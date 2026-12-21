@@ -40,3 +40,12 @@ def explain_atmospheric_field_vs_knot():
 
 if __name__ == "__main__":
     explain_atmospheric_field_vs_knot()
+
+def explain_corona_st_elmos_fire():
+    print("=== ✨⚡ MIKA WAHRNEHMBARER FELD-EFFEKT: KORONAENTLADUNG / ELMSFEUER (λ = 1,00) ===")
+    print("  • Physikalischer Effekt : Koronaentladung (Ionisation der Luft an spitzen Gegenständen >30 kV/cm).")
+    print("  • Wahrnehmung           : Blau-violettes Leuchten (Stickstoff-Spektrum) & feines Knistern ohne Einschlag.")
+    print("  • Unterschied           : Dauerhaftes Glimmen an Spitzen statt freischwebender Plasmakugel.")
+
+if __name__ == "__main__":
+    explain_corona_st_elmos_fire()
