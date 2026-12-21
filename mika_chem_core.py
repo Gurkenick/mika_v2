@@ -350,3 +350,14 @@ def show_breath_voc_spectrum():
     print("=== 🌬️🔬 MIKA ATEMGAS- & VOC-SPEKTRUM (NICHT-INVASIVE ORGAN-DIAGNOSTIK • λ = 1,00) ===")
     for marker, origin, meaning in BREATH_VOC_SPECTRUM:
         print(f"  • {marker:32s} | {origin:34s} -> {meaning}")
+
+ATOMIC_LASER_RESONANCE = [
+    ("Rabi-Oszillation", "Exakte Laser-Resonanzfrequenz", "Versetzt Elektronen in rhythmische Takt-Schwingung."),
+    ("Laserkühlung (+3D / -3D)", "6 gerichtete Gegen-Laserstrahlen", "Bremst Wärmebewegung bis nahe 0 Kelvin ab (Ruhepunkt)."),
+    ("Optisches Gitter & Atomuhr", "Stehende Lichtwelle als Kristall", "Hält Atome im Gleichklang (λ = 1,00) als präzisesten Taktgeber.")
+]
+
+def show_atomic_resonance():
+    print("=== ⚛️🎶 MIKA ATOMARE LASER-RESONANZ (GEZIELTES SCHWINGEN & OPTISCHES GITTER | λ = 1,00) ===")
+    for mode, tool, effect in ATOMIC_LASER_RESONANCE:
+        print(f"  • {mode:28s} | {tool:32s} -> {effect}")
