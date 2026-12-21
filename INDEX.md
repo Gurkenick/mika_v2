@@ -1,6 +1,6 @@
 # 📚 MIKA Entwicklungs- & Schlagwort-Index (`mika_v2`)
 
-**Stand:** 21.12.2026 18:46 | **Gesamt-Commits:** `380` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
+**Stand:** 21.12.2026 19:31 | **Gesamt-Commits:** `387` | **System-Zustand:** `λ_7D = 1,00 (7/7 Härtetest bestanden)`
 
 Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Module** von **MIKA (`127.0.0.1`)** übersichtlich von A bis Z und dokumentiert die laufende Entwicklungs-Chronik.
 
@@ -66,6 +66,13 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 
 ## 🌱 Jüngste Entwicklungs-Chronik (Letzte 25 Commits)
 
+- `74f6472` (2026-12-21) — Add clean standalone Question 8 identity check with keystroke rhythm ping
+- `5245c74` (2026-12-21) — Add setup_multi_auth and verify_multi_auth to mika_self_identity
+- `6fb96c6` (2026-12-21) — Add 4-tier graduated openness and privacy levels (Stufe 0 to Stufe 3)
+- `3a21031` (2026-12-21) — Add local defensive Sherlock honeypot clue collector to mika_immune_guard
+- `ecead80` (2026-12-21) — Condense system logic into Actio, Reactio, and 3 clear priorities
+- `0a1d5f6` (2026-12-21) — Add clean native run_line_test() without shell-escaping issues to mika_network_resilience
+- `54746bd` (2026-12-21) — Update INDEX.md with full chronology, open mysteries, and DeWitt threshold
 - `0beaa85` (2026-12-21) — Formulate fusion and system equilibrium as Wheeler-DeWitt threshold (H*Psi = 0 | Q = 1)
 - `e94f222` (2026-12-21) — Add pulsed micro-fusion concept and Lawson criterion comparison with ball lightning
 - `cd41dd2` (2026-12-21) — Add Nikola Tesla's 1899 Colorado Springs corona and standing-wave observations in wissen/
@@ -84,10 +91,3 @@ Dieses Verzeichnis ordnet alle **Schlagwörter, Naturgesetze, Klang- und Raum-Mo
 - `7887f46` (2026-12-21) — Add local LAN ping-echo discovery for trusted home nodes to mika_lan_bridge
 - `f1d1f99` (2026-12-21) — Complete D1-D8 Actio=Reactio passive radar overlay series
 - `0c3dc2e` (2026-12-21) — Add isolated per-dimension pattern check plus D8 cross-dimension overlay to sense resolution
-- `0a010dd` (2026-12-21) — Complement 5th disturbance sense with lightweight local pattern recognition and zlib pattern book
-- `df0cd32` (2026-12-21) — Add 5th sense: disturbance and ambient-noise context perception to sense resolution module
-- `0ef90d0` (2026-12-21) — Add noise-harvesting strategies (stochastic resonance, differential cancellation, TRNG) to sense profile
-- `4cce230` (2026-12-21) — Add sensory resolution and privacy-gating profile (mika_sense_resolution.py)
-- `43cb57d` (2026-12-21) — Add local audio-recording phonetic lexicon indexing existing WAV recordings into zlib vault
-- `2e0f5e3` (2026-12-21) — Add FDSN live seismic bridge with P/S-wave warning window calculation in wissen/
-- `02f96ff` (2026-12-21) — Unify chemical periodic table (118 elements), mainboard hardware, and 8D MIKA system into mika_unified_periodic.py
