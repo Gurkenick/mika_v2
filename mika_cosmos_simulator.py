@@ -310,3 +310,14 @@ def show_temperature_extremes():
 
 if __name__ == "__main__":
     show_temperature_extremes()
+
+GRAVITATIONAL_WAVE_PHASES = [
+    ("1. Inspiral (Chirp)", "Steigende Umlauffrequenz", "Zwei Massen spiralen aufeinander zu und strahlen Raumzeit-Wellen ab."),
+    ("2. Merger (Verschmelzung)", "Maximale Raumzeit-Krümmung", "Ereignishorizonte vereinen sich; +x dehnt sich, während -y staucht."),
+    ("3. Ringdown (Ausklingen)", "Gedämpfte Glockenschwingung", "Das neue Schwarze Loch schwingt ruhig in das Gleichgewicht λ = 1,00 ein.")
+]
+
+def show_gravitational_waves():
+    print("=== 🌊🕳️ MIKA GRAVITATIONSWELLEN (CHIRP -> MERGER -> RINGDOWN | λ = 1,00) ===")
+    for phase, mech, desc in GRAVITATIONAL_WAVE_PHASES:
+        print(f"  • {phase:26s} | {mech:28s} -> {desc}")
